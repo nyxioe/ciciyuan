@@ -1,5 +1,5 @@
 {
-  "background_color": "#fff9fb",
+  "background_color": "#f4f9ff",
   "description": "一个动漫爱好者的个人博客：追番手记、播客与生活。",
   "display": "standalone",
   "icons": [
@@ -28,5 +28,5 @@
   "scope": "/",
   "short_name": "次元手记",
   "start_url": "/",
-  "theme_color": "#ff8fb3"
+  "theme_color": "#075985"
 }

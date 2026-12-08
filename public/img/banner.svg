@@ -1,36 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600" role="img" aria-label="樱花渐变装饰图">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600" role="img" aria-label="雪花与冰晶装饰图">
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#ffd6e8"/>
-      <stop offset=".55" stop-color="#ffb3d1"/>
-      <stop offset="1" stop-color="#c9b8f5"/>
-    </linearGradient>
-    <g id="petal">
-      <path d="M0-32c21 15 24 40 0 64-24-24-21-49 0-64Z" fill="#ff8fb3" opacity=".86"/>
-      <path d="M0-32c8 17 8 40 0 64-8-24-8-47 0-64Z" fill="#ffd1e1" opacity=".9"/>
-    </g>
-    <g id="spark">
-      <path d="M0-16 4-4 16 0 4 4 0 16-4 4-16 0-4-4Z" fill="#fff"/>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#082f49"/><stop offset=".52" stop-color="#075985"/><stop offset="1" stop-color="#38bdf8"/></linearGradient>
+    <radialGradient id="moon" cx=".38" cy=".34" r=".8"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#bae6fd"/></radialGradient>
+    <g id="snowflake" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g id="arm"><path d="M0 0V-56M0-36L-16-52M0-36L16-52M0-18L-11-29M0-18L11-29"/></g>
+      <use href="#arm"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/>
+      <use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+      <circle r="7" fill="currentColor" stroke="none"/>
     </g>
   </defs>
   <rect width="1600" height="600" fill="url(#sky)"/>
-  <circle cx="1280" cy="128" r="92" fill="#fff7fb" opacity=".9"/>
-  <circle cx="1280" cy="128" r="128" fill="none" stroke="#fff" stroke-width="4" opacity=".45"/>
-  <ellipse cx="300" cy="525" rx="720" ry="130" fill="#fff" opacity=".24"/>
-  <ellipse cx="1360" cy="545" rx="470" ry="112" fill="#fff" opacity=".2"/>
-  <path d="M0 472c220-58 420-48 640-12 300 49 620 30 960-54v194H0Z" fill="#f7a8c4" opacity=".5"/>
-  <path d="M0 522c280-48 540-38 820-8 270 29 520 12 780-44v130H0Z" fill="#e78fb8" opacity=".42"/>
-  <use href="#petal" transform="translate(190 118) rotate(24) scale(1.25)"/>
-  <use href="#petal" transform="translate(455 82) rotate(-30)"/>
-  <use href="#petal" transform="translate(735 150) rotate(42) scale(1.4)"/>
-  <use href="#petal" transform="translate(1010 92) rotate(-16) scale(1.05)"/>
-  <use href="#petal" transform="translate(1440 300) rotate(28) scale(1.3)"/>
-  <use href="#petal" transform="translate(125 330) rotate(-38) scale(.9)"/>
-  <use href="#petal" transform="translate(585 292) rotate(14) scale(.8)"/>
-  <use href="#petal" transform="translate(1175 420) rotate(-24)"/>
-  <use href="#spark" transform="translate(340 205)"/>
-  <use href="#spark" transform="translate(890 72) scale(.7)"/>
-  <use href="#spark" transform="translate(1410 180) scale(.8)"/>
-  <use href="#spark" transform="translate(105 225) scale(.6)"/>
-  <use href="#spark" transform="translate(1080 300) scale(.6)"/>
+  <circle cx="90" cy="80" r="3" fill="#fff" opacity="0.8"/><circle cx="240" cy="150" r="2" fill="#fff" opacity="0.65"/><circle cx="420" cy="70" r="2.5" fill="#fff" opacity="0.75"/><circle cx="650" cy="120" r="2" fill="#fff" opacity="0.6"/><circle cx="880" cy="65" r="3" fill="#fff" opacity="0.8"/><circle cx="1120" cy="140" r="2" fill="#fff" opacity="0.65"/><circle cx="1380" cy="80" r="2.5" fill="#fff" opacity="0.75"/><circle cx="1510" cy="190" r="2" fill="#fff" opacity="0.6"/><circle cx="520" cy="230" r="1.8" fill="#fff" opacity="0.5"/><circle cx="1240" cy="260" r="1.8" fill="#fff" opacity="0.5"/>
+  <circle cx="1320" cy="118" r="72" fill="url(#moon)" opacity=".95"/>
+  <circle cx="1320" cy="118" r="104" fill="none" stroke="#e0f2fe" stroke-width="3" opacity=".45"/>
+  <path d="M0 468Q240 402 520 452T1040 438T1600 420V600H0Z" fill="#e0f2fe" opacity=".92"/>
+  <path d="M0 520Q300 462 640 506T1280 492T1600 512V600H0Z" fill="#fff"/>
+  <g color="#fff" stroke="#fff" stroke-width="7"><use href="#snowflake" transform="translate(210 150) scale(1.15)"/><use href="#snowflake" transform="translate(520 250) scale(.72)" opacity=".82"/><use href="#snowflake" transform="translate(850 130) scale(.92)" opacity=".9"/><use href="#snowflake" transform="translate(1120 310) scale(.62)" opacity=".75"/><use href="#snowflake" transform="translate(1460 330) scale(.85)" opacity=".88"/></g>
+  <g color="#bae6fd" stroke="#bae6fd" stroke-width="6"><use href="#snowflake" transform="translate(360 360) scale(.48)" opacity=".8"/><use href="#snowflake" transform="translate(700 390) scale(.42)" opacity=".72"/><use href="#snowflake" transform="translate(1010 205) scale(.46)" opacity=".8"/></g>
+  <circle cx="1245" cy="405" r="7" fill="#f9a8d4" opacity=".8"/>
 </svg>

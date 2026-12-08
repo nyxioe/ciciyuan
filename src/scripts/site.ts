@@ -231,7 +231,7 @@ document.querySelectorAll<HTMLButtonElement>('[data-settings-open]').forEach((bu
   });
 });
 
-/* Header, navigation indicator and petal burst */
+/* Header, navigation indicator and snowflake burst */
 const header = document.querySelector<HTMLElement>('[data-site-header]');
 const nav = document.querySelector<HTMLElement>('[data-site-nav]');
 const navIndicator = document.querySelector<HTMLElement>('[data-nav-indicator]');
@@ -263,10 +263,10 @@ navLinks.forEach((link) => {
     ) {
       return;
     }
-    spawnPetalBurst(event.clientX, event.clientY);
+    spawnSnowflakeBurst(event.clientX, event.clientY);
     try {
       window.sessionStorage.setItem(
-        'ciciyuan-nav-burst',
+        'ciciyuan-snow-burst',
         JSON.stringify({ x: event.clientX, y: event.clientY }),
       );
     } catch {
@@ -282,14 +282,14 @@ window.addEventListener('resize', resetNavIndicator);
 window.requestAnimationFrame(resetNavIndicator);
 document.fonts?.ready.then(resetNavIndicator).catch(() => undefined);
 
-function spawnPetalBurst(x: number, y: number): void {
+function spawnSnowflakeBurst(x: number, y: number): void {
   if (!fullMotion()) return;
   const pieces = 9;
   for (let index = 0; index < pieces; index += 1) {
     const piece = document.createElement('span');
     const angle = (Math.PI * 2 * index) / pieces + Math.random() * 0.35;
     const distance = 34 + Math.random() * 34;
-    piece.className = 'petal-burst-piece';
+    piece.className = 'snowflake-burst-piece';
     piece.style.left = `${x}px`;
     piece.style.top = `${y}px`;
     piece.style.setProperty('--burst-x', `${Math.cos(angle) * distance}px`);
@@ -301,12 +301,12 @@ function spawnPetalBurst(x: number, y: number): void {
 }
 
 try {
-  const savedBurst = window.sessionStorage.getItem('ciciyuan-nav-burst');
-  window.sessionStorage.removeItem('ciciyuan-nav-burst');
+  const savedBurst = window.sessionStorage.getItem('ciciyuan-snow-burst');
+  window.sessionStorage.removeItem('ciciyuan-snow-burst');
   if (savedBurst && fullMotion()) {
     const point = JSON.parse(savedBurst) as { x?: number; y?: number };
     if (typeof point.x === 'number' && typeof point.y === 'number') {
-      window.setTimeout(() => spawnPetalBurst(point.x as number, point.y as number), 90);
+      window.setTimeout(() => spawnSnowflakeBurst(point.x as number, point.y as number), 90);
     }
   }
 } catch {

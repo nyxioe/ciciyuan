@@ -19,7 +19,7 @@ const latestCount = posts.filter((post) => !post.data.sticky).length;
 const allCategories = categorySummaries(posts);
 const categories = allCategories.slice(0, 3);
 const tags = countTaxonomy(posts, 'tags');
-const fallingPetals = [
+const fallingSnowflakes = [
   { left: '6%', delay: '-1.2s', duration: '11s', size: '0.72rem', drift: '2.8rem' },
   { left: '14%', delay: '-5.4s', duration: '13s', size: '0.55rem', drift: '-1.8rem' },
   { left: '23%', delay: '-3.1s', duration: '10s', size: '0.86rem', drift: '2.1rem' },
@@ -42,17 +42,17 @@ const description =
   {
     page === 1 ? (
       <section class="hero" aria-labelledby="home-title">
-        <span class="hero-petals" aria-hidden="true">
-          {fallingPetals.map((petal) => (
+        <span class="hero-snowfall" aria-hidden="true">
+          {fallingSnowflakes.map((snowflake) => (
             <span
-              class="falling-petal"
-              style={`--petal-left:${petal.left};--petal-delay:${petal.delay};--petal-duration:${petal.duration};--petal-size:${petal.size};--petal-drift:${petal.drift}`}
+              class="falling-snowflake"
+              style={`--snowflake-left:${snowflake.left};--snowflake-delay:${snowflake.delay};--snowflake-duration:${snowflake.duration};--snowflake-size:${snowflake.size};--snowflake-drift:${snowflake.drift}`}
             />
           ))}
         </span>
-        <span class="hero-petal hero-petal-a" aria-hidden="true" />
-        <span class="hero-petal hero-petal-b" aria-hidden="true" />
-        <span class="hero-petal hero-petal-c" aria-hidden="true" />
+        <span class="hero-snowflake hero-snowflake-a" aria-hidden="true" />
+        <span class="hero-snowflake hero-snowflake-b" aria-hidden="true" />
+        <span class="hero-snowflake hero-snowflake-c" aria-hidden="true" />
         <span class="hero-star hero-star-a" aria-hidden="true" />
         <span class="hero-star hero-star-b" aria-hidden="true" />
         <div class="hero-copy">

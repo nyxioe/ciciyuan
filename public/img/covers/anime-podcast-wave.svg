@@ -1,51 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="耳机与声波插画">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#3a2148"/>
-      <stop offset=".55" stop-color="#7c3f6d"/>
-      <stop offset="1" stop-color="#ff8fb3"/>
-    </linearGradient>
-    <linearGradient id="cup" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff0f6"/>
-      <stop offset="1" stop-color="#ffc7da"/>
-    </linearGradient>
-    <g id="spark">
-      <path d="M0-16 4-4 16 0 4 4 0 16-4 4-16 0-4-4Z" fill="#fff"/>
-    </g>
-    <g id="petal">
-      <path d="M0-28c18 13 21 35 0 56-21-21-18-43 0-56Z" fill="#ffd1e1" opacity=".9"/>
-    </g>
-  </defs>
-  <rect width="1200" height="675" fill="url(#bg)"/>
-  <circle cx="600" cy="338" r="252" fill="#fff" opacity=".12"/>
-  <circle cx="600" cy="338" r="196" fill="#fff" opacity=".1"/>
-  <g fill="#fff" opacity=".88">
-    <rect x="150" y="300" width="22" height="76" rx="11"/>
-    <rect x="198" y="262" width="22" height="152" rx="11"/>
-    <rect x="246" y="318" width="22" height="40" rx="11"/>
-    <rect x="932" y="318" width="22" height="40" rx="11"/>
-    <rect x="980" y="262" width="22" height="152" rx="11"/>
-    <rect x="1028" y="300" width="22" height="76" rx="11"/>
-  </g>
-  <path d="M360 430V330c0-150 105-248 240-248s240 98 240 248v100" fill="none" stroke="#fff0f6" stroke-width="42" stroke-linecap="round"/>
-  <path d="M360 430V330c0-150 105-248 240-248s240 98 240 248v100" fill="none" stroke="#ff8fb3" stroke-width="18" stroke-linecap="round" opacity=".85"/>
-  <rect x="300" y="360" width="132" height="210" rx="58" fill="url(#cup)"/>
-  <rect x="768" y="360" width="132" height="210" rx="58" fill="url(#cup)"/>
-  <rect x="338" y="398" width="56" height="134" rx="28" fill="#b8325f" opacity=".82"/>
-  <rect x="806" y="398" width="56" height="134" rx="28" fill="#b8325f" opacity=".82"/>
-  <g fill="#fff">
-    <rect x="505" y="300" width="24" height="76" rx="12"/>
-    <rect x="552" y="252" width="24" height="172" rx="12"/>
-    <rect x="599" y="286" width="24" height="104" rx="12"/>
-    <rect x="646" y="226" width="24" height="224" rx="12"/>
-    <rect x="693" y="316" width="24" height="44" rx="12"/>
-  </g>
-  <path d="M820 540c-34 58-96 88-176 88" fill="none" stroke="#fff0f6" stroke-width="18" stroke-linecap="round"/>
-  <circle cx="632" cy="628" r="24" fill="#fff0f6"/>
-  <use href="#petal" transform="translate(205 150) rotate(-24)"/>
-  <use href="#petal" transform="translate(1005 150) rotate(28) scale(.9)"/>
-  <use href="#petal" transform="translate(930 545) rotate(-18) scale(.75)"/>
-  <use href="#spark" transform="translate(315 155) scale(.75)"/>
-  <use href="#spark" transform="translate(890 245) scale(.62)"/>
-  <use href="#spark" transform="translate(250 540) scale(.65)"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="雪花与耳机声波插画">
+  <defs><linearGradient id="sky" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#082f49"/><stop offset=".55" stop-color="#075985"/><stop offset="1" stop-color="#38bdf8"/></linearGradient><g id="snowflake" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <g id="arm"><path d="M0 0V-56M0-36L-16-52M0-36L16-52M0-18L-11-29M0-18L11-29"/></g>
+      <use href="#arm"/><use href="#arm" transform="rotate(60)"/><use href="#arm" transform="rotate(120)"/>
+      <use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(240)"/><use href="#arm" transform="rotate(300)"/>
+      <circle r="7" fill="currentColor" stroke="none"/>
+    </g></defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <path d="M0 560Q300 500 620 542T1200 520V675H0Z" fill="#f0f9ff"/>
+  <path d="M360 445V335c0-155 105-255 240-255s240 100 240 255v110" fill="none" stroke="#e0f2fe" stroke-width="24" stroke-linecap="round"/>
+  <rect x="326" y="398" width="72" height="150" rx="36" fill="#0c4a6e"/><rect x="802" y="398" width="72" height="150" rx="36" fill="#0c4a6e"/>
+  <rect x="346" y="420" width="32" height="106" rx="16" fill="#7dd3fc"/><rect x="822" y="420" width="32" height="106" rx="16" fill="#7dd3fc"/>
+  <g stroke="#fff" stroke-linecap="round" stroke-width="15"><path d="M500 300v90M555 255v180M610 215v260M665 255v180M720 300v90"/></g>
+  <g color="#fff" stroke="#fff" stroke-width="7"><use href="#snowflake" transform="translate(195 155) scale(.82)"/><use href="#snowflake" transform="translate(1010 155) scale(.9)"/><use href="#snowflake" transform="translate(935 535) scale(.58)" opacity=".88"/></g>
+  <g color="#bae6fd" stroke="#bae6fd" stroke-width="6"><use href="#snowflake" transform="translate(270 470) scale(.48)"/><use href="#snowflake" transform="translate(610 125) scale(.42)"/></g>
 </svg>

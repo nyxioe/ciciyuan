@@ -6,7 +6,7 @@ export const SITE = {
   title: '次元手记',
   subtitle: '记录番剧与生活',
   description: '一个动漫爱好者的个人博客：追番手记、播客与生活。',
-  author: '博主',
+  author: 'C Ji',
 };
 
 export async function getSortedPosts(): Promise<Post[]> {

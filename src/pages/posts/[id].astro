@@ -2,18 +2,23 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AuthorMark from '../../components/AuthorMark.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import NavIcon from '../../components/NavIcon.astro';
 import PostCard from '../../components/PostCard.astro';
 import {
   SITE,
   categoryHref,
+  formatWordCount,
   excerpt,
   formatDate,
   getSortedPosts,
   isoDate,
   readingTimeMinutes,
   relatedPosts,
+  seriesHref,
+  seriesPosts,
   tagHref,
+  yearInShanghai,
   type Post,
 } from '../../lib/posts';
 
@@ -22,6 +27,7 @@ interface Props {
   older?: Post;
   newer?: Post;
   related: Post[];
+  seriesEntries: Post[];
 }
 
 export async function getStaticPaths() {
@@ -33,24 +39,45 @@ export async function getStaticPaths() {
       newer: posts[index - 1],
       older: posts[index + 1],
       related: relatedPosts(post, posts),
+      seriesEntries: post.data.series ? seriesPosts(posts, post.data.series) : [],
     },
   }));
 }
 
-const { post, older, newer, related } = Astro.props;
+const { post, older, newer, related, seriesEntries } = Astro.props;
 const { Content, headings } = await render(post);
 const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
 const showUpdated =
   post.data.updated && post.data.updated.valueOf() !== post.data.date.valueOf();
 ---
 
-<BaseLayout title={post.data.title} description={excerpt(post)} showProgress>
+<BaseLayout
+  title={post.data.title}
+  description={excerpt(post)}
+  author={SITE.author}
+  article={{
+    publishedTime: post.data.date.toISOString(),
+    modifiedTime: post.data.updated?.toISOString(),
+    author: SITE.author,
+    tags: post.data.tags,
+  }}
+  showProgress
+>
+  <Breadcrumbs
+    items={[
+      { label: '首页', href: '/' },
+      ...(post.data.categories[0]
+        ? [{ label: post.data.categories[0], href: categoryHref(post.data.categories[0]) }]
+        : [{ label: '归档', href: '/archive/' }]),
+      { label: post.data.title },
+    ]}
+  />
   <article class="article-page">
     <header class="article-header">
       <div class="article-cover">
         <img
           src={post.data.cover ?? '/img/cover-default.svg'}
-          alt=""
+          alt={post.data.coverAlt ?? ''}
           width="1200"
           height="675"
           loading="eager"
@@ -66,6 +93,13 @@ const showUpdated =
                 {category}
               </a>
             ))
+          }
+          {
+            post.data.series && (
+              <a class="category series-chip" href={seriesHref(post.data.series)}>
+                系列 · {post.data.series}
+              </a>
+            )
           }
         </p>
         <h1>{post.data.title}</h1>
@@ -89,6 +123,8 @@ const showUpdated =
               }
               <span aria-hidden="true"> · </span>
               约 {readingTimeMinutes(post)} 分钟
+              <span aria-hidden="true"> · </span>
+              {formatWordCount(post)}
             </p>
           </div>
         </div>
@@ -130,6 +166,39 @@ const showUpdated =
         <div class="prose">
           <Content />
         </div>
+        {
+          post.data.series && seriesEntries.length > 0 && (
+            <nav class="series-nav" aria-label={`系列「${post.data.series}」文章导航`}>
+              <div class="series-nav-heading">
+                <p class="section-kicker">SERIES</p>
+                <h2>
+                  <a href={seriesHref(post.data.series)}>{post.data.series}</a>
+                </h2>
+              </div>
+              <ol>
+                {seriesEntries.map((entry, index) => (
+                  <li>
+                    {entry.id === post.id ? (
+                      <span aria-current="page">
+                        <span>{String(entry.data.seriesOrder ?? index + 1).padStart(2, '0')}</span>
+                        <strong>{entry.data.title}</strong>
+                        <em>当前文章</em>
+                      </span>
+                    ) : (
+                      <a href={`/posts/${entry.id}/`}>
+                        <span>{String(entry.data.seriesOrder ?? index + 1).padStart(2, '0')}</span>
+                        <strong>{entry.data.title}</strong>
+                      </a>
+                    )}
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          )
+        }
+        <p class="article-copyright">
+          © {yearInShanghai(post.data.date)} {SITE.author} · 转载请注明出处
+        </p>
       </div>
       {
         toc.length > 0 && (

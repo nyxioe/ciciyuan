@@ -1,0 +1,33 @@
+---
+import HomePage from '../../components/HomePage.astro';
+import { POSTS_PER_PAGE, getSortedPosts, type Post } from '../../lib/posts';
+
+interface Props {
+  posts: Post[];
+  pagePosts: Post[];
+  page: number;
+  totalPages: number;
+}
+
+export async function getStaticPaths() {
+  const posts = await getSortedPosts();
+  const latestPosts = posts.filter((post) => !post.data.sticky);
+  const totalPages = Math.ceil(latestPosts.length / POSTS_PER_PAGE);
+  return Array.from({ length: Math.max(0, totalPages - 1) }, (_, index) => {
+    const page = index + 2;
+    return {
+      params: { page: String(page) },
+      props: {
+        posts,
+        pagePosts: latestPosts.slice((page - 1) * POSTS_PER_PAGE, page * POSTS_PER_PAGE),
+        page,
+        totalPages,
+      },
+    };
+  });
+}
+
+const { posts, pagePosts, page, totalPages } = Astro.props;
+---
+
+<HomePage posts={posts} pagePosts={pagePosts} page={page} totalPages={totalPages} />

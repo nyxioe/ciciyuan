@@ -9,6 +9,9 @@ import {
   formatDate,
   getSortedPosts,
   isoDate,
+  latestContentUpdate,
+  seriesHref,
+  seriesSummaries,
   tagHref,
 } from '../lib/posts';
 
@@ -16,6 +19,8 @@ const posts = await getSortedPosts();
 const categories = categorySummaries(posts);
 const tags = countTaxonomy(posts, 'tags');
 const recentPosts = posts.slice(0, 3);
+const series = seriesSummaries(posts);
+const lastUpdated = latestContentUpdate(posts);
 const randomPostUrls = posts.map((post) => `/posts/${post.id}/`);
 ---
 
@@ -49,6 +54,14 @@ const randomPostUrls = posts.map((post) => `/posts/${post.id}/`);
         <dd>{tags.length}</dd>
       </div>
     </dl>
+    {
+      lastUpdated && (
+        <p class="sidebar-updated">
+          最近更新
+          <time datetime={isoDate(lastUpdated)}>{formatDate(lastUpdated)}</time>
+        </p>
+      )
+    }
   </section>
 
   <section class="sidebar-card announcement-card" aria-labelledby="sidebar-announcement">
@@ -86,6 +99,27 @@ const randomPostUrls = posts.map((post) => `/posts/${post.id}/`);
       }
     </ul>
   </section>
+
+  {
+    series.length > 0 && (
+      <section class="sidebar-card sidebar-widget" aria-labelledby="sidebar-series">
+        <div class="widget-heading">
+          <p class="widget-title" id="sidebar-series">系列书架</p>
+          <a href="/series/">全部</a>
+        </div>
+        <ul class="sidebar-category-list">
+          {series.map((item) => (
+            <li>
+              <a href={seriesHref(item.name)}>
+                <span>{item.name}</span>
+                <span class="count-pill">{item.count}</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
 
   <section class="sidebar-card sidebar-widget" aria-labelledby="sidebar-tags">
     <div class="widget-heading">

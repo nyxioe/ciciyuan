@@ -22,4 +22,4 @@ layout: page
 
 ## 联系方式
 
-有想聊的番、想点的播客话题，欢迎在文章下留言。
+博客代码与文章源文件公开在 [GitHub 仓库](https://github.com/nyxioe/ciciyuan)。站内目前没有评论系统；想找旧文章，可以使用右上角搜索，或按 `Ctrl/Command + K` 打开搜索。

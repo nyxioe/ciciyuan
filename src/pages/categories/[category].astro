@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import PostCard from '../../components/PostCard.astro';
 import { getSortedPosts, type Post } from '../../lib/posts';
 
@@ -23,7 +24,17 @@ export async function getStaticPaths() {
 const { category, posts } = Astro.props;
 ---
 
-<BaseLayout title={`分类：${category}`}>
+<BaseLayout
+  title={`分类：${category}`}
+  description={`「${category}」分类共 ${posts.length} 篇手记，浏览 C Ji 在这一类下的记录。`}
+>
+  <Breadcrumbs
+    items={[
+      { label: '首页', href: '/' },
+      { label: '分类', href: '/categories/' },
+      { label: category },
+    ]}
+  />
   <section class="page-intro">
     <p class="eyebrow">CATEGORY</p>
     <h1 class="page-title">{category}</h1>

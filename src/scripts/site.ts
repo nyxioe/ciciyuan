@@ -1,12 +1,16 @@
 type ThemePreference = 'system' | 'light' | 'dark';
 type MotionPreference = 'full' | 'reduced' | 'off';
 type FontSizePreference = 'standard' | 'large';
+type LineHeightPreference = 'comfortable' | 'relaxed';
+type ContentWidthPreference = 'standard' | 'wide';
 
 interface SearchItem {
+  type: string;
   title: string;
   description: string;
   categories: string[];
   tags: string[];
+  series?: string[];
   date: string;
   url: string;
   text: string;
@@ -85,6 +89,8 @@ function syncPreferenceControls(): void {
     theme: root.dataset.themePreference || 'system',
     motion: motionPreference(),
     'font-size': root.dataset.fontSize === 'large' ? 'large' : 'standard',
+    'line-height': root.dataset.lineHeight === 'relaxed' ? 'relaxed' : 'comfortable',
+    'content-width': root.dataset.contentWidth === 'wide' ? 'wide' : 'standard',
   };
   for (const [name, value] of Object.entries(values)) {
     const input = settingsForm.querySelector<HTMLInputElement>(
@@ -146,6 +152,18 @@ function applyFontSizePreference(preference: FontSizePreference): void {
   syncPreferenceControls();
 }
 
+function applyLineHeightPreference(preference: LineHeightPreference): void {
+  root.dataset.lineHeight = preference;
+  store('ciciyuan-line-height', preference);
+  syncPreferenceControls();
+}
+
+function applyContentWidthPreference(preference: ContentWidthPreference): void {
+  root.dataset.contentWidth = preference;
+  store('ciciyuan-content-width', preference);
+  syncPreferenceControls();
+}
+
 syncPreferenceControls();
 themeToggle?.addEventListener('click', () => {
   applyThemePreference(root.dataset.theme === 'dark' ? 'light' : 'dark', themeToggle);
@@ -160,6 +178,8 @@ settingsForm?.addEventListener('change', () => {
   const theme = data.get('theme');
   const motion = data.get('motion');
   const fontSize = data.get('font-size');
+  const lineHeight = data.get('line-height');
+  const contentWidth = data.get('content-width');
   if (theme === 'system' || theme === 'light' || theme === 'dark') {
     applyThemePreference(theme, themeToggle ?? undefined);
   }
@@ -168,6 +188,12 @@ settingsForm?.addEventListener('change', () => {
   }
   if (fontSize === 'standard' || fontSize === 'large') {
     applyFontSizePreference(fontSize);
+  }
+  if (lineHeight === 'comfortable' || lineHeight === 'relaxed') {
+    applyLineHeightPreference(lineHeight);
+  }
+  if (contentWidth === 'standard' || contentWidth === 'wide') {
+    applyContentWidthPreference(contentWidth);
   }
 });
 
@@ -367,6 +393,8 @@ function normalized(value: string): string {
 function searchScore(item: SearchItem, terms: string[]): number {
   const fields = [
     { value: normalized(item.title), weight: 12 },
+    { value: normalized(item.type), weight: 4 },
+    { value: normalized((item.series ?? []).join(' ')), weight: 9 },
     { value: normalized(item.tags.join(' ')), weight: 8 },
     { value: normalized(item.categories.join(' ')), weight: 7 },
     { value: normalized(item.description), weight: 5 },
@@ -422,7 +450,7 @@ function renderSearchResults(items: SearchItem[], terms: string[]): void {
     return;
   }
   searchStatus.textContent =
-    items.length > 0 ? `找到 ${items.length} 篇相关手记` : '没有找到相关手记，换个关键词试试。';
+    items.length > 0 ? `找到 ${items.length} 条相关结果` : '没有找到相关内容，换个关键词试试。';
 
   items.forEach((item, index) => {
     const button = document.createElement('button');
@@ -436,8 +464,21 @@ function renderSearchResults(items: SearchItem[], terms: string[]): void {
     title.textContent = item.title;
     const meta = document.createElement('span');
     meta.className = 'search-result-meta';
-    meta.textContent = [item.date, ...item.categories, ...item.tags.map((tag) => `#${tag}`)].join(
-      ' · ',
+    const type = document.createElement('span');
+    type.className = 'search-result-type';
+    type.textContent = item.type;
+    meta.append(
+      type,
+      document.createTextNode(
+        [
+          item.date,
+          ...(item.series ?? []).map((series) => `系列 · ${series}`),
+          ...item.categories,
+          ...item.tags.map((tag) => `#${tag}`),
+        ]
+          .filter(Boolean)
+          .join(' · '),
+      ),
     );
     const snippet = document.createElement('span');
     snippet.className = 'search-result-snippet';
@@ -672,4 +713,80 @@ document.querySelectorAll<HTMLButtonElement>('[data-share-post]').forEach((butto
 
 document.querySelectorAll<HTMLButtonElement>('[data-print-post]').forEach((button) => {
   button.addEventListener('click', () => window.print());
+});
+
+
+/* Archive filters */
+const archiveFilterForm = document.querySelector<HTMLFormElement>('[data-archive-filters]');
+if (archiveFilterForm) {
+  const selects = [...archiveFilterForm.querySelectorAll<HTMLSelectElement>('[data-archive-filter]')];
+  const items = [...document.querySelectorAll<HTMLElement>('[data-archive-item]')];
+  const yearSections = [...document.querySelectorAll<HTMLElement>('[data-archive-year]')];
+  const status = archiveFilterForm.querySelector<HTMLElement>('[data-archive-status]');
+  const clearButton = archiveFilterForm.querySelector<HTMLButtonElement>('[data-archive-clear]');
+
+  const parseList = (value: string | undefined): string[] => {
+    try {
+      const parsed = JSON.parse(value || '[]') as unknown;
+      return Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === 'string') : [];
+    } catch {
+      return [];
+    }
+  };
+
+  const applyArchiveFilters = () => {
+    const values = Object.fromEntries(
+      selects.map((select) => [select.dataset.archiveFilter || '', select.value]),
+    );
+    let visible = 0;
+    for (const item of items) {
+      const matches =
+        (!values.year || item.dataset.year === values.year) &&
+        (!values.category || parseList(item.dataset.categories).includes(values.category)) &&
+        (!values.tag || parseList(item.dataset.tags).includes(values.tag));
+      item.hidden = !matches;
+      if (matches) visible += 1;
+    }
+    for (const section of yearSections) {
+      const hasVisible = [...section.querySelectorAll<HTMLElement>('[data-archive-item]')].some(
+        (item) => !item.hidden,
+      );
+      section.hidden = !hasVisible;
+    }
+    if (status) {
+      status.textContent =
+        visible === items.length ? `共 ${items.length} 篇手记` : `筛选后 ${visible} 篇手记`;
+    }
+  };
+
+  selects.forEach((select) => select.addEventListener('change', applyArchiveFilters));
+  clearButton?.addEventListener('click', () => {
+    selects.forEach((select) => {
+      select.value = '';
+    });
+    applyArchiveFilters();
+    selects[0]?.focus();
+  });
+  applyArchiveFilters();
+}
+
+/* Keyboard shortcut help */
+const shortcutsDialog = document.querySelector<HTMLDialogElement>('[data-shortcuts-dialog]');
+document.addEventListener('keydown', (event) => {
+  if (event.key !== '?' || event.ctrlKey || event.metaKey || event.altKey) return;
+  const target = event.target;
+  if (
+    target instanceof HTMLInputElement ||
+    target instanceof HTMLTextAreaElement ||
+    target instanceof HTMLSelectElement ||
+    (target instanceof HTMLElement && target.isContentEditable)
+  ) {
+    return;
+  }
+  if (document.querySelector('dialog[open]')) return;
+  event.preventDefault();
+  openDialog(
+    shortcutsDialog,
+    document.activeElement instanceof HTMLElement ? document.activeElement : null,
+  );
 });

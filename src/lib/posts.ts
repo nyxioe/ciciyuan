@@ -7,7 +7,10 @@ export const SITE = {
   subtitle: '记录番剧与生活',
   description: '一个动漫爱好者的个人博客：追番手记、播客与生活。',
   author: 'C Ji',
+  githubUrl: 'https://github.com/nyxioe/ciciyuan',
 };
+
+export const POSTS_PER_PAGE = 6;
 
 export async function getSortedPosts(): Promise<Post[]> {
   const posts = await getCollection('posts', ({ data }) => !data.draft);
@@ -61,12 +64,24 @@ export function readingTimeMinutes(post: Post): number {
   return Math.max(1, Math.ceil(text.length / 400));
 }
 
+export function wordCount(post: Post): number {
+  return plainText(post).replace(/\s/g, '').length;
+}
+
+export function formatWordCount(post: Post): string {
+  return `${wordCount(post).toLocaleString('zh-CN')} 字`;
+}
+
 export function tagHref(tag: string): string {
   return `/tags/${encodeURIComponent(tag)}/`;
 }
 
 export function categoryHref(category: string): string {
   return `/categories/${encodeURIComponent(category)}/`;
+}
+
+export function seriesHref(series: string): string {
+  return `/series/${encodeURIComponent(series)}/`;
 }
 
 export function countTaxonomy(
@@ -108,6 +123,49 @@ export function categorySummaries(posts: Post[]): CategorySummary[] {
   return [...summaries.values()].sort(
     (a, b) => b.count - a.count || a.name.localeCompare(b.name, 'zh-CN'),
   );
+}
+
+export interface SeriesSummary {
+  name: string;
+  count: number;
+  posts: Post[];
+  latest: Post;
+}
+
+export function seriesPosts(posts: Post[], series: string): Post[] {
+  return posts
+    .filter((post) => post.data.series === series)
+    .sort(
+      (a, b) =>
+        (a.data.seriesOrder ?? Number.MAX_SAFE_INTEGER) -
+          (b.data.seriesOrder ?? Number.MAX_SAFE_INTEGER) ||
+        a.data.date.valueOf() - b.data.date.valueOf() ||
+        a.data.title.localeCompare(b.data.title, 'zh-CN'),
+    );
+}
+
+export function seriesSummaries(posts: Post[]): SeriesSummary[] {
+  const names = [...new Set(posts.flatMap((post) => (post.data.series ? [post.data.series] : [])))];
+  return names
+    .map((name) => {
+      const entries = seriesPosts(posts, name);
+      return {
+        name,
+        count: entries.length,
+        posts: entries,
+        latest: [...entries].sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf())[0],
+      };
+    })
+    .sort(
+      (a, b) =>
+        b.latest.data.date.valueOf() - a.latest.data.date.valueOf() ||
+        a.name.localeCompare(b.name, 'zh-CN'),
+    );
+}
+
+export function latestContentUpdate(posts: Post[]): Date | undefined {
+  const dates = posts.map((post) => post.data.updated ?? post.data.date);
+  return dates.sort((a, b) => b.valueOf() - a.valueOf())[0];
 }
 
 export function plainText(post: Post): string {
@@ -159,6 +217,9 @@ export function markdownDocument(post: Post): string {
   if (post.data.updated) lines.push(`updated: ${shanghaiDateTime(post.data.updated)}`);
   if (post.data.description) lines.push(`description: ${yamlString(post.data.description)}`);
   if (post.data.cover) lines.push(`cover: ${yamlString(post.data.cover)}`);
+  if (post.data.coverAlt) lines.push(`coverAlt: ${yamlString(post.data.coverAlt)}`);
+  if (post.data.series) lines.push(`series: ${yamlString(post.data.series)}`);
+  if (post.data.seriesOrder) lines.push(`seriesOrder: ${post.data.seriesOrder}`);
   lines.push(`draft: ${post.data.draft}`);
   lines.push(`sticky: ${post.data.sticky}`);
   lines.push(`tags:${yamlList(post.data.tags)}`);

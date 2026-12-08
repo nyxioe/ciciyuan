@@ -1,16 +1,36 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import NavIcon from '../components/NavIcon.astro';
+import { getSortedPosts } from '../lib/posts';
+
+const posts = await getSortedPosts();
+const randomPostUrls = posts.map((post) => `/posts/${post.id}/`);
 ---
 
-<BaseLayout title="页面不存在">
+<BaseLayout
+  title="页面不存在"
+  description="次元手记的这个页面不存在，可以搜索、随机打开一篇手记或查看归档。"
+  noindex
+>
   <section class="empty-state">
     <span class="empty-petal" aria-hidden="true"></span>
     <p class="eyebrow">NOT FOUND</p>
     <h1>404</h1>
-    <p>这页手记好像走丢了，回到书架继续逛吧。</p>
+    <p>这页手记好像走丢了。搜索一下，或从书架随机抽一篇继续逛。</p>
     <div class="hero-actions empty-actions">
-      <a class="button button-primary" href="/">回到首页</a>
+      <button class="button button-primary" type="button" data-search-open>
+        <NavIcon name="search" /> 搜索手记
+      </button>
+      <button
+        class="button button-ghost"
+        type="button"
+        data-random-post
+        data-post-urls={JSON.stringify(randomPostUrls)}
+      >
+        <NavIcon name="shuffle" /> 随机手记
+      </button>
       <a class="button button-ghost" href="/archive/">查看归档</a>
+      <a class="button button-ghost" href="/">回到首页</a>
     </div>
   </section>
 </BaseLayout>

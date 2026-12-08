@@ -11,12 +11,15 @@
         "build": "astro build",
         "dev": "astro dev",
         "preview": "astro preview",
-        "check": "astro check"
+        "check": "astro check",
+        "new": "node scripts/new-post.mjs",
+        "test:dist": "node scripts/check-dist.mjs"
     },
     "type": "module",
     "version": "1.0.0",
     "devDependencies": {
         "@astrojs/check": "^0.9.12",
+        "@astrojs/markdown-satteri": "^0.4.10",
         "typescript": "^6.0.3"
     }
 }

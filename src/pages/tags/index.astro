@@ -1,12 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import { countTaxonomy, getSortedPosts, tagHref } from '../../lib/posts';
 
 const posts = await getSortedPosts();
 const tags = countTaxonomy(posts, 'tags');
 ---
 
-<BaseLayout title="标签">
+<BaseLayout title="标签" description="按标签浏览次元手记，从作品、季度与主题找到相关文章。">
+  <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '标签' }]} />
   <section class="page-intro">
     <p class="eyebrow">TAGS</p>
     <h1 class="page-title">标签</h1>

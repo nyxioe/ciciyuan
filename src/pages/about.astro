@@ -1,6 +1,7 @@
 ---
 import { getEntry, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import AuthorMark from '../components/AuthorMark.astro';
 import { SITE, categorySummaries, categoryHref, getSortedPosts } from '../lib/posts';
 
@@ -13,7 +14,11 @@ const posts = await getSortedPosts();
 const categories = categorySummaries(posts);
 ---
 
-<BaseLayout title={about.data.title}>
+<BaseLayout
+  title={about.data.title}
+  description="关于 C Ji 与次元手记：记录番剧、动漫播客和生活碎片的个人博客。"
+>
+  <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '关于' }]} />
   <article class="about-page">
     <header class="about-profile">
       <AuthorMark size="large" />

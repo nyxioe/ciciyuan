@@ -1,7 +1,9 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumbs from '../components/Breadcrumbs.astro';
 import {
   categoryHref,
+  countTaxonomy,
   formatDate,
   getSortedPosts,
   isoDate,
@@ -11,6 +13,8 @@ import {
 
 const posts = await getSortedPosts();
 const years = [...new Set(posts.map((post) => yearInShanghai(post.data.date)))];
+const categories = countTaxonomy(posts, 'categories');
+const tags = countTaxonomy(posts, 'tags');
 
 const postsByDay = new Map<string, number>();
 for (const post of posts) {
@@ -43,12 +47,46 @@ const activeDayCount = activityDays.filter((day) => day.count > 0).length;
 const activityPostCount = activityDays.reduce((sum, day) => sum + day.count, 0);
 ---
 
-<BaseLayout title="归档">
+<BaseLayout
+  title="归档"
+  description="按年份、分类和标签筛选次元手记的全部文章，并查看写作活动。"
+>
+  <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '归档' }]} />
   <section class="page-intro">
     <p class="eyebrow">ARCHIVE</p>
     <h1 class="page-title">归档</h1>
     <p>沿着时间线，回看每一页手记。</p>
   </section>
+
+  <form class="archive-filters" data-archive-filters aria-label="归档筛选">
+    <label>
+      年份
+      <select name="year" data-archive-filter="year">
+        <option value="">全部年份</option>
+        {years.map((year) => <option value={String(year)}>{year}</option>)}
+      </select>
+    </label>
+    <label>
+      分类
+      <select name="category" data-archive-filter="category">
+        <option value="">全部分类</option>
+        {categories.map(([category]) => <option value={category}>{category}</option>)}
+      </select>
+    </label>
+    <label>
+      标签
+      <select name="tag" data-archive-filter="tag">
+        <option value="">全部标签</option>
+        {tags.map(([tag]) => <option value={tag}>#{tag}</option>)}
+      </select>
+    </label>
+    <button class="button button-ghost" type="button" data-archive-clear>
+      清除筛选
+    </button>
+    <p class="archive-filter-status" role="status" aria-live="polite" data-archive-status>
+      共 {posts.length} 篇手记
+    </p>
+  </form>
 
   <section class="activity-card" aria-labelledby="writing-activity-title">
     <div class="activity-heading">
@@ -87,7 +125,11 @@ const activityPostCount = activityDays.reduce((sum, day) => sum + day.count, 0);
 
   {
     years.map((year) => (
-      <section class="archive-year-section" aria-labelledby={`archive-${year}`}>
+      <section
+        class="archive-year-section"
+        aria-labelledby={`archive-${year}`}
+        data-archive-year={year}
+      >
         <h2 class="archive-year" id={`archive-${year}`}>
           {year}
         </h2>
@@ -95,7 +137,13 @@ const activityPostCount = activityDays.reduce((sum, day) => sum + day.count, 0);
           {posts
             .filter((post) => yearInShanghai(post.data.date) === year)
             .map((post) => (
-              <li class="timeline-item">
+              <li
+                class="timeline-item"
+                data-archive-item
+                data-year={yearInShanghai(post.data.date)}
+                data-categories={JSON.stringify(post.data.categories)}
+                data-tags={JSON.stringify(post.data.tags)}
+              >
                 <span class="timeline-dot" aria-hidden="true" />
                 <div class="timeline-card">
                   <p class="post-meta">

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
 import CategoryCard from '../../components/CategoryCard.astro';
 import { categorySummaries, getSortedPosts } from '../../lib/posts';
 
@@ -7,7 +8,8 @@ const posts = await getSortedPosts();
 const categories = categorySummaries(posts);
 ---
 
-<BaseLayout title="分类">
+<BaseLayout title="分类" description="按分类浏览次元手记：追番手记、播客手记与生活记录。">
+  <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '分类' }]} />
   <section class="page-intro">
     <p class="eyebrow">CATEGORIES</p>
     <h1 class="page-title">分类</h1>

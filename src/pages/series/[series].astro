@@ -1,0 +1,51 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumbs from '../../components/Breadcrumbs.astro';
+import PostCard from '../../components/PostCard.astro';
+import { getSortedPosts, seriesSummaries, type Post } from '../../lib/posts';
+
+interface Props {
+  series: string;
+  posts: Post[];
+}
+
+export async function getStaticPaths() {
+  const posts = await getSortedPosts();
+  return seriesSummaries(posts).map((item) => ({
+    params: { series: item.name },
+    props: { series: item.name, posts: item.posts },
+  }));
+}
+
+const { series, posts } = Astro.props;
+---
+
+<BaseLayout
+  title={`系列：${series}`}
+  description={`「${series}」系列共 ${posts.length} 篇手记，按系列顺序阅读 C Ji 的记录。`}
+>
+  <Breadcrumbs
+    items={[
+      { label: '首页', href: '/' },
+      { label: '系列', href: '/series/' },
+      { label: series },
+    ]}
+  />
+  <section class="page-intro">
+    <p class="eyebrow">SERIES</p>
+    <h1 class="page-title">{series}</h1>
+    <p>共 {posts.length} 篇，按系列顺序排列。</p>
+  </section>
+  <ol class="series-post-list">
+    {
+      posts.map((post, index) => (
+        <li>
+          <span class="series-order" aria-label={`系列第 ${post.data.seriesOrder ?? index + 1} 篇`}>
+            {String(post.data.seriesOrder ?? index + 1).padStart(2, '0')}
+          </span>
+          <PostCard post={post} variant="list" />
+        </li>
+      ))
+    }
+  </ol>
+</BaseLayout>

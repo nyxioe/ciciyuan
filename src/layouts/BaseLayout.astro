@@ -1,0 +1,59 @@
+---
+import '../styles/global.css';
+import { SITE } from '../lib/posts';
+
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const { title, description = SITE.description } = Astro.props;
+const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${SITE.subtitle}`;
+const pathname = Astro.url.pathname;
+const nav = [
+  { href: '/', label: '首页' },
+  { href: '/archive/', label: '归档' },
+  { href: '/tags/', label: '标签' },
+  { href: '/about/', label: '关于' },
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{pageTitle}</title>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/">
+        <span class="brand-mark" aria-hidden="true">✿</span>
+        <span>{SITE.title}</span>
+      </a>
+      <nav aria-label="主导航">
+        {
+          nav.map((item) => (
+            <a
+              href={item.href}
+              class:list={{ active: pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href)) }}
+              aria-current={pathname === item.href ? 'page' : undefined}
+            >
+              {item.label}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <p>{SITE.title} · {SITE.subtitle}</p>
+      <p>由 {SITE.author} 记录 · Astro 静态生成</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PostCard from '../components/PostCard.astro';
+import { SITE, getSortedPosts } from '../lib/posts';
+
+const posts = await getSortedPosts();
+---
+
+<BaseLayout>
+  <section class="hero">
+    <img src="/img/banner.svg" alt="" width="1600" height="600" />
+    <div class="hero-copy">
+      <p class="eyebrow">ANIME NOTES</p>
+      <h1>{SITE.title}</h1>
+      <p class="hero-subtitle">{SITE.subtitle}</p>
+      <p class="hero-description">{SITE.description}</p>
+    </div>
+  </section>
+
+  <section aria-labelledby="latest-posts">
+    <div class="section-heading">
+      <h2 id="latest-posts">最新手记</h2>
+      <p>共 {posts.length} 篇</p>
+    </div>
+    <div class="post-grid">
+      {posts.map((post) => <PostCard post={post} />)}
+    </div>
+  </section>
+</BaseLayout>

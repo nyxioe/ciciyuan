@@ -1,0 +1,43 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { excerpt, formatDate, isoDate, tagHref } from '../../lib/posts';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('posts');
+  return posts.map((post) => ({
+    params: { id: post.id },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+---
+
+<BaseLayout title={post.data.title} description={excerpt(post)}>
+  <article class="article-shell">
+    <div class="article-cover">
+      <img src="/img/banner.svg" alt="" width="1600" height="600" />
+    </div>
+    <p class="post-meta">
+      <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+      {post.data.categories.map((category) => <span class="category">{category}</span>)}
+    </p>
+    <h1>{post.data.title}</h1>
+    {
+      post.data.tags.length > 0 && (
+        <ul class="tag-list" aria-label="标签">
+          {post.data.tags.map((tag) => (
+            <li>
+              <a href={tagHref(tag)}>#{tag}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>

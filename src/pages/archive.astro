@@ -1,0 +1,39 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { formatDate, getSortedPosts, isoDate } from '../lib/posts';
+
+const posts = await getSortedPosts();
+const years = [...new Set(posts.map((post) => post.data.date.getFullYear()))];
+---
+
+<BaseLayout title="归档">
+  <div class="page-shell">
+    <section class="page-intro">
+      <p class="eyebrow">ARCHIVE</p>
+      <h1 class="page-title">归档</h1>
+      <p>按时间回看写过的手记。</p>
+    </section>
+    {
+      years.map((year) => (
+        <section aria-labelledby={`archive-${year}`}>
+          <h2 class="archive-year" id={`archive-${year}`}>
+            {year}
+          </h2>
+          <ul class="archive-list">
+            {posts
+              .filter((post) => post.data.date.getFullYear() === year)
+              .map((post) => (
+                <li>
+                  <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+                  <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+                  {post.data.categories.map((category) => (
+                    <span class="category">{category}</span>
+                  ))}
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+</BaseLayout>

@@ -1,7 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostCard from '../../components/PostCard.astro';
-import { getSortedPosts } from '../../lib/posts';
+import { getSortedPosts, type Post } from '../../lib/posts';
+
+interface Props {
+  tag: string;
+  posts: Post[];
+}
 
 export async function getStaticPaths() {
   const posts = await getSortedPosts();

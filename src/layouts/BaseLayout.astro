@@ -13,6 +13,7 @@ const pathname = Astro.url.pathname;
 const nav = [
   { href: '/', label: '首页' },
   { href: '/archive/', label: '归档' },
+  { href: '/categories/', label: '分类' },
   { href: '/tags/', label: '标签' },
   { href: '/about/', label: '关于' },
 ];
@@ -29,6 +30,7 @@ const nav = [
     <title>{pageTitle}</title>
   </head>
   <body>
+    <a class="skip-link" href="#main-content">跳到正文</a>
     <header class="site-header">
       <a class="brand" href="/">
         <span class="brand-mark" aria-hidden="true">✿</span>
@@ -48,7 +50,7 @@ const nav = [
         }
       </nav>
     </header>
-    <main>
+    <main id="main-content" tabindex="-1">
       <slot />
     </main>
     <footer class="site-footer">

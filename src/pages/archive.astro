@@ -1,9 +1,15 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { formatDate, getSortedPosts, isoDate } from '../lib/posts';
+import {
+  categoryHref,
+  formatDate,
+  getSortedPosts,
+  isoDate,
+  yearInShanghai,
+} from '../lib/posts';
 
 const posts = await getSortedPosts();
-const years = [...new Set(posts.map((post) => post.data.date.getFullYear()))];
+const years = [...new Set(posts.map((post) => yearInShanghai(post.data.date)))];
 ---
 
 <BaseLayout title="归档">
@@ -21,13 +27,17 @@ const years = [...new Set(posts.map((post) => post.data.date.getFullYear()))];
           </h2>
           <ul class="archive-list">
             {posts
-              .filter((post) => post.data.date.getFullYear() === year)
+              .filter((post) => yearInShanghai(post.data.date) === year)
               .map((post) => (
                 <li>
-                  <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+                  <time datetime={isoDate(post.data.date)}>
+                    {formatDate(post.data.date)}
+                  </time>
                   <a href={`/posts/${post.id}/`}>{post.data.title}</a>
                   {post.data.categories.map((category) => (
-                    <span class="category">{category}</span>
+                    <a class="category" href={categoryHref(category)}>
+                      {category}
+                    </a>
                   ))}
                 </li>
               ))}

@@ -1,0 +1,29 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { categoryHref, countTaxonomy, getSortedPosts } from '../../lib/posts';
+
+const posts = await getSortedPosts();
+const categories = countTaxonomy(posts, 'categories');
+---
+
+<BaseLayout title="分类">
+  <div class="page-shell">
+    <section class="page-intro">
+      <p class="eyebrow">CATEGORIES</p>
+      <h1 class="page-title">分类</h1>
+      <p>按手记的类型慢慢逛。</p>
+    </section>
+    <ul class="tag-cloud">
+      {
+        categories.map(([category, count]) => (
+          <li>
+            <a href={categoryHref(category)}>
+              {category}
+              <span>{count} 篇</span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</BaseLayout>

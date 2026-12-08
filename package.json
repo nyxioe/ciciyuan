@@ -10,8 +10,13 @@
     "scripts": {
         "build": "astro build",
         "dev": "astro dev",
-        "preview": "astro preview"
+        "preview": "astro preview",
+        "check": "astro check"
     },
     "type": "module",
-    "version": "1.0.0"
+    "version": "1.0.0",
+    "devDependencies": {
+        "@astrojs/check": "^0.9.12",
+        "typescript": "^6.0.3"
+    }
 }

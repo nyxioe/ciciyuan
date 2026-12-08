@@ -10,7 +10,7 @@ export const SITE = {
 };
 
 export async function getSortedPosts(): Promise<Post[]> {
-  const posts = await getCollection('posts');
+  const posts = await getCollection('posts', ({ data }) => !data.draft);
   return posts.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 
@@ -32,6 +32,15 @@ export function isoDate(date: Date): string {
   }).format(date);
 }
 
+export function yearInShanghai(date: Date): number {
+  return Number(
+    new Intl.DateTimeFormat('en', {
+      year: 'numeric',
+      timeZone: 'Asia/Shanghai',
+    }).format(date),
+  );
+}
+
 export function excerpt(post: Post, maxLength = 96): string {
   if (post.data.description) return post.data.description;
   const text = (post.body ?? '')
@@ -42,6 +51,55 @@ export function excerpt(post: Post, maxLength = 96): string {
   return text.length > maxLength ? `${text.slice(0, maxLength)}…` : text;
 }
 
+export function readingTimeMinutes(post: Post): number {
+  const text = (post.body ?? '')
+    .replace(/```[\s\S]*?```/g, '')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/[#>*_`~-]/g, '')
+    .replace(/\s/g, '');
+  return Math.max(1, Math.ceil(text.length / 400));
+}
+
 export function tagHref(tag: string): string {
   return `/tags/${encodeURIComponent(tag)}/`;
+}
+
+export function categoryHref(category: string): string {
+  return `/categories/${encodeURIComponent(category)}/`;
+}
+
+export function countTaxonomy(
+  posts: Post[],
+  field: 'tags' | 'categories',
+): [string, number][] {
+  const counts = new Map<string, number>();
+  for (const post of posts) {
+    for (const value of new Set(post.data[field])) {
+      counts.set(value, (counts.get(value) ?? 0) + 1);
+    }
+  }
+  return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0], 'zh-CN'));
+}
+
+export function relatedPosts(post: Post, posts: Post[], limit = 3): Post[] {
+  const tags = new Set(post.data.tags);
+  const categories = new Set(post.data.categories);
+
+  return posts
+    .filter((candidate) => candidate.id !== post.id)
+    .map((candidate) => ({
+      candidate,
+      score:
+        candidate.data.tags.filter((tag) => tags.has(tag)).length * 2 +
+        candidate.data.categories.filter((category) => categories.has(category)).length,
+    }))
+    .filter(({ score }) => score > 0)
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        b.candidate.data.date.valueOf() - a.candidate.data.date.valueOf(),
+    )
+    .slice(0, limit)
+    .map(({ candidate }) => candidate);
 }

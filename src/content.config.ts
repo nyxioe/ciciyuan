@@ -2,14 +2,22 @@ import { defineCollection } from 'astro:content';
 import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
+const uniqueStrings = z
+  .array(z.string())
+  .default([])
+  .transform((values) => [...new Set(values)]);
+
 const posts = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/posts' }),
   schema: z.object({
     title: z.string(),
     date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
     description: z.string().optional(),
-    tags: z.array(z.string()).default([]),
-    categories: z.array(z.string()).default([]),
+    cover: z.string().optional(),
+    draft: z.boolean().default(false),
+    tags: uniqueStrings,
+    categories: uniqueStrings,
   }),
 });
 

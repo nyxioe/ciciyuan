@@ -1,28 +1,76 @@
 ---
-import { getCollection, render } from 'astro:content';
+import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { excerpt, formatDate, isoDate, tagHref } from '../../lib/posts';
+import PostCard from '../../components/PostCard.astro';
+import {
+  categoryHref,
+  excerpt,
+  formatDate,
+  getSortedPosts,
+  isoDate,
+  readingTimeMinutes,
+  relatedPosts,
+  tagHref,
+  type Post,
+} from '../../lib/posts';
+
+interface Props {
+  post: Post;
+  older?: Post;
+  newer?: Post;
+  related: Post[];
+}
 
 export async function getStaticPaths() {
-  const posts = await getCollection('posts');
-  return posts.map((post) => ({
+  const posts = await getSortedPosts();
+  return posts.map((post, index) => ({
     params: { id: post.id },
-    props: { post },
+    props: {
+      post,
+      newer: posts[index - 1],
+      older: posts[index + 1],
+      related: relatedPosts(post, posts),
+    },
   }));
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post);
+const { post, older, newer, related } = Astro.props;
+const { Content, headings } = await render(post);
+const toc = headings.filter((heading) => heading.depth === 2 || heading.depth === 3);
+const showUpdated =
+  post.data.updated && post.data.updated.valueOf() !== post.data.date.valueOf();
 ---
 
 <BaseLayout title={post.data.title} description={excerpt(post)}>
   <article class="article-shell">
     <div class="article-cover">
-      <img src="/img/banner.svg" alt="" width="1600" height="600" />
+      <img
+        src={post.data.cover ?? '/img/banner.svg'}
+        alt=""
+        width="1600"
+        height="600"
+      />
     </div>
     <p class="post-meta">
       <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
-      {post.data.categories.map((category) => <span class="category">{category}</span>)}
+      {
+        showUpdated && post.data.updated && (
+          <span>
+            更新于{' '}
+            <time datetime={isoDate(post.data.updated)}>
+              {formatDate(post.data.updated)}
+            </time>
+          </span>
+        )
+      }
+      <span>约 {readingTimeMinutes(post)} 分钟</span>
+      {
+        post.data.categories.map((category) => (
+          <a class="category" href={categoryHref(category)}>
+            {category}
+          </a>
+        ))
+      }
     </p>
     <h1>{post.data.title}</h1>
     {
@@ -36,8 +84,58 @@ const { Content } = await render(post);
         </ul>
       )
     }
+    {
+      toc.length > 0 && (
+        <nav class="article-toc" aria-label="文章目录">
+          <h2>目录</h2>
+          <ol>
+            {toc.map((heading) => (
+              <li class:list={{ 'toc-sub': heading.depth === 3 }}>
+                <a href={`#${heading.slug}`}>{heading.text}</a>
+              </li>
+            ))}
+          </ol>
+        </nav>
+      )
+    }
     <div class="prose">
       <Content />
     </div>
   </article>
+
+  {
+    (older || newer) && (
+      <nav class="post-nav" aria-label="文章导航">
+        {older ? (
+          <a class="post-nav-link" href={`/posts/${older.id}/`}>
+            <span>较旧一篇</span>
+            <strong>{older.data.title}</strong>
+          </a>
+        ) : (
+          <span />
+        )}
+        {newer && (
+          <a class="post-nav-link post-nav-newer" href={`/posts/${newer.id}/`}>
+            <span>较新一篇</span>
+            <strong>{newer.data.title}</strong>
+          </a>
+        )}
+      </nav>
+    )
+  }
+
+  {
+    related.length > 0 && (
+      <section class="related-posts" aria-labelledby="related-posts-title">
+        <div class="section-heading">
+          <h2 id="related-posts-title">相关文章</h2>
+        </div>
+        <div class="post-grid">
+          {related.map((relatedPost) => (
+            <PostCard post={relatedPost} />
+          ))}
+        </div>
+      </section>
+    )
+  }
 </BaseLayout>

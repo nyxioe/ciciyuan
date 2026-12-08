@@ -56,6 +56,23 @@ npx wrangler pages deploy public/ --project-name ciciyuan
 
 以后更新：`npx hexo generate` 后再跑一遍上面那条 deploy 命令。
 
+## GitLab + Cloudflare Pages（自动部署）
+
+代码已是 Git 仓库（main 分支，已提交），推到 GitLab 后接 Cloudflare Pages，之后每次 push 自动重新部署。
+
+**Cloudflare Pages 连接设置：**
+
+- 构建命令：`npm run build`
+- 输出目录：`public`
+- Node 版本：24（项目里已有 `.nvmrc`）
+- 根目录：仓库根目录
+
+**部署公钥（加到 GitLab 仓库的 Deploy keys，允许写入）：**
+
+```
+ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICFaVqS1A912R0T1lt3A8It0bP0rQTycwOUuanwAYHNy hatch
+```
+
 ## 说明
 
 - 主题：hexo-theme-butterfly 5.7.3（npm 安装），粉色主题色 `#FF8FB3`，横幅图与默认封面为本地 SVG（`source/img/banner.svg` / `source/img/cover-default.svg`）。

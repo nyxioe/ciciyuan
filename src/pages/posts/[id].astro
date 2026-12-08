@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import AuthorMark from '../../components/AuthorMark.astro';
+import NavIcon from '../../components/NavIcon.astro';
 import PostCard from '../../components/PostCard.astro';
 import {
   SITE,
@@ -52,6 +53,8 @@ const showUpdated =
           alt=""
           width="1200"
           height="675"
+          loading="eager"
+          fetchpriority="high"
         />
         {post.data.sticky && <span class="sticky-badge">置顶</span>}
       </div>
@@ -100,6 +103,25 @@ const showUpdated =
             </ul>
           )
         }
+        <div class="article-actions" aria-label="文章操作">
+          <button type="button" data-copy-link>
+            <NavIcon name="link" /> 复制链接
+          </button>
+          <button
+            type="button"
+            data-share-post
+            data-title={post.data.title}
+            data-text={excerpt(post)}
+          >
+            <NavIcon name="share" /> 分享
+          </button>
+          <a href={`/posts/${post.id}.md`} download={`${post.id}.md`}>
+            <NavIcon name="download" /> 下载 Markdown
+          </a>
+          <button type="button" data-print-post>
+            <NavIcon name="printer" /> 打印
+          </button>
+        </div>
       </div>
     </header>
 
@@ -112,12 +134,13 @@ const showUpdated =
       {
         toc.length > 0 && (
           <aside class="article-toc-wrap">
-            <nav class="article-toc" aria-label="文章目录">
+            <nav class="article-toc" aria-label="文章目录" data-article-toc>
               <h2>目录</h2>
+              <div class="toc-thread" aria-hidden="true"><span></span></div>
               <ol>
                 {toc.map((heading) => (
                   <li class:list={{ 'toc-sub': heading.depth === 3 }}>
-                    <a href={`#${heading.slug}`}>{heading.text}</a>
+                    <a href={`#${heading.slug}`} data-toc-link>{heading.text}</a>
                   </li>
                 ))}
               </ol>

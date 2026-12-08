@@ -11,6 +11,36 @@ import {
 
 const posts = await getSortedPosts();
 const years = [...new Set(posts.map((post) => yearInShanghai(post.data.date)))];
+
+const postsByDay = new Map<string, number>();
+for (const post of posts) {
+  const day = isoDate(post.data.date);
+  postsByDay.set(day, (postsByDay.get(day) ?? 0) + 1);
+}
+const shanghaiTodayParts = new Intl.DateTimeFormat('en-CA', {
+  year: 'numeric',
+  month: '2-digit',
+  day: '2-digit',
+  timeZone: 'Asia/Shanghai',
+}).formatToParts(new Date());
+const shanghaiToday = Object.fromEntries(
+  shanghaiTodayParts.map((part) => [part.type, Number(part.value)]),
+);
+const today = new Date(Date.UTC(shanghaiToday.year, shanghaiToday.month - 1, shanghaiToday.day));
+const calendarStart = new Date(today);
+calendarStart.setUTCDate(today.getUTCDate() - today.getUTCDay() - 25 * 7);
+const activityDays = Array.from({ length: 26 * 7 }, (_, index) => {
+  const date = new Date(calendarStart);
+  date.setUTCDate(calendarStart.getUTCDate() + index);
+  const key = date.toISOString().slice(0, 10);
+  return {
+    key,
+    count: postsByDay.get(key) ?? 0,
+    future: date.valueOf() > today.valueOf(),
+  };
+});
+const activeDayCount = activityDays.filter((day) => day.count > 0).length;
+const activityPostCount = activityDays.reduce((sum, day) => sum + day.count, 0);
 ---
 
 <BaseLayout title="归档">
@@ -18,6 +48,41 @@ const years = [...new Set(posts.map((post) => yearInShanghai(post.data.date)))];
     <p class="eyebrow">ARCHIVE</p>
     <h1 class="page-title">归档</h1>
     <p>沿着时间线，回看每一页手记。</p>
+  </section>
+
+  <section class="activity-card" aria-labelledby="writing-activity-title">
+    <div class="activity-heading">
+      <div>
+        <p class="section-kicker">WRITING ACTIVITY</p>
+        <h2 id="writing-activity-title">写作活动</h2>
+      </div>
+      <p>最近 26 周 · {activeDayCount} 个写作日 · {activityPostCount} 篇</p>
+    </div>
+    <div
+      class="activity-grid"
+      role="img"
+      aria-label={`最近 26 周写作活动：${activeDayCount} 个写作日，共发布 ${activityPostCount} 篇文章。`}
+    >
+      {
+        activityDays.map((day) => (
+          <span
+            class:list={[
+              'activity-cell',
+              { 'is-active': day.count > 0, 'is-busy': day.count > 1, 'is-future': day.future },
+            ]}
+            title={`${day.key}：${day.count} 篇`}
+            aria-hidden="true"
+          />
+        ))
+      }
+    </div>
+    <div class="activity-legend" aria-hidden="true">
+      <span>少</span>
+      <span class="activity-cell"></span>
+      <span class="activity-cell is-active"></span>
+      <span class="activity-cell is-busy"></span>
+      <span>多</span>
+    </div>
   </section>
 
   {

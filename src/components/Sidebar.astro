@@ -1,5 +1,6 @@
 ---
 import AuthorMark from './AuthorMark.astro';
+import NavIcon from './NavIcon.astro';
 import {
   SITE,
   categoryHref,
@@ -15,9 +16,13 @@ const posts = await getSortedPosts();
 const categories = categorySummaries(posts);
 const tags = countTaxonomy(posts, 'tags');
 const recentPosts = posts.slice(0, 3);
+const randomPostUrls = posts.map((post) => `/posts/${post.id}/`);
 ---
 
-<aside class="sidebar" aria-label="站点侧边栏">
+<aside class="sidebar" id="site-sidebar" aria-label="站点侧边栏">
+  <button class="sidebar-close icon-button" type="button" aria-label="关闭侧边栏" data-drawer-close>
+    <NavIcon name="close" />
+  </button>
   <section class="sidebar-card author-card" aria-labelledby="sidebar-author-name">
     <div class="author-card-main">
       <AuthorMark size="large" />
@@ -44,6 +49,23 @@ const recentPosts = posts.slice(0, 3);
         <dd>{tags.length}</dd>
       </div>
     </dl>
+  </section>
+
+  <section class="sidebar-card announcement-card" aria-labelledby="sidebar-announcement">
+    <div class="announcement-heading">
+      <span class="announcement-icon"><NavIcon name="megaphone" /></span>
+      <p class="widget-title" id="sidebar-announcement">公告</p>
+    </div>
+    <p>每周一更新动漫播客手记，也会把追番的节点慢慢记在这里。</p>
+    <button
+      class="random-post-button"
+      type="button"
+      data-random-post
+      data-post-urls={JSON.stringify(randomPostUrls)}
+    >
+      <NavIcon name="shuffle" />
+      随机手记
+    </button>
   </section>
 
   <section class="sidebar-card sidebar-widget" aria-labelledby="sidebar-categories">

@@ -38,18 +38,40 @@ function isActive(href: string): boolean {
     <title>{pageTitle}</title>
     <script is:inline>
       (() => {
+        const root = document.documentElement;
         try {
-          const saved = window.localStorage.getItem('ciciyuan-theme');
+          const legacyTheme = window.localStorage.getItem('ciciyuan-theme');
+          const savedPreference = window.localStorage.getItem('ciciyuan-theme-preference');
+          const preference =
+            savedPreference === 'system' || savedPreference === 'light' || savedPreference === 'dark'
+              ? savedPreference
+              : legacyTheme === 'light' || legacyTheme === 'dark'
+                ? legacyTheme
+                : 'system';
           const theme =
-            saved === 'light' || saved === 'dark'
-              ? saved
-              : window.matchMedia('(prefers-color-scheme: dark)').matches
+            preference === 'system'
+              ? window.matchMedia('(prefers-color-scheme: dark)').matches
                 ? 'dark'
-                : 'light';
-          document.documentElement.dataset.theme = theme;
-          document.documentElement.style.colorScheme = theme;
+                : 'light'
+              : preference;
+          const savedMotion = window.localStorage.getItem('ciciyuan-motion');
+          const motion =
+            savedMotion === 'full' || savedMotion === 'reduced' || savedMotion === 'off'
+              ? savedMotion
+              : window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                ? 'reduced'
+                : 'full';
+          const savedFontSize = window.localStorage.getItem('ciciyuan-font-size');
+          root.dataset.theme = theme;
+          root.dataset.themePreference = preference;
+          root.dataset.motion = motion;
+          root.dataset.fontSize = savedFontSize === 'large' ? 'large' : 'standard';
+          root.style.colorScheme = theme;
         } catch {
-          document.documentElement.dataset.theme = 'light';
+          root.dataset.theme = 'light';
+          root.dataset.themePreference = 'system';
+          root.dataset.motion = 'full';
+          root.dataset.fontSize = 'standard';
         }
       })();
     </script>
@@ -58,8 +80,19 @@ function isActive(href: string): boolean {
     <a class="skip-link" href="#main-content">跳到正文</a>
     {showProgress && <div class="reading-progress" aria-hidden="true"><span></span></div>}
 
-    <header class="site-header">
+    <header class="site-header" data-site-header>
       <div class="header-inner">
+        <button
+          class="icon-button drawer-toggle"
+          type="button"
+          aria-label="打开侧边栏"
+          aria-controls="site-sidebar"
+          aria-expanded="false"
+          data-drawer-open
+        >
+          <NavIcon name="menu" />
+        </button>
+
         <a class="brand" href="/" aria-label={`${SITE.title}首页`}>
           <AuthorMark size="small" />
           <span class="brand-copy">
@@ -68,7 +101,8 @@ function isActive(href: string): boolean {
           </span>
         </a>
 
-        <nav class="site-nav" aria-label="主导航">
+        <nav class="site-nav" aria-label="主导航" data-site-nav>
+          <span class="nav-indicator" aria-hidden="true" data-nav-indicator></span>
           {
             nav.map((item) => (
               <a
@@ -83,18 +117,46 @@ function isActive(href: string): boolean {
           }
         </nav>
 
-        <button
-          class="theme-toggle"
-          type="button"
-          aria-label="切换到深色模式"
-          aria-pressed="false"
-          data-theme-toggle
-        >
-          <span class="theme-icon theme-icon-sun"><NavIcon name="sun" /></span>
-          <span class="theme-icon theme-icon-moon"><NavIcon name="moon" /></span>
-        </button>
+        <div class="header-actions">
+          <button
+            class="icon-button"
+            type="button"
+            aria-label="搜索文章（Ctrl 或 Command 加 K）"
+            aria-haspopup="dialog"
+            data-search-open
+          >
+            <NavIcon name="search" />
+          </button>
+          <button
+            class="icon-button"
+            type="button"
+            aria-label="打开阅读设置"
+            aria-haspopup="dialog"
+            data-settings-open
+          >
+            <NavIcon name="settings" />
+          </button>
+          <button
+            class="theme-toggle"
+            type="button"
+            aria-label="切换到深色模式"
+            aria-pressed="false"
+            data-theme-toggle
+          >
+            <span class="theme-icon theme-icon-sun"><NavIcon name="sun" /></span>
+            <span class="theme-icon theme-icon-moon"><NavIcon name="moon" /></span>
+          </button>
+        </div>
       </div>
     </header>
+
+    <button
+      class="drawer-overlay"
+      type="button"
+      aria-label="关闭侧边栏"
+      data-drawer-overlay
+      hidden
+    ></button>
 
     <div class="site-shell">
       <Sidebar />
@@ -120,54 +182,106 @@ function isActive(href: string): boolean {
           回到顶部
         </a>
       </div>
-      <p class="footer-note">Astro 静态生成 · 原创樱花手帐主题</p>
+      <p class="footer-note">Astro 静态生成 · 原创粉蓝樱花手帐主题</p>
     </footer>
 
     <button class="back-to-top" type="button" aria-label="回到顶部" data-back-to-top>
       <NavIcon name="arrow-up" />
     </button>
 
-    <script is:inline>
-      (() => {
-        const root = document.documentElement;
-        const toggle = document.querySelector('[data-theme-toggle]');
+    <dialog class="site-dialog search-dialog" aria-labelledby="search-title" data-search-dialog>
+      <div class="dialog-shell">
+        <div class="dialog-heading">
+          <div>
+            <p class="section-kicker">SEARCH</p>
+            <h2 id="search-title">搜索手记</h2>
+          </div>
+          <button class="icon-button" type="button" aria-label="关闭搜索" data-dialog-close>
+            <NavIcon name="close" />
+          </button>
+        </div>
+        <label class="search-field">
+          <NavIcon name="search" />
+          <span class="visually-hidden">搜索关键词</span>
+          <input
+            type="search"
+            placeholder="搜索标题、标签、分类或正文…"
+            autocomplete="off"
+            aria-controls="search-results"
+            aria-describedby="search-status"
+            data-search-input
+          />
+          <kbd>Esc</kbd>
+        </label>
+        <p class="search-status" id="search-status" role="status" aria-live="polite" data-search-status>
+          输入关键词开始搜索
+        </p>
+        <div
+          class="search-results"
+          id="search-results"
+          role="listbox"
+          aria-label="搜索结果"
+          data-search-results
+        ></div>
+        <p class="dialog-hint">使用 ↑ ↓ 选择，Enter 打开，Esc 关闭。</p>
+      </div>
+    </dialog>
 
-        const syncToggle = () => {
-          const isDark = root.dataset.theme === 'dark';
-          if (toggle) {
-            toggle.setAttribute('aria-pressed', String(isDark));
-            toggle.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到深色模式');
-          }
-        };
+    <dialog class="site-dialog settings-dialog" aria-labelledby="settings-title" data-settings-dialog>
+      <div class="dialog-shell">
+        <div class="dialog-heading">
+          <div>
+            <p class="section-kicker">SETTINGS</p>
+            <h2 id="settings-title">阅读设置</h2>
+          </div>
+          <button class="icon-button" type="button" aria-label="关闭设置" data-dialog-close>
+            <NavIcon name="close" />
+          </button>
+        </div>
+        <form class="settings-form" data-settings-form>
+          <fieldset>
+            <legend>主题</legend>
+            <label><input type="radio" name="theme" value="system" /> 跟随系统</label>
+            <label><input type="radio" name="theme" value="light" /> 浅色</label>
+            <label><input type="radio" name="theme" value="dark" /> 夜樱深色</label>
+          </fieldset>
+          <fieldset>
+            <legend>动效</legend>
+            <label><input type="radio" name="motion" value="full" /> 完整</label>
+            <label><input type="radio" name="motion" value="reduced" /> 减少</label>
+            <label><input type="radio" name="motion" value="off" /> 关闭</label>
+          </fieldset>
+          <fieldset>
+            <legend>正文字号</legend>
+            <label><input type="radio" name="font-size" value="standard" /> 标准</label>
+            <label><input type="radio" name="font-size" value="large" /> 大字号</label>
+          </fieldset>
+        </form>
+        <p class="dialog-hint">设置只保存在当前浏览器中。</p>
+      </div>
+    </dialog>
 
-        syncToggle();
-        toggle?.addEventListener('click', () => {
-          const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
-          root.dataset.theme = next;
-          root.style.colorScheme = next;
-          try {
-            window.localStorage.setItem('ciciyuan-theme', next);
-          } catch {}
-          syncToggle();
-        });
+    <dialog class="site-dialog lightbox-dialog" aria-label="图片预览" data-lightbox-dialog>
+      <div class="lightbox-shell">
+        <button
+          class="icon-button lightbox-close"
+          type="button"
+          aria-label="关闭图片预览"
+          data-dialog-close
+        >
+          <NavIcon name="close" />
+        </button>
+        <figure>
+          <img alt="" data-lightbox-image />
+          <figcaption data-lightbox-caption></figcaption>
+        </figure>
+      </div>
+    </dialog>
 
-        const progress = document.querySelector('.reading-progress span');
-        const backToTop = document.querySelector('[data-back-to-top]');
-        const updateScrollUi = () => {
-          const scrollable = document.documentElement.scrollHeight - window.innerHeight;
-          const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
-          if (progress) progress.style.transform = `scaleX(${ratio})`;
-          backToTop?.classList.toggle('is-visible', window.scrollY > 640);
-        };
+    <div class="site-toast" role="status" aria-live="polite" data-site-toast></div>
 
-        updateScrollUi();
-        window.addEventListener('scroll', updateScrollUi, { passive: true });
-        window.addEventListener('resize', updateScrollUi);
-        backToTop?.addEventListener('click', () => {
-          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-          window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
-        });
-      })();
+    <script>
+      import '../scripts/site.ts';
     </script>
   </body>
 </html>

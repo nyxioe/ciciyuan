@@ -110,6 +110,63 @@ export function categorySummaries(posts: Post[]): CategorySummary[] {
   );
 }
 
+export function plainText(post: Post): string {
+  return (post.body ?? '')
+    .replace(/```[\s\S]*?```/g, (block) =>
+      block.replace(/^```[^\n]*\n?/, '').replace(/```$/, ''),
+    )
+    .replace(/!\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+    .replace(/<[^>]+>/g, ' ')
+    .replace(/^#{1,6}\s+/gm, '')
+    .replace(/^\s*[-*+]\s+/gm, '')
+    .replace(/^\s*\d+\.\s+/gm, '')
+    .replace(/[*_`>#~|]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function shanghaiDateTime(date: Date): string {
+  const parts = new Intl.DateTimeFormat('en-CA', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+    timeZone: 'Asia/Shanghai',
+  }).formatToParts(date);
+  const value = Object.fromEntries(parts.map((part) => [part.type, part.value]));
+  return `${value.year}-${value.month}-${value.day}T${value.hour}:${value.minute}:${value.second}+08:00`;
+}
+
+function yamlString(value: string): string {
+  return JSON.stringify(value);
+}
+
+function yamlList(values: string[]): string {
+  if (values.length === 0) return ' []';
+  return `\n${values.map((value) => `  - ${yamlString(value)}`).join('\n')}`;
+}
+
+export function markdownDocument(post: Post): string {
+  const lines = [
+    '---',
+    `title: ${yamlString(post.data.title)}`,
+    `date: ${shanghaiDateTime(post.data.date)}`,
+  ];
+  if (post.data.updated) lines.push(`updated: ${shanghaiDateTime(post.data.updated)}`);
+  if (post.data.description) lines.push(`description: ${yamlString(post.data.description)}`);
+  if (post.data.cover) lines.push(`cover: ${yamlString(post.data.cover)}`);
+  lines.push(`draft: ${post.data.draft}`);
+  lines.push(`sticky: ${post.data.sticky}`);
+  lines.push(`tags:${yamlList(post.data.tags)}`);
+  lines.push(`categories:${yamlList(post.data.categories)}`);
+  lines.push('---', '', (post.body ?? '').trim(), '');
+  return lines.join('\n');
+}
+
 export function relatedPosts(post: Post, posts: Post[], limit = 3): Post[] {
   const tags = new Set(post.data.tags);
   const categories = new Set(post.data.categories);

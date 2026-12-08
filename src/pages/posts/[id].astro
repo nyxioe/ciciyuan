@@ -1,8 +1,10 @@
 ---
 import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import AuthorMark from '../../components/AuthorMark.astro';
 import PostCard from '../../components/PostCard.astro';
 import {
+  SITE,
   categoryHref,
   excerpt,
   formatDate,
@@ -41,65 +43,88 @@ const showUpdated =
   post.data.updated && post.data.updated.valueOf() !== post.data.date.valueOf();
 ---
 
-<BaseLayout title={post.data.title} description={excerpt(post)}>
-  <article class="article-shell">
-    <div class="article-cover">
-      <img
-        src={post.data.cover ?? '/img/banner.svg'}
-        alt=""
-        width="1600"
-        height="600"
-      />
-    </div>
-    <p class="post-meta">
-      <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+<BaseLayout title={post.data.title} description={excerpt(post)} showProgress>
+  <article class="article-page">
+    <header class="article-header">
+      <div class="article-cover">
+        <img
+          src={post.data.cover ?? '/img/cover-default.svg'}
+          alt=""
+          width="1200"
+          height="675"
+        />
+        {post.data.sticky && <span class="sticky-badge">置顶</span>}
+      </div>
+      <div class="article-heading">
+        <p class="post-meta">
+          {
+            post.data.categories.map((category) => (
+              <a class="category" href={categoryHref(category)}>
+                {category}
+              </a>
+            ))
+          }
+        </p>
+        <h1>{post.data.title}</h1>
+        <p class="article-description">{excerpt(post)}</p>
+        <div class="article-byline">
+          <AuthorMark size="small" />
+          <div>
+            <strong>{SITE.author}</strong>
+            <p>
+              <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+              {
+                showUpdated && post.data.updated && (
+                  <>
+                    <span aria-hidden="true"> · </span>
+                    更新于{' '}
+                    <time datetime={isoDate(post.data.updated)}>
+                      {formatDate(post.data.updated)}
+                    </time>
+                  </>
+                )
+              }
+              <span aria-hidden="true"> · </span>
+              约 {readingTimeMinutes(post)} 分钟
+            </p>
+          </div>
+        </div>
+        {
+          post.data.tags.length > 0 && (
+            <ul class="tag-list" aria-label="标签">
+              {post.data.tags.map((tag) => (
+                <li>
+                  <a href={tagHref(tag)}>#{tag}</a>
+                </li>
+              ))}
+            </ul>
+          )
+        }
+      </div>
+    </header>
+
+    <div class:list={['article-layout', { 'article-layout-no-toc': toc.length === 0 }]}>
+      <div class="article-shell">
+        <div class="prose">
+          <Content />
+        </div>
+      </div>
       {
-        showUpdated && post.data.updated && (
-          <span>
-            更新于{' '}
-            <time datetime={isoDate(post.data.updated)}>
-              {formatDate(post.data.updated)}
-            </time>
-          </span>
+        toc.length > 0 && (
+          <aside class="article-toc-wrap">
+            <nav class="article-toc" aria-label="文章目录">
+              <h2>目录</h2>
+              <ol>
+                {toc.map((heading) => (
+                  <li class:list={{ 'toc-sub': heading.depth === 3 }}>
+                    <a href={`#${heading.slug}`}>{heading.text}</a>
+                  </li>
+                ))}
+              </ol>
+            </nav>
+          </aside>
         )
       }
-      <span>约 {readingTimeMinutes(post)} 分钟</span>
-      {
-        post.data.categories.map((category) => (
-          <a class="category" href={categoryHref(category)}>
-            {category}
-          </a>
-        ))
-      }
-    </p>
-    <h1>{post.data.title}</h1>
-    {
-      post.data.tags.length > 0 && (
-        <ul class="tag-list" aria-label="标签">
-          {post.data.tags.map((tag) => (
-            <li>
-              <a href={tagHref(tag)}>#{tag}</a>
-            </li>
-          ))}
-        </ul>
-      )
-    }
-    {
-      toc.length > 0 && (
-        <nav class="article-toc" aria-label="文章目录">
-          <h2>目录</h2>
-          <ol>
-            {toc.map((heading) => (
-              <li class:list={{ 'toc-sub': heading.depth === 3 }}>
-                <a href={`#${heading.slug}`}>{heading.text}</a>
-              </li>
-            ))}
-          </ol>
-        </nav>
-      )
-    }
-    <div class="prose">
-      <Content />
     </div>
   </article>
 
@@ -128,11 +153,14 @@ const showUpdated =
     related.length > 0 && (
       <section class="related-posts" aria-labelledby="related-posts-title">
         <div class="section-heading">
-          <h2 id="related-posts-title">相关文章</h2>
+          <div>
+            <p class="section-kicker">RELATED</p>
+            <h2 id="related-posts-title">相关文章</h2>
+          </div>
         </div>
         <div class="post-grid">
           {related.map((relatedPost) => (
-            <PostCard post={relatedPost} />
+            <PostCard post={relatedPost} headingLevel={3} />
           ))}
         </div>
       </section>

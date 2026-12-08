@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="月夜星空与放映屏幕插画">
+  <defs>
+    <linearGradient id="night" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#241a3d"/>
+      <stop offset=".58" stop-color="#4b2a5d"/>
+      <stop offset="1" stop-color="#8a4b7d"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe4ef"/>
+      <stop offset=".55" stop-color="#ffb3d1"/>
+      <stop offset="1" stop-color="#c9b8f5"/>
+    </linearGradient>
+    <g id="star">
+      <path d="M0-16 4-4 16 0 4 4 0 16-4 4-16 0-4-4Z" fill="#fff"/>
+    </g>
+    <g id="petal">
+      <path d="M0-28c18 13 21 35 0 56-21-21-18-43 0-56Z" fill="#ffb3d1" opacity=".9"/>
+    </g>
+  </defs>
+  <rect width="1200" height="675" fill="url(#night)"/>
+  <g fill="#fff">
+    <circle cx="110" cy="92" r="4" opacity=".9"/><circle cx="250" cy="150" r="3" opacity=".7"/><circle cx="420" cy="78" r="4" opacity=".85"/><circle cx="760" cy="96" r="3" opacity=".75"/><circle cx="1080" cy="210" r="4" opacity=".8"/><circle cx="970" cy="70" r="3" opacity=".7"/><circle cx="70" cy="285" r="3" opacity=".65"/><circle cx="1120" cy="390" r="3" opacity=".65"/>
+  </g>
+  <use href="#star" transform="translate(180 205) scale(.8)"/>
+  <use href="#star" transform="translate(1015 300) scale(.7)"/>
+  <use href="#star" transform="translate(650 120) scale(.55)"/>
+  <circle cx="930" cy="145" r="86" fill="#fff3c9"/>
+  <circle cx="892" cy="122" r="78" fill="#4b2a5d" opacity=".92"/>
+  <path d="M0 540c170-86 330-96 500-54 210 52 430 34 700-70v259H0Z" fill="#1d1530" opacity=".72"/>
+  <path d="M0 600c210-62 420-58 640-20 200 35 390 18 560-44v139H0Z" fill="#150f24" opacity=".82"/>
+  <g>
+    <rect x="300" y="190" width="600" height="350" rx="36" fill="#171126" opacity=".55"/>
+    <rect x="282" y="168" width="600" height="350" rx="36" fill="url(#screen)"/>
+    <rect x="282" y="168" width="600" height="350" rx="36" fill="none" stroke="#fff" stroke-width="5" opacity=".55"/>
+    <circle cx="735" cy="258" r="54" fill="#fff7fb" opacity=".92"/>
+    <path d="M318 470c110-92 205-112 310-62 96 46 176 34 254-38v148H318Z" fill="#8a4b7d" opacity=".45"/>
+    <path d="M318 500c130-64 250-70 380-28 72 23 132 18 184-14v60H318Z" fill="#5d356e" opacity=".5"/>
+    <circle cx="582" cy="343" r="72" fill="#fff" opacity=".88"/>
+    <path d="M560 302l72 41-72 41Z" fill="#b8325f"/>
+    <use href="#petal" transform="translate(405 270) rotate(-24) scale(.8)"/>
+    <use href="#petal" transform="translate(800 410) rotate(30) scale(.68)"/>
+  </g>
+  <path d="M470 565h260" stroke="#ffb3d1" stroke-width="12" stroke-linecap="round" opacity=".75"/>
+  <path d="M600 518v47" stroke="#ffb3d1" stroke-width="12" stroke-linecap="round" opacity=".75"/>
+  <use href="#petal" transform="translate(150 430) rotate(22)"/>
+  <use href="#petal" transform="translate(1045 500) rotate(-28) scale(.85)"/>
+</svg>

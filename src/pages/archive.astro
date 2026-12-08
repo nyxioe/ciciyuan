@@ -5,6 +5,7 @@ import {
   formatDate,
   getSortedPosts,
   isoDate,
+  readingTimeMinutes,
   yearInShanghai,
 } from '../lib/posts';
 
@@ -13,37 +14,42 @@ const years = [...new Set(posts.map((post) => yearInShanghai(post.data.date)))];
 ---
 
 <BaseLayout title="归档">
-  <div class="page-shell">
-    <section class="page-intro">
-      <p class="eyebrow">ARCHIVE</p>
-      <h1 class="page-title">归档</h1>
-      <p>按时间回看写过的手记。</p>
-    </section>
-    {
-      years.map((year) => (
-        <section aria-labelledby={`archive-${year}`}>
-          <h2 class="archive-year" id={`archive-${year}`}>
-            {year}
-          </h2>
-          <ul class="archive-list">
-            {posts
-              .filter((post) => yearInShanghai(post.data.date) === year)
-              .map((post) => (
-                <li>
-                  <time datetime={isoDate(post.data.date)}>
-                    {formatDate(post.data.date)}
-                  </time>
-                  <a href={`/posts/${post.id}/`}>{post.data.title}</a>
-                  {post.data.categories.map((category) => (
-                    <a class="category" href={categoryHref(category)}>
-                      {category}
-                    </a>
-                  ))}
-                </li>
-              ))}
-          </ul>
-        </section>
-      ))
-    }
-  </div>
+  <section class="page-intro">
+    <p class="eyebrow">ARCHIVE</p>
+    <h1 class="page-title">归档</h1>
+    <p>沿着时间线，回看每一页手记。</p>
+  </section>
+
+  {
+    years.map((year) => (
+      <section class="archive-year-section" aria-labelledby={`archive-${year}`}>
+        <h2 class="archive-year" id={`archive-${year}`}>
+          {year}
+        </h2>
+        <ol class="timeline">
+          {posts
+            .filter((post) => yearInShanghai(post.data.date) === year)
+            .map((post) => (
+              <li class="timeline-item">
+                <span class="timeline-dot" aria-hidden="true" />
+                <div class="timeline-card">
+                  <p class="post-meta">
+                    <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+                    <span>约 {readingTimeMinutes(post)} 分钟</span>
+                    {post.data.categories.map((category) => (
+                      <a class="category" href={categoryHref(category)}>
+                        {category}
+                      </a>
+                    ))}
+                  </p>
+                  <h3>
+                    <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+                  </h3>
+                </div>
+              </li>
+            ))}
+        </ol>
+      </section>
+    ))
+  }
 </BaseLayout>

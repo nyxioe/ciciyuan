@@ -82,6 +82,34 @@ export function countTaxonomy(
   return [...counts.entries()].sort((a, b) => a[0].localeCompare(b[0], 'zh-CN'));
 }
 
+export interface CategorySummary {
+  name: string;
+  count: number;
+  latest: Post;
+}
+
+export function categorySummaries(posts: Post[]): CategorySummary[] {
+  const summaries = new Map<string, CategorySummary>();
+
+  for (const post of posts) {
+    for (const category of new Set(post.data.categories)) {
+      const current = summaries.get(category);
+      if (!current) {
+        summaries.set(category, { name: category, count: 1, latest: post });
+      } else {
+        current.count += 1;
+        if (post.data.date.valueOf() > current.latest.data.date.valueOf()) {
+          current.latest = post;
+        }
+      }
+    }
+  }
+
+  return [...summaries.values()].sort(
+    (a, b) => b.count - a.count || a.name.localeCompare(b.name, 'zh-CN'),
+  );
+}
+
 export function relatedPosts(post: Post, posts: Post[], limit = 3): Post[] {
   const tags = new Set(post.data.tags);
   const categories = new Set(post.data.categories);

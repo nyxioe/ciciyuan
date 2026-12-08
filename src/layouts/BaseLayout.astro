@@ -1,22 +1,30 @@
 ---
 import '../styles/global.css';
+import AuthorMark from '../components/AuthorMark.astro';
+import NavIcon from '../components/NavIcon.astro';
+import Sidebar from '../components/Sidebar.astro';
 import { SITE } from '../lib/posts';
 
 interface Props {
   title?: string;
   description?: string;
+  showProgress?: boolean;
 }
 
-const { title, description = SITE.description } = Astro.props;
+const { title, description = SITE.description, showProgress = false } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE.title}` : `${SITE.title} · ${SITE.subtitle}`;
 const pathname = Astro.url.pathname;
 const nav = [
-  { href: '/', label: '首页' },
-  { href: '/archive/', label: '归档' },
-  { href: '/categories/', label: '分类' },
-  { href: '/tags/', label: '标签' },
-  { href: '/about/', label: '关于' },
-];
+  { href: '/', label: '首页', icon: 'home' },
+  { href: '/archive/', label: '归档', icon: 'archive' },
+  { href: '/categories/', label: '分类', icon: 'category' },
+  { href: '/tags/', label: '标签', icon: 'tag' },
+  { href: '/about/', label: '关于', icon: 'user' },
+] as const;
+
+function isActive(href: string): boolean {
+  return pathname === href || (href !== '/' && pathname.startsWith(href));
+}
 ---
 
 <!doctype html>
@@ -28,34 +36,138 @@ const nav = [
     <meta name="generator" content={Astro.generator} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{pageTitle}</title>
+    <script is:inline>
+      (() => {
+        try {
+          const saved = window.localStorage.getItem('ciciyuan-theme');
+          const theme =
+            saved === 'light' || saved === 'dark'
+              ? saved
+              : window.matchMedia('(prefers-color-scheme: dark)').matches
+                ? 'dark'
+                : 'light';
+          document.documentElement.dataset.theme = theme;
+          document.documentElement.style.colorScheme = theme;
+        } catch {
+          document.documentElement.dataset.theme = 'light';
+        }
+      })();
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">跳到正文</a>
+    {showProgress && <div class="reading-progress" aria-hidden="true"><span></span></div>}
+
     <header class="site-header">
-      <a class="brand" href="/">
-        <span class="brand-mark" aria-hidden="true">✿</span>
-        <span>{SITE.title}</span>
-      </a>
-      <nav aria-label="主导航">
-        {
-          nav.map((item) => (
-            <a
-              href={item.href}
-              class:list={{ active: pathname === item.href || (item.href !== '/' && pathname.startsWith(item.href)) }}
-              aria-current={pathname === item.href ? 'page' : undefined}
-            >
-              {item.label}
-            </a>
-          ))
-        }
-      </nav>
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label={`${SITE.title}首页`}>
+          <AuthorMark size="small" />
+          <span class="brand-copy">
+            <strong>{SITE.title}</strong>
+            <span>{SITE.subtitle}</span>
+          </span>
+        </a>
+
+        <nav class="site-nav" aria-label="主导航">
+          {
+            nav.map((item) => (
+              <a
+                href={item.href}
+                class:list={{ active: isActive(item.href) }}
+                aria-current={pathname === item.href ? 'page' : undefined}
+              >
+                <NavIcon name={item.icon} />
+                <span>{item.label}</span>
+              </a>
+            ))
+          }
+        </nav>
+
+        <button
+          class="theme-toggle"
+          type="button"
+          aria-label="切换到深色模式"
+          aria-pressed="false"
+          data-theme-toggle
+        >
+          <span class="theme-icon theme-icon-sun"><NavIcon name="sun" /></span>
+          <span class="theme-icon theme-icon-moon"><NavIcon name="moon" /></span>
+        </button>
+      </div>
     </header>
-    <main id="main-content" tabindex="-1">
-      <slot />
-    </main>
+
+    <div class="site-shell">
+      <Sidebar />
+      <main id="main-content" tabindex="-1">
+        <slot />
+      </main>
+    </div>
+
     <footer class="site-footer">
-      <p>{SITE.title} · {SITE.subtitle}</p>
-      <p>由 {SITE.author} 记录 · Astro 静态生成</p>
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <AuthorMark size="medium" />
+          <div>
+            <p class="footer-title">{SITE.title}</p>
+            <p>{SITE.subtitle} · 由 {SITE.author} 记录</p>
+          </div>
+        </div>
+        <nav class="footer-nav" aria-label="页脚导航">
+          {nav.map((item) => <a href={item.href}>{item.label}</a>)}
+        </nav>
+        <a class="footer-top" href="#main-content">
+          <NavIcon name="arrow-up" />
+          回到顶部
+        </a>
+      </div>
+      <p class="footer-note">Astro 静态生成 · 原创樱花手帐主题</p>
     </footer>
+
+    <button class="back-to-top" type="button" aria-label="回到顶部" data-back-to-top>
+      <NavIcon name="arrow-up" />
+    </button>
+
+    <script is:inline>
+      (() => {
+        const root = document.documentElement;
+        const toggle = document.querySelector('[data-theme-toggle]');
+
+        const syncToggle = () => {
+          const isDark = root.dataset.theme === 'dark';
+          if (toggle) {
+            toggle.setAttribute('aria-pressed', String(isDark));
+            toggle.setAttribute('aria-label', isDark ? '切换到浅色模式' : '切换到深色模式');
+          }
+        };
+
+        syncToggle();
+        toggle?.addEventListener('click', () => {
+          const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+          root.dataset.theme = next;
+          root.style.colorScheme = next;
+          try {
+            window.localStorage.setItem('ciciyuan-theme', next);
+          } catch {}
+          syncToggle();
+        });
+
+        const progress = document.querySelector('.reading-progress span');
+        const backToTop = document.querySelector('[data-back-to-top]');
+        const updateScrollUi = () => {
+          const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+          const ratio = scrollable > 0 ? Math.min(1, Math.max(0, window.scrollY / scrollable)) : 0;
+          if (progress) progress.style.transform = `scaleX(${ratio})`;
+          backToTop?.classList.toggle('is-visible', window.scrollY > 640);
+        };
+
+        updateScrollUi();
+        window.addEventListener('scroll', updateScrollUi, { passive: true });
+        window.addEventListener('resize', updateScrollUi);
+        backToTop?.addEventListener('click', () => {
+          const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+        });
+      })();
+    </script>
   </body>
 </html>

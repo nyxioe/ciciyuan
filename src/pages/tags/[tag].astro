@@ -26,7 +26,7 @@ const { tag, posts } = Astro.props;
     <h1 class="page-title">#{tag}</h1>
     <p>共 {posts.length} 篇相关手记。</p>
   </section>
-  <div class="post-grid">
-    {posts.map((post) => <PostCard post={post} />)}
+  <div class="post-list">
+    {posts.map((post) => <PostCard post={post} variant="list" />)}
   </div>
 </BaseLayout>

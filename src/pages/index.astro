@@ -1,29 +1,93 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import CategoryCard from '../components/CategoryCard.astro';
+import NavIcon from '../components/NavIcon.astro';
 import PostCard from '../components/PostCard.astro';
-import { SITE, getSortedPosts } from '../lib/posts';
+import { SITE, categorySummaries, countTaxonomy, getSortedPosts } from '../lib/posts';
 
 const posts = await getSortedPosts();
+const stickyPosts = posts.filter((post) => post.data.sticky);
+const latestPosts = posts.filter((post) => !post.data.sticky);
+const allCategories = categorySummaries(posts);
+const categories = allCategories.slice(0, 3);
+const tags = countTaxonomy(posts, 'tags');
 ---
 
 <BaseLayout>
-  <section class="hero">
-    <img src="/img/banner.svg" alt="" width="1600" height="600" />
+  <section class="hero" aria-labelledby="home-title">
+    <span class="hero-petal hero-petal-a" aria-hidden="true"></span>
+    <span class="hero-petal hero-petal-b" aria-hidden="true"></span>
+    <span class="hero-petal hero-petal-c" aria-hidden="true"></span>
+    <span class="hero-star hero-star-a" aria-hidden="true"></span>
+    <span class="hero-star hero-star-b" aria-hidden="true"></span>
     <div class="hero-copy">
-      <p class="eyebrow">ANIME NOTES</p>
-      <h1>{SITE.title}</h1>
+      <p class="eyebrow"><NavIcon name="sparkles" /> ANIME NOTES</p>
+      <h1 id="home-title">{SITE.title}</h1>
       <p class="hero-subtitle">{SITE.subtitle}</p>
       <p class="hero-description">{SITE.description}</p>
+      <div class="hero-actions">
+        <a class="button button-primary" href="#latest-posts">查看最新手记</a>
+        <a class="button button-ghost" href="/archive/">浏览归档</a>
+      </div>
+    </div>
+    <dl class="hero-stats" aria-label="站点统计">
+      <div>
+        <dt>文章</dt>
+        <dd>{posts.length}</dd>
+      </div>
+      <div>
+        <dt>分类</dt>
+        <dd>{allCategories.length}</dd>
+      </div>
+      <div>
+        <dt>标签</dt>
+        <dd>{tags.length}</dd>
+      </div>
+    </dl>
+  </section>
+
+  {
+    stickyPosts.length > 0 && (
+      <section class="home-section" aria-labelledby="sticky-posts">
+        <div class="section-heading">
+          <div>
+            <p class="section-kicker">PINNED</p>
+            <h2 id="sticky-posts">置顶手记</h2>
+          </div>
+          <p>从这里开始逛</p>
+        </div>
+        <div class="post-list">
+          {stickyPosts.map((post) => (
+            <PostCard post={post} variant="featured" headingLevel={3} />
+          ))}
+        </div>
+      </section>
+    )
+  }
+
+  <section class="home-section" aria-labelledby="featured-categories">
+    <div class="section-heading">
+      <div>
+        <p class="section-kicker">BOOKSHELF</p>
+        <h2 id="featured-categories">精选分类</h2>
+      </div>
+      <a class="section-link" href="/categories/">全部分类</a>
+    </div>
+    <div class="category-grid">
+      {categories.map((category, index) => <CategoryCard category={category} index={index} />)}
     </div>
   </section>
 
-  <section aria-labelledby="latest-posts">
+  <section class="home-section" aria-labelledby="latest-posts">
     <div class="section-heading">
-      <h2 id="latest-posts">最新手记</h2>
-      <p>共 {posts.length} 篇</p>
+      <div>
+        <p class="section-kicker">LATEST</p>
+        <h2 id="latest-posts">最新手记</h2>
+      </div>
+      <p>共 {latestPosts.length} 篇</p>
     </div>
-    <div class="post-grid">
-      {posts.map((post) => <PostCard post={post} />)}
+    <div class="post-list">
+      {latestPosts.map((post) => <PostCard post={post} variant="list" headingLevel={3} />)}
     </div>
   </section>
 </BaseLayout>

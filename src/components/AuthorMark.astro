@@ -1,0 +1,13 @@
+---
+interface Props {
+  size?: 'small' | 'medium' | 'large';
+}
+
+const { size = 'medium' } = Astro.props;
+---
+
+<span class:list={['author-mark', `author-mark-${size}`]} aria-hidden="true">
+  <span class="author-mark-petal author-mark-petal-a"></span>
+  <span class="author-mark-petal author-mark-petal-b"></span>
+  <span class="author-mark-letters">CJ</span>
+</span>

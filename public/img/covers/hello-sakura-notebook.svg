@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675" role="img" aria-label="樱花与笔记本插画">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffe4ef"/>
+      <stop offset=".55" stop-color="#ffc7da"/>
+      <stop offset="1" stop-color="#d9c8ff"/>
+    </linearGradient>
+    <linearGradient id="book" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fffafd"/>
+      <stop offset="1" stop-color="#ffeef5"/>
+    </linearGradient>
+    <g id="petal">
+      <path d="M0-34c22 16 26 42 0 68-26-26-22-52 0-68Z" fill="#ff8fb3" opacity=".88"/>
+      <path d="M0-34c9 18 9 42 0 68-9-26-9-50 0-68Z" fill="#ffd1e1" opacity=".9"/>
+    </g>
+    <g id="spark">
+      <path d="M0-18 5-5 18 0 5 5 0 18-5 5-18 0-5-5Z" fill="#fff"/>
+    </g>
+  </defs>
+  <rect width="1200" height="675" fill="url(#sky)"/>
+  <circle cx="1005" cy="118" r="78" fill="#fff7fb" opacity=".9"/>
+  <circle cx="1005" cy="118" r="112" fill="none" stroke="#fff" stroke-width="4" opacity=".45"/>
+  <path d="M0 548c180-74 330-58 510-24 205 39 405 28 690-54v205H0Z" fill="#f7a8c4" opacity=".48"/>
+  <path d="M0 600c230-58 430-42 650-8 190 29 370 14 550-42v125H0Z" fill="#e78fb8" opacity=".42"/>
+  <g transform="rotate(-5 600 360)">
+    <rect x="330" y="150" width="540" height="430" rx="34" fill="#b8325f" opacity=".18"/>
+    <rect x="310" y="132" width="540" height="430" rx="34" fill="url(#book)"/>
+    <rect x="310" y="132" width="82" height="430" rx="34" fill="#ff8fb3"/>
+    <rect x="392" y="132" width="458" height="430" fill="#fffafd" opacity=".72"/>
+    <g fill="#fff" opacity=".92">
+      <circle cx="351" cy="190" r="11"/><circle cx="351" cy="252" r="11"/><circle cx="351" cy="314" r="11"/><circle cx="351" cy="376" r="11"/><circle cx="351" cy="438" r="11"/><circle cx="351" cy="500" r="11"/>
+    </g>
+    <g stroke="#f3b8cd" stroke-width="7" stroke-linecap="round">
+      <path d="M470 238h285"/><path d="M470 302h330"/><path d="M470 366h255"/><path d="M470 430h310"/>
+    </g>
+    <path d="M470 500c58-42 112-42 170 0 58-42 112-42 170 0" fill="none" stroke="#ff8fb3" stroke-width="10" stroke-linecap="round"/>
+    <use href="#petal" transform="translate(720 205) rotate(28) scale(.72)"/>
+  </g>
+  <path d="M105 88c120 42 190 112 232 220" fill="none" stroke="#8a4b68" stroke-width="13" stroke-linecap="round" opacity=".55"/>
+  <use href="#petal" transform="translate(150 112) rotate(-28) scale(1.15)"/>
+  <use href="#petal" transform="translate(245 178) rotate(36) scale(.92)"/>
+  <use href="#petal" transform="translate(318 272) rotate(-12) scale(.78)"/>
+  <use href="#petal" transform="translate(930 330) rotate(24) scale(1.05)"/>
+  <use href="#petal" transform="translate(1045 452) rotate(-34) scale(.82)"/>
+  <use href="#petal" transform="translate(180 470) rotate(18) scale(.7)"/>
+  <use href="#spark" transform="translate(905 190) scale(.8)"/>
+  <use href="#spark" transform="translate(210 350) scale(.62)"/>
+  <use href="#spark" transform="translate(1080 560) scale(.7)"/>
+</svg>

@@ -29,7 +29,7 @@ const { category, posts } = Astro.props;
     <h1 class="page-title">{category}</h1>
     <p>共 {posts.length} 篇手记。</p>
   </section>
-  <div class="post-grid">
-    {posts.map((post) => <PostCard post={post} />)}
+  <div class="post-list">
+    {posts.map((post) => <PostCard post={post} variant="list" />)}
   </div>
 </BaseLayout>

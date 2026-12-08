@@ -1,46 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600">
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="600" viewBox="0 0 1600 600" role="img" aria-label="樱花渐变装饰图">
   <defs>
     <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
       <stop offset="0" stop-color="#ffd6e8"/>
-      <stop offset="0.55" stop-color="#ffb3d1"/>
+      <stop offset=".55" stop-color="#ffb3d1"/>
       <stop offset="1" stop-color="#c9b8f5"/>
     </linearGradient>
-    <linearGradient id="sun" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#fff6fa"/>
-      <stop offset="1" stop-color="#ffe3f0"/>
-    </linearGradient>
     <g id="petal">
-      <path d="M0,-16 C10,-8 12,6 0,16 C-12,6 -10,-8 0,-16 Z" fill="#ff8fb3" opacity="0.85"/>
-      <path d="M0,-16 C4,-6 4,6 0,16 C-4,6 -4,-6 0,-16 Z" fill="#ffc2d9" opacity="0.9"/>
+      <path d="M0-32c21 15 24 40 0 64-24-24-21-49 0-64Z" fill="#ff8fb3" opacity=".86"/>
+      <path d="M0-32c8 17 8 40 0 64-8-24-8-47 0-64Z" fill="#ffd1e1" opacity=".9"/>
     </g>
-    <g id="star4">
-      <path d="M0,-12 L3,-3 L12,0 L3,3 L0,12 L-3,3 L-12,0 L-3,-3 Z" fill="#ffffff"/>
+    <g id="spark">
+      <path d="M0-16 4-4 16 0 4 4 0 16-4 4-16 0-4-4Z" fill="#fff"/>
     </g>
   </defs>
   <rect width="1600" height="600" fill="url(#sky)"/>
-  <circle cx="1250" cy="130" r="95" fill="url(#sun)" opacity="0.9"/>
-  <circle cx="1250" cy="130" r="130" fill="none" stroke="#ffffff" stroke-width="3" opacity="0.5"/>
-  <ellipse cx="300" cy="520" rx="700" ry="130" fill="#ffffff" opacity="0.25"/>
-  <ellipse cx="1350" cy="540" rx="450" ry="110" fill="#ffffff" opacity="0.2"/>
-  <path d="M0,470 Q200,420 420,460 T850,450 T1300,470 T1600,440 L1600,600 L0,600 Z" fill="#f7a8c4" opacity="0.55"/>
-  <path d="M0,510 Q260,470 520,500 T1040,495 T1600,505 L1600,600 L0,600 Z" fill="#e78fb8" opacity="0.45"/>
-  <use href="#petal" transform="translate(180,120) rotate(24) scale(1.4)"/>
-  <use href="#petal" transform="translate(420,80) rotate(-30) scale(1.1)"/>
-  <use href="#petal" transform="translate(700,150) rotate(45) scale(1.6)"/>
-  <use href="#petal" transform="translate(980,90) rotate(-15) scale(1.2)"/>
-  <use href="#petal" transform="translate(1420,300) rotate(30) scale(1.5)"/>
-  <use href="#petal" transform="translate(120,330) rotate(-40) scale(1.0)"/>
-  <use href="#petal" transform="translate(560,290) rotate(15) scale(0.9)"/>
-  <use href="#petal" transform="translate(1150,420) rotate(-25) scale(1.1)"/>
-  <use href="#star4" transform="translate(320,200)"/>
-  <use href="#star4" transform="translate(860,70) scale(0.7)"/>
-  <use href="#star4" transform="translate(1380,180) scale(0.8)"/>
-  <use href="#star4" transform="translate(90,220) scale(0.6)"/>
-  <use href="#star4" transform="translate(1050,300) scale(0.6)"/>
-  <circle cx="520" cy="180" r="4" fill="#ffffff" opacity="0.9"/>
-  <circle cx="760" cy="240" r="3" fill="#ffffff" opacity="0.8"/>
-  <circle cx="1330" cy="90" r="4" fill="#ffffff" opacity="0.9"/>
-  <circle cx="240" cy="420" r="3" fill="#ffffff" opacity="0.7"/>
-  <text x="800" y="270" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="92" font-weight="bold" fill="#ffffff" text-anchor="middle" letter-spacing="10">次元手记</text>
-  <text x="800" y="350" font-family="'Noto Sans SC','PingFang SC','Microsoft YaHei',sans-serif" font-size="34" fill="#fff0f6" text-anchor="middle" letter-spacing="8">记录番剧与生活</text>
+  <circle cx="1280" cy="128" r="92" fill="#fff7fb" opacity=".9"/>
+  <circle cx="1280" cy="128" r="128" fill="none" stroke="#fff" stroke-width="4" opacity=".45"/>
+  <ellipse cx="300" cy="525" rx="720" ry="130" fill="#fff" opacity=".24"/>
+  <ellipse cx="1360" cy="545" rx="470" ry="112" fill="#fff" opacity=".2"/>
+  <path d="M0 472c220-58 420-48 640-12 300 49 620 30 960-54v194H0Z" fill="#f7a8c4" opacity=".5"/>
+  <path d="M0 522c280-48 540-38 820-8 270 29 520 12 780-44v130H0Z" fill="#e78fb8" opacity=".42"/>
+  <use href="#petal" transform="translate(190 118) rotate(24) scale(1.25)"/>
+  <use href="#petal" transform="translate(455 82) rotate(-30)"/>
+  <use href="#petal" transform="translate(735 150) rotate(42) scale(1.4)"/>
+  <use href="#petal" transform="translate(1010 92) rotate(-16) scale(1.05)"/>
+  <use href="#petal" transform="translate(1440 300) rotate(28) scale(1.3)"/>
+  <use href="#petal" transform="translate(125 330) rotate(-38) scale(.9)"/>
+  <use href="#petal" transform="translate(585 292) rotate(14) scale(.8)"/>
+  <use href="#petal" transform="translate(1175 420) rotate(-24)"/>
+  <use href="#spark" transform="translate(340 205)"/>
+  <use href="#spark" transform="translate(890 72) scale(.7)"/>
+  <use href="#spark" transform="translate(1410 180) scale(.8)"/>
+  <use href="#spark" transform="translate(105 225) scale(.6)"/>
+  <use href="#spark" transform="translate(1080 300) scale(.6)"/>
 </svg>

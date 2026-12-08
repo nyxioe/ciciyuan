@@ -4,18 +4,22 @@ import {
   excerpt,
   formatDate,
   isoDate,
+  readingTimeMinutes,
   tagHref,
   type Post,
 } from '../lib/posts';
 
 interface Props {
   post: Post;
+  variant?: 'list' | 'grid' | 'featured';
+  headingLevel?: 2 | 3;
 }
 
-const { post } = Astro.props;
+const { post, variant = 'grid', headingLevel = 2 } = Astro.props;
+const Heading = headingLevel === 3 ? 'h3' : 'h2';
 ---
 
-<article class="post-card">
+<article class:list={['post-card', `post-card-${variant}`]}>
   <a
     class="post-cover"
     href={`/posts/${post.id}/`}
@@ -25,14 +29,18 @@ const { post } = Astro.props;
     <img
       src={post.data.cover ?? '/img/cover-default.svg'}
       alt=""
-      width="800"
-      height="450"
+      width="1200"
+      height="675"
       loading="lazy"
     />
+    {post.data.sticky && <span class="sticky-badge">置顶</span>}
   </a>
   <div class="post-card-body">
     <p class="post-meta">
       <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
+      <span aria-label={`阅读时长约 ${readingTimeMinutes(post)} 分钟`}>
+        约 {readingTimeMinutes(post)} 分钟
+      </span>
       {
         post.data.categories.map((category) => (
           <a class="category" href={categoryHref(category)}>
@@ -41,7 +49,9 @@ const { post } = Astro.props;
         ))
       }
     </p>
-    <h2><a href={`/posts/${post.id}/`}>{post.data.title}</a></h2>
+    <Heading class="post-card-title">
+      <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+    </Heading>
     <p class="post-excerpt">{excerpt(post)}</p>
     {
       post.data.tags.length > 0 && (

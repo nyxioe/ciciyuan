@@ -3,7 +3,9 @@ import type { ImageMetadata } from 'astro';
 const images = import.meta.glob<{ default: ImageMetadata }>('/public/img/**/*.{avif,jpg,jpeg,png,webp}');
 
 export const responsiveImageQuality = 50;
-export const defaultHeroImage = '/img/site_header_1920.webp';
+// Daily-rotating hero background (astro-snow style random backgrounds, deterministic per day).
+const heroBackgrounds = ['/img/backgrounds/bg1.webp', '/img/backgrounds/bg2.webp', '/img/backgrounds/bg3.webp'];
+export const defaultHeroImage = heroBackgrounds[Math.floor(Date.now() / 86400000) % heroBackgrounds.length];
 // On tall phones every cover shows the same central portrait crop, so the banner can persist across pages.
 export const portraitHeroMedia = '(max-width: 440px) and (max-aspect-ratio: 8/15)';
 export const wideHeroMedia = `not all and ${portraitHeroMedia}`;

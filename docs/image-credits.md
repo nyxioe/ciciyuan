@@ -14,3 +14,4 @@
 改动：缩放并转换为 WebP。
 
 - Site header: Wallhaven https://wallhaven.cc/w/9mjoy1 (source: https://www.artstation.com/artwork/EaDPkK), chosen by the site owner on 2026-12-09.
+- Hero backgrounds bg2/bg3: Wallhaven https://wallhaven.cc/w/p955gm and https://wallhaven.cc/w/dpekdg, chosen by the site owner on 2026-12-09.

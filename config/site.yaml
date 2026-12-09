@@ -714,9 +714,9 @@ comment:
 # -----------------------------------------------------------------------------
 analytics:
   umami:
-    enabled: false
-    id: your-umami-id
-    endpoint: https://stats.example.com
+    enabled: true
+    id: b3da467d-44e3-469e-ac70-6a61f7b70934
+    endpoint: https://cloud.umami.is
     # statistics_display:
     #   token: your-umami-share-token
     #   article_page_views: true

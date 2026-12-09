@@ -1,11 +1,9 @@
 ---
+link: weekly-anime-podcast-notes
 title: 每周一更的动漫播客手记
 date: 2026-12-08T12:00:00+08:00
 description: 介绍每周一更新的动漫播客，以及它与博客手记如何互相配合。
 cover: /img/covers/anime-podcast-wave.svg
-coverAlt: 冰蓝雪花背景上，耳机与声波线条插画
-series: 动漫播客手记
-seriesOrder: 1
 tags:
   - 播客
   - 手记

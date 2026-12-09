@@ -1,8 +1,11 @@
 ---
-title: 关于
-date: 2026-12-08T09:00:00+08:00
-layout: page
+layout: ../layouts/PageLayout.astro
+title: "About"
+coverTitle: "关于"
+date: 2026-12-08 09:00:00
+description: "关于次元手记与 C Ji"
 ---
+
 
 ## 关于这个博客
 

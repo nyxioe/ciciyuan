@@ -1,9 +1,9 @@
 ---
+link: hello-ciciyuan
 title: 欢迎来到次元手记
 date: 2026-12-08T10:00:00+08:00
 description: 次元手记开站：记录追番、播客与和动漫有关的生活碎片。
 cover: /img/covers/hello-snow-notebook.svg
-coverAlt: 冰蓝雪夜背景上，雪花与一本打开的手帐笔记本插画
 sticky: true
 tags:
   - 开站

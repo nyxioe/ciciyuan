@@ -1,14 +1,27 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Crumbs from '../../components/Crumbs.astro';
-import ShelfCard from '../../components/ShelfCard.astro';
-import { categoryHref, categorySummaries, getSortedPosts } from '../../lib/posts';
-const cats = categorySummaries(await getSortedPosts());
+import CategoryList from '@components/category/CategoryList.astro';
+import HomeSider from '@components/layout/HomeSider.astro';
+import Cover from '@components/ui/cover/Cover.astro';
+import { seoConfig } from '@constants/site-config';
+import { Layout, TwoColumnLayout } from '@layouts/index';
+import { getCategoryLinks, getCategoryList, getSortedPosts } from '@lib/content';
+import { defaultLocale, t } from '@/i18n';
+
+interface Props {
+  locale?: string;
+}
+
+// Root pages render the default locale; `[lang]/` mirrors pass their locale in explicitly.
+const { locale = defaultLocale } = Astro.props;
+const { categories } = await getCategoryList(locale);
+const links = getCategoryLinks(categories, '');
+const posts = await getSortedPosts(locale);
 ---
-<BaseLayout title="分类" description="按分类浏览次元手记：追番手记、播客手记与生活记录。">
-  <Crumbs items={[{ label: '首页', href: '/' }, { label: '分类' }]} />
-  <section class="page-head"><p class="kicker">CATEGORIES</p><h1>分类</h1><p>像书架上的分区一样，按手记类型慢慢逛。</p></section>
-  <div class="shelf-grid">{cats.map((c, i) => (
-    <ShelfCard href={categoryHref(c.name)} name={c.name} count={c.count} latest={c.latest} kind="分类" index={i} level={2} />
-  ))}</div>
-</BaseLayout>
+
+<Layout articleTools={false} locale={locale} title={`${t(locale, 'category.allCategories')} | ${seoConfig.title}`}>
+  <TwoColumnLayout showPostFooter={false}>
+    <Cover compact slot="cover" title={t(locale, 'category.allCategories')} />
+    <HomeSider slot="sider" />
+    <CategoryList categories={categories} posts={posts} totalCount={links.length} locale={locale} />
+  </TwoColumnLayout>
+</Layout>

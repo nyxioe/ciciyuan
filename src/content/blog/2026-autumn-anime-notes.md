@@ -1,11 +1,9 @@
 ---
+link: 2026-autumn-anime-notes
 title: 2026 秋季新番追番手记
 date: 2026-12-08T11:00:00+08:00
 description: 记录 2026 年秋季档进入 12 月后的几个节点：JOJO、药屋少女的呢喃、PSYREN 与灵环。
 cover: /img/covers/autumn-anime-moonlight.svg
-coverAlt: 雪夜月亮与雪花下，一块放映着星光的屏幕插画
-series: 2026 秋季新番
-seriesOrder: 1
 tags:
   - 追番
   - 2026秋季新番

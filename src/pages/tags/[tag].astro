@@ -1,19 +1,30 @@
 ---
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import Crumbs from '../../components/Crumbs.astro';
-import EntryCard from '../../components/EntryCard.astro';
-import { getSortedPosts, type Post } from '../../lib/posts';
-interface Props { tag: string; posts: Post[]; }
-export async function getStaticPaths() {
-  const posts = await getSortedPosts();
-  return [...new Set(posts.flatMap((p) => p.data.tags))].map((tag) => ({
-    params: { tag }, props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)) },
-  }));
+import PageIntro from '@components/common/PageIntro.astro';
+import PostYears from '@components/common/PostYears.astro';
+import HomeSider from '@components/layout/HomeSider.astro';
+import Cover from '@components/ui/cover/Cover.astro';
+import { siteConfig } from '@constants/site-config';
+import { Layout, TwoColumnLayout } from '@layouts/index';
+import { getSortedPosts, normalizeTag } from '@lib/content';
+import { localizedPath, t } from '@/i18n';
+import { tagRoute } from '../_shared/routes';
+
+export const getStaticPaths = tagRoute.root;
+interface Props {
+  tag: string;
+  locale: string;
 }
-const { tag, posts } = Astro.props;
+const { tag, locale } = Astro.props;
+const allPosts = await getSortedPosts(locale);
+const posts = allPosts.filter((post) => post.data.tags?.some((tg) => normalizeTag(tg) === tag));
 ---
-<BaseLayout title={`标签：${tag}`} description={`标签「${tag}」下共 ${posts.length} 篇手记。`}>
-  <Crumbs items={[{ label: '首页', href: '/' }, { label: '标签', href: '/tags/' }, { label: `#${tag}` }]} />
-  <section class="page-head"><p class="kicker">TAG</p><h1>#{tag}</h1><p>共 {posts.length} 篇相关手记。</p></section>
-  <div class="entry-list">{posts.map((p) => <EntryCard post={p} />)}</div>
-</BaseLayout>
+<Layout articleTools={false} locale={locale} title={`${t(locale, 'tag.postsWithTag', { name: tag })} | ${siteConfig.title}`} description={t(locale, 'tag.postsWithTag', { name: tag })}>
+  <TwoColumnLayout showPostFooter={false}>
+    <Cover compact slot="cover" title={t(locale, 'tag.postsWithTag', { name: tag })} />
+    <HomeSider slot="sider" />
+    <div class="index-surface shadow-box">
+      <PageIntro stats={[{ value: posts.length, label: t(locale, 'index.posts') }]} breadcrumbs={[{ label: t(locale, 'nav.tags'), href: localizedPath('/tags', locale) }, { label: tag }]} />
+      <PostYears posts={posts} locale={locale} />
+    </div>
+  </TwoColumnLayout>
+</Layout>

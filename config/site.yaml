@@ -755,7 +755,7 @@ bgm:
         - https://music.163.com/playlist?id=8660950200
 
 christmas:
-  enabled: true # 总开关（仅飘雪，冰雪霜自有特色）
+  enabled: false # 总开关
   features:
     snowfall: true
     christmasColorScheme: false

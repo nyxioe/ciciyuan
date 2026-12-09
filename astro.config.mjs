@@ -4,6 +4,7 @@ import satteriCallouts from './src/lib/satteri-callouts.mjs';
 
 // https://astro.build/config
 export default defineConfig({
+  site: 'https://nyxora.me',
   output: 'static',
   markdown: {
     processor: satteri({

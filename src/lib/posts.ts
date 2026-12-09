@@ -7,6 +7,7 @@ export const SITE = {
   subtitle: '记录番剧与生活',
   description: '一个动漫爱好者的个人博客：追番手记、播客与生活。',
   author: 'C Ji',
+  url: 'https://nyxora.me',
   githubUrl: 'https://github.com/nyxioe/ciciyuan',
 };
 

@@ -69,6 +69,8 @@ const requiredFiles = [
   'robots.txt',
   '_headers',
   'search.json',
+  'sitemap.xml',
+  'rss.xml',
   'icons/icon-192.png',
   'icons/icon-512.png',
   'icons/icon-maskable-512.png',
@@ -141,7 +143,22 @@ const robots = existsSync(path.join(dist, 'robots.txt'))
 if (!/^User-agent:\s*\*/im.test(robots) || !/^Allow:\s*\//im.test(robots)) {
   fail('robots.txt 应允许抓取');
 }
-if (/^Sitemap:/im.test(robots)) fail('robots.txt 不应包含未确认的 sitemap 地址');
+if (!/^Sitemap:\s*https:\/\/nyxora\.me\/sitemap\.xml\s*$/im.test(robots)) {
+  fail('robots.txt 应指向 https://nyxora.me/sitemap.xml');
+}
+
+const sitemap = existsSync(path.join(dist, 'sitemap.xml'))
+  ? readFileSync(path.join(dist, 'sitemap.xml'), 'utf8')
+  : '';
+if (!sitemap.includes('<urlset') || !sitemap.includes('<loc>https://nyxora.me/</loc>')) {
+  fail('sitemap.xml 应包含 https://nyxora.me/ 首页地址');
+}
+const rss = existsSync(path.join(dist, 'rss.xml'))
+  ? readFileSync(path.join(dist, 'rss.xml'), 'utf8')
+  : '';
+if (!rss.includes('<rss') || !rss.includes('<link>https://nyxora.me</link>')) {
+  fail('rss.xml 应包含 https://nyxora.me 频道地址');
+}
 
 const htmlFiles = walk(dist).filter((file) => file.endsWith('.html'));
 const titles = new Map();
@@ -200,6 +217,15 @@ for (const file of htmlFiles) {
   if (!html.includes('rel="manifest"')) fail(`${page} 未引用 manifest`);
   if (!html.includes('apple-touch-icon')) fail(`${page} 未引用 apple-touch-icon`);
   if (!html.includes('name="theme-color"')) fail(`${page} 缺少 theme-color`);
+  const isNoindex = metas.some(
+    (meta) => meta.attrs.get('name') === 'robots' && meta.attrs.get('content')?.includes('noindex'),
+  );
+  const canonical = tags(html, 'link').find((link) => link.attrs.get('rel') === 'canonical');
+  if (!isNoindex && !canonical?.attrs.get('href')?.startsWith('https://nyxora.me/')) {
+    fail(`${page} 缺少 https://nyxora.me canonical`);
+  }
+  if (!html.includes('property="og:image"')) fail(`${page} 缺少 og:image`);
+  if (!html.includes('application/ld+json')) fail(`${page} 缺少 JSON-LD`);
 
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
   idsByPage.set(file, new Set(ids));

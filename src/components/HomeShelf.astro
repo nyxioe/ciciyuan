@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import EntryCard from './EntryCard.astro';
+import Pager from './Pager.astro';
+import ShelfCard from './ShelfCard.astro';
+import { SITE, categoryHref, categorySummaries, countTaxonomy, seriesSummaries, type Post } from '../lib/posts';
+
+interface Props { posts: Post[]; pagePosts: Post[]; page: number; totalPages: number; }
+const { posts, pagePosts, page, totalPages } = Astro.props;
+const sticky = page === 1 ? posts.filter((p) => p.data.sticky) : [];
+const latestCount = posts.filter((p) => !p.data.sticky).length;
+const cats = categorySummaries(posts);
+const featured = cats.slice(0, 3);
+const tags = countTaxonomy(posts, 'tags');
+const series = seriesSummaries(posts);
+const flakes = Array.from({ length: 14 }, (_, i) => ({
+  left: `${(i * 71) % 97 + 1}%`,
+  delay: `${-(i * 1.37) % 12}s`,
+  dur: `${10 + (i % 5) * 1.6}s`,
+  size: `${5 + (i % 4) * 2}px`,
+  drift: `${(i % 2 ? -1 : 1) * (18 + (i % 3) * 12)}px`,
+}));
+---
+
+<BaseLayout
+  title={page === 1 ? undefined : `最新手记 · 第 ${page} 页`}
+  description={page === 1 ? SITE.description : `次元手记最新文章第 ${page} 页。`}
+>
+  {page === 1 ? (
+    <section class="cover" aria-labelledby="home-title">
+      <div class="cover-snow" aria-hidden="true">
+        {flakes.map((f) => (
+          <span style={`--l:${f.left};--dl:${f.delay};--du:${f.dur};--s:${f.size};--dr:${f.drift}`}></span>
+        ))}
+      </div>
+      <div class="cover-spine" aria-hidden="true">
+        {Array.from({ length: 7 }).map(() => <span></span>)}
+      </div>
+      <div class="cover-copy">
+        <p class="kicker">ANIME NOTES · {SITE.author}</p>
+        <h1 id="home-title">{SITE.title}</h1>
+        <p class="cover-sub">{SITE.subtitle}</p>
+        <p class="cover-desc">{SITE.description}</p>
+        <div class="cover-actions">
+          <a class="btn btn-solid" href="#latest">翻开最新一页</a>
+          <a class="btn btn-ghost" href="/archive/">查看归档</a>
+        </div>
+      </div>
+      <dl class="cover-index" aria-label="站点统计">
+        <div><dt>文章</dt><dd>{posts.length}</dd></div>
+        <div><dt>分类</dt><dd>{cats.length}</dd></div>
+        <div><dt>系列</dt><dd>{series.length}</dd></div>
+        <div><dt>标签</dt><dd>{tags.length}</dd></div>
+      </dl>
+    </section>
+  ) : (
+    <section class="page-head">
+      <p class="kicker">LATEST · PAGE {page}</p>
+      <h1>最新手记</h1>
+      <p>第 {page} 页，共 {totalPages} 页。继续沿着书架往前翻。</p>
+    </section>
+  )}
+
+  {sticky.length > 0 && (
+    <section class="block" aria-labelledby="pinned-title">
+      <div class="block-head">
+        <div><p class="kicker">PINNED</p><h2 id="pinned-title">置顶手记</h2></div>
+        <p>从这里开始逛</p>
+      </div>
+      <div class="entry-list">
+        {sticky.map((p) => <EntryCard post={p} variant="lead" level={3} />)}
+      </div>
+    </section>
+  )}
+
+  {page === 1 && featured.length > 0 && (
+    <section class="block" aria-labelledby="shelf-title">
+      <div class="block-head">
+        <div><p class="kicker">BOOKSHELF</p><h2 id="shelf-title">精选分类</h2></div>
+        <a class="more-link" href="/categories/">全部分类 →</a>
+      </div>
+      <div class="shelf-grid">
+        {featured.map((c, i) => (
+          <ShelfCard href={categoryHref(c.name)} name={c.name} count={c.count} latest={c.latest} kind="分类" index={i} />
+        ))}
+      </div>
+    </section>
+  )}
+
+  <section class="block" aria-labelledby="latest">
+    <div class="block-head">
+      <div><p class="kicker">LATEST</p><h2 id="latest">最新手记</h2></div>
+      <p>共 {latestCount} 篇{totalPages > 1 ? ` · 第 ${page} / ${totalPages} 页` : ''}</p>
+    </div>
+    <div class="entry-list">
+      {pagePosts.map((p) => <EntryCard post={p} level={3} />)}
+    </div>
+    <Pager page={page} totalPages={totalPages} />
+  </section>
+</BaseLayout>

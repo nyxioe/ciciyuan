@@ -1,43 +1,19 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import PostCard from '../../components/PostCard.astro';
+import Crumbs from '../../components/Crumbs.astro';
+import EntryCard from '../../components/EntryCard.astro';
 import { getSortedPosts, type Post } from '../../lib/posts';
-
-interface Props {
-  tag: string;
-  posts: Post[];
-}
-
+interface Props { tag: string; posts: Post[]; }
 export async function getStaticPaths() {
   const posts = await getSortedPosts();
-  const tags = [...new Set(posts.flatMap((post) => post.data.tags))];
-  return tags.map((tag) => ({
-    params: { tag },
-    props: { tag, posts: posts.filter((post) => post.data.tags.includes(tag)) },
+  return [...new Set(posts.flatMap((p) => p.data.tags))].map((tag) => ({
+    params: { tag }, props: { tag, posts: posts.filter((p) => p.data.tags.includes(tag)) },
   }));
 }
-
 const { tag, posts } = Astro.props;
 ---
-
-<BaseLayout
-  title={`标签：${tag}`}
-  description={`标签「${tag}」下共 ${posts.length} 篇手记，查看相关追番与生活记录。`}
->
-  <Breadcrumbs
-    items={[
-      { label: '首页', href: '/' },
-      { label: '标签', href: '/tags/' },
-      { label: `#${tag}` },
-    ]}
-  />
-  <section class="page-intro">
-    <p class="eyebrow">TAG</p>
-    <h1 class="page-title">#{tag}</h1>
-    <p>共 {posts.length} 篇相关手记。</p>
-  </section>
-  <div class="post-list">
-    {posts.map((post) => <PostCard post={post} variant="list" />)}
-  </div>
+<BaseLayout title={`标签：${tag}`} description={`标签「${tag}」下共 ${posts.length} 篇手记。`}>
+  <Crumbs items={[{ label: '首页', href: '/' }, { label: '标签', href: '/tags/' }, { label: `#${tag}` }]} />
+  <section class="page-head"><p class="kicker">TAG</p><h1>#{tag}</h1><p>共 {posts.length} 篇相关手记。</p></section>
+  <div class="entry-list">{posts.map((p) => <EntryCard post={p} />)}</div>
 </BaseLayout>

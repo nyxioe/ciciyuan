@@ -1,168 +1,71 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import Breadcrumbs from '../components/Breadcrumbs.astro';
-import {
-  categoryHref,
-  countTaxonomy,
-  formatDate,
-  getSortedPosts,
-  isoDate,
-  readingTimeMinutes,
-  yearInShanghai,
-} from '../lib/posts';
-
+import Crumbs from '../components/Crumbs.astro';
+import { categoryHref, countTaxonomy, formatDate, getSortedPosts, isoDate, readingTimeMinutes, yearInShanghai } from '../lib/posts';
 const posts = await getSortedPosts();
-const years = [...new Set(posts.map((post) => yearInShanghai(post.data.date)))];
-const categories = countTaxonomy(posts, 'categories');
+const years = [...new Set(posts.map((p) => yearInShanghai(p.data.date)))];
+const cats = countTaxonomy(posts, 'categories');
 const tags = countTaxonomy(posts, 'tags');
-
-const postsByDay = new Map<string, number>();
-for (const post of posts) {
-  const day = isoDate(post.data.date);
-  postsByDay.set(day, (postsByDay.get(day) ?? 0) + 1);
-}
-const shanghaiTodayParts = new Intl.DateTimeFormat('en-CA', {
-  year: 'numeric',
-  month: '2-digit',
-  day: '2-digit',
-  timeZone: 'Asia/Shanghai',
-}).formatToParts(new Date());
-const shanghaiToday = Object.fromEntries(
-  shanghaiTodayParts.map((part) => [part.type, Number(part.value)]),
-);
-const today = new Date(Date.UTC(shanghaiToday.year, shanghaiToday.month - 1, shanghaiToday.day));
-const calendarStart = new Date(today);
-calendarStart.setUTCDate(today.getUTCDate() - today.getUTCDay() - 25 * 7);
-const activityDays = Array.from({ length: 26 * 7 }, (_, index) => {
-  const date = new Date(calendarStart);
-  date.setUTCDate(calendarStart.getUTCDate() + index);
-  const key = date.toISOString().slice(0, 10);
-  return {
-    key,
-    count: postsByDay.get(key) ?? 0,
-    future: date.valueOf() > today.valueOf(),
-  };
+const byDay = new Map<string, number>();
+for (const p of posts) byDay.set(isoDate(p.data.date), (byDay.get(isoDate(p.data.date)) ?? 0) + 1);
+const parts = new Intl.DateTimeFormat('en-CA', { year: 'numeric', month: '2-digit', day: '2-digit', timeZone: 'Asia/Shanghai' }).formatToParts(new Date());
+const tp = Object.fromEntries(parts.map((x) => [x.type, Number(x.value)]));
+const today = new Date(Date.UTC(tp.year, tp.month - 1, tp.day));
+const start = new Date(today);
+start.setUTCDate(today.getUTCDate() - today.getUTCDay() - 25 * 7);
+const days = Array.from({ length: 26 * 7 }, (_, i) => {
+  const d = new Date(start); d.setUTCDate(start.getUTCDate() + i);
+  const key = d.toISOString().slice(0, 10);
+  return { key, count: byDay.get(key) ?? 0, future: d.valueOf() > today.valueOf() };
 });
-const activeDayCount = activityDays.filter((day) => day.count > 0).length;
-const activityPostCount = activityDays.reduce((sum, day) => sum + day.count, 0);
+const activeDays = days.filter((d) => d.count > 0).length;
+const activePosts = days.reduce((s, d) => s + d.count, 0);
 ---
-
-<BaseLayout
-  title="归档"
-  description="按年份、分类和标签筛选次元手记的全部文章，并查看写作活动。"
->
-  <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '归档' }]} />
-  <section class="page-intro">
-    <p class="eyebrow">ARCHIVE</p>
-    <h1 class="page-title">归档</h1>
-    <p>沿着时间线，回看每一页手记。</p>
+<BaseLayout title="归档" description="按年份、分类和标签筛选次元手记的全部文章，并查看写作活动。">
+  <Crumbs items={[{ label: '首页', href: '/' }, { label: '归档' }]} />
+  <section class="page-head">
+    <p class="kicker">ARCHIVE</p><h1>归档</h1><p>沿着时间线，回看每一页手记。</p>
   </section>
-
-  <form class="archive-filters" data-archive-filters aria-label="归档筛选">
-    <label>
-      年份
-      <select name="year" data-archive-filter="year">
-        <option value="">全部年份</option>
-        {years.map((year) => <option value={String(year)}>{year}</option>)}
-      </select>
-    </label>
-    <label>
-      分类
-      <select name="category" data-archive-filter="category">
-        <option value="">全部分类</option>
-        {categories.map(([category]) => <option value={category}>{category}</option>)}
-      </select>
-    </label>
-    <label>
-      标签
-      <select name="tag" data-archive-filter="tag">
-        <option value="">全部标签</option>
-        {tags.map(([tag]) => <option value={tag}>#{tag}</option>)}
-      </select>
-    </label>
-    <button class="button button-ghost" type="button" data-archive-clear>
-      清除筛选
-    </button>
-    <p class="archive-filter-status" role="status" aria-live="polite" data-archive-status>
-      共 {posts.length} 篇手记
-    </p>
+  <form class="filters" data-archive-filters aria-label="归档筛选">
+    <label>年份<select name="year" data-archive-filter="year">
+      <option value="">全部年份</option>{years.map((y) => <option value={String(y)}>{y}</option>)}
+    </select></label>
+    <label>分类<select name="category" data-archive-filter="category">
+      <option value="">全部分类</option>{cats.map(([c]) => <option value={c}>{c}</option>)}
+    </select></label>
+    <label>标签<select name="tag" data-archive-filter="tag">
+      <option value="">全部标签</option>{tags.map(([t]) => <option value={t}>#{t}</option>)}
+    </select></label>
+    <button class="btn btn-ghost btn-sm" type="button" data-archive-clear>清除筛选</button>
+    <p class="filters-status" role="status" aria-live="polite" data-archive-status>共 {posts.length} 篇手记</p>
   </form>
-
-  <section class="activity-card" aria-labelledby="writing-activity-title">
-    <div class="activity-heading">
-      <div>
-        <p class="section-kicker">WRITING ACTIVITY</p>
-        <h2 id="writing-activity-title">写作活动</h2>
-      </div>
-      <p>最近 26 周 · {activeDayCount} 个写作日 · {activityPostCount} 篇</p>
+  <section class="activity" aria-labelledby="activity-title">
+    <div class="block-head">
+      <div><p class="kicker">WRITING ACTIVITY</p><h2 id="activity-title">写作活动</h2></div>
+      <p>最近 26 周 · {activeDays} 个写作日 · {activePosts} 篇</p>
     </div>
-    <div
-      class="activity-grid"
-      role="img"
-      aria-label={`最近 26 周写作活动：${activeDayCount} 个写作日，共发布 ${activityPostCount} 篇文章。`}
-    >
-      {
-        activityDays.map((day) => (
-          <span
-            class:list={[
-              'activity-cell',
-              { 'is-active': day.count > 0, 'is-busy': day.count > 1, 'is-future': day.future },
-            ]}
-            title={`${day.key}：${day.count} 篇`}
-            aria-hidden="true"
-          />
-        ))
-      }
+    <div class="activity-grid" role="img" aria-label={`最近 26 周写作活动：${activeDays} 个写作日，共 ${activePosts} 篇。`}>
+      {days.map((d) => <span class:list={['cell', { on: d.count > 0, busy: d.count > 1, future: d.future }]} title={`${d.key}：${d.count} 篇`} aria-hidden="true"></span>)}
     </div>
-    <div class="activity-legend" aria-hidden="true">
-      <span>少</span>
-      <span class="activity-cell"></span>
-      <span class="activity-cell is-active"></span>
-      <span class="activity-cell is-busy"></span>
-      <span>多</span>
-    </div>
+    <div class="activity-legend" aria-hidden="true"><span>少</span><span class="cell"></span><span class="cell on"></span><span class="cell busy"></span><span>多</span></div>
   </section>
-
-  {
-    years.map((year) => (
-      <section
-        class="archive-year-section"
-        aria-labelledby={`archive-${year}`}
-        data-archive-year={year}
-      >
-        <h2 class="archive-year" id={`archive-${year}`}>
-          {year}
-        </h2>
-        <ol class="timeline">
-          {posts
-            .filter((post) => yearInShanghai(post.data.date) === year)
-            .map((post) => (
-              <li
-                class="timeline-item"
-                data-archive-item
-                data-year={yearInShanghai(post.data.date)}
-                data-categories={JSON.stringify(post.data.categories)}
-                data-tags={JSON.stringify(post.data.tags)}
-              >
-                <span class="timeline-dot" aria-hidden="true" />
-                <div class="timeline-card">
-                  <p class="post-meta">
-                    <time datetime={isoDate(post.data.date)}>{formatDate(post.data.date)}</time>
-                    <span>约 {readingTimeMinutes(post)} 分钟</span>
-                    {post.data.categories.map((category) => (
-                      <a class="category" href={categoryHref(category)}>
-                        {category}
-                      </a>
-                    ))}
-                  </p>
-                  <h3>
-                    <a href={`/posts/${post.id}/`}>{post.data.title}</a>
-                  </h3>
-                </div>
-              </li>
-            ))}
-        </ol>
-      </section>
-    ))
-  }
+  {years.map((year) => (
+    <section class="archive-year" aria-labelledby={`y-${year}`} data-archive-year={year}>
+      <h2 id={`y-${year}`}>{year}</h2>
+      <ol class="timeline">
+        {posts.filter((p) => yearInShanghai(p.data.date) === year).map((p) => (
+          <li data-archive-item data-year={yearInShanghai(p.data.date)}
+            data-categories={JSON.stringify(p.data.categories)} data-tags={JSON.stringify(p.data.tags)}>
+            <span class="tl-dot" aria-hidden="true"></span>
+            <div class="tl-card">
+              <p class="meta"><time datetime={isoDate(p.data.date)}>{formatDate(p.data.date)}</time>
+                <span>约 {readingTimeMinutes(p)} 分钟</span>
+                {p.data.categories.map((c) => <a class="chip" href={categoryHref(c)}>{c}</a>)}</p>
+              <h3><a href={`/posts/${p.id}/`}>{p.data.title}</a></h3>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+  ))}
 </BaseLayout>

@@ -1,50 +1,16 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import { formatDate, getSortedPosts, isoDate, seriesHref, seriesSummaries } from '../../lib/posts';
-
-const posts = await getSortedPosts();
-const series = seriesSummaries(posts);
+import Crumbs from '../../components/Crumbs.astro';
+import ShelfCard from '../../components/ShelfCard.astro';
+import { getSortedPosts, seriesHref, seriesSummaries } from '../../lib/posts';
+const series = seriesSummaries(await getSortedPosts());
 ---
-
 <BaseLayout title="系列" description="按系列浏览次元手记：追番记录、动漫播客手记与持续更新的主题。">
-  <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '系列' }]} />
-  <section class="page-intro">
-    <p class="eyebrow">SERIES</p>
-    <h1 class="page-title">系列</h1>
-    <p>把同一主题的手记串起来，按顺序慢慢读。</p>
-  </section>
-  {
-    series.length > 0 ? (
-      <div class="series-grid">
-        {series.map((item) => (
-          <article class="series-card">
-            <a class="series-card-media" href={seriesHref(item.name)} aria-hidden="true" tabindex="-1">
-              <img
-                src={item.latest.data.cover ?? '/img/cover-default.svg'}
-                alt=""
-                width="1200"
-                height="675"
-                loading="lazy"
-              />
-            </a>
-            <div class="series-card-body">
-              <p class="post-meta">{item.count} 篇手记</p>
-              <h2>
-                <a href={seriesHref(item.name)}>{item.name}</a>
-              </h2>
-              <p>
-                最新：<a href={`/posts/${item.latest.id}/`}>{item.latest.data.title}</a>
-              </p>
-              <time datetime={isoDate(item.latest.data.date)}>
-                {formatDate(item.latest.data.date)}
-              </time>
-            </div>
-          </article>
-        ))}
-      </div>
-    ) : (
-      <p class="empty-note">还没有设置系列的文章。</p>
-    )
-  }
+  <Crumbs items={[{ label: '首页', href: '/' }, { label: '系列' }]} />
+  <section class="page-head"><p class="kicker">SERIES</p><h1>系列</h1><p>把同一主题的手记串起来，按顺序慢慢读。</p></section>
+  {series.length > 0 ? (
+    <div class="shelf-grid">{series.map((s, i) => (
+      <ShelfCard href={seriesHref(s.name)} name={s.name} count={s.count} latest={s.latest} kind="系列" index={i} level={2} />
+    ))}</div>
+  ) : <p class="empty-note">还没有设置系列的文章。</p>}
 </BaseLayout>

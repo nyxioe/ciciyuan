@@ -1,15 +1,8 @@
 ---
-import HomePage from '../components/HomePage.astro';
+import HomeShelf from '../components/HomeShelf.astro';
 import { POSTS_PER_PAGE, getSortedPosts } from '../lib/posts';
-
 const posts = await getSortedPosts();
-const latestPosts = posts.filter((post) => !post.data.sticky);
-const totalPages = Math.max(1, Math.ceil(latestPosts.length / POSTS_PER_PAGE));
+const latest = posts.filter((p) => !p.data.sticky);
+const totalPages = Math.max(1, Math.ceil(latest.length / POSTS_PER_PAGE));
 ---
-
-<HomePage
-  posts={posts}
-  pagePosts={latestPosts.slice(0, POSTS_PER_PAGE)}
-  page={1}
-  totalPages={totalPages}
-/>
+<HomeShelf posts={posts} pagePosts={latest.slice(0, POSTS_PER_PAGE)} page={1} totalPages={totalPages} />

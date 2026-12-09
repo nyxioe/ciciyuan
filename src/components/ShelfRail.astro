@@ -1,0 +1,96 @@
+---
+import BrandMark from './BrandMark.astro';
+import Icon from './Icon.astro';
+import {
+  SITE, categoryHref, categorySummaries, countTaxonomy, formatDate,
+  getSortedPosts, isoDate, latestContentUpdate, seriesHref, seriesSummaries, tagHref,
+} from '../lib/posts';
+
+const posts = await getSortedPosts();
+const categories = categorySummaries(posts);
+const tags = countTaxonomy(posts, 'tags');
+const series = seriesSummaries(posts);
+const recent = posts.slice(0, 3);
+const updated = latestContentUpdate(posts);
+const urls = posts.map((p) => `/posts/${p.id}/`);
+---
+
+<aside class="rail" id="site-rail" aria-label="书架侧边栏">
+  <button class="icon-btn rail-close" type="button" aria-label="关闭侧边栏" data-drawer-close>
+    <Icon name="close" />
+  </button>
+
+  <section class="rail-plate" aria-label="作者">
+    <BrandMark size="lg" />
+    <div>
+      <p class="kicker">AUTHOR</p>
+      <p class="rail-author">{SITE.author}</p>
+      <p class="rail-site"><strong>{SITE.title}</strong><span>{SITE.subtitle}</span></p>
+    </div>
+    <dl class="rail-stats">
+      <div><dt>文章</dt><dd>{posts.length}</dd></div>
+      <div><dt>分类</dt><dd>{categories.length}</dd></div>
+      <div><dt>标签</dt><dd>{tags.length}</dd></div>
+    </dl>
+    {updated && (
+      <p class="rail-updated">最近更新 <time datetime={isoDate(updated)}>{formatDate(updated)}</time></p>
+    )}
+  </section>
+
+  <section class="rail-note" aria-labelledby="rail-notice">
+    <p class="rail-note-title" id="rail-notice"><Icon name="pin" /> 公告</p>
+    <p>每周一更新动漫播客手记，也会把追番的节点慢慢记在这里。</p>
+    <button class="btn btn-ghost btn-sm" type="button" data-random-post data-post-urls={JSON.stringify(urls)}>
+      <Icon name="shuffle" /> 随机抽一篇
+    </button>
+  </section>
+
+  <section class="rail-shelf" aria-labelledby="rail-cats">
+    <div class="rail-head"><h2 id="rail-cats">分类书架</h2><a href="/categories/">全部</a></div>
+    <ul class="spines">
+      {categories.map((c, i) => (
+        <li class={`spine tone-${i % 3}`}>
+          <a href={categoryHref(c.name)}><span>{c.name}</span><b>{c.count}</b></a>
+        </li>
+      ))}
+    </ul>
+    <div class="plank" aria-hidden="true"></div>
+  </section>
+
+  {series.length > 0 && (
+    <section class="rail-shelf" aria-labelledby="rail-series">
+      <div class="rail-head"><h2 id="rail-series">系列书架</h2><a href="/series/">全部</a></div>
+      <ul class="spines">
+        {series.map((s, i) => (
+          <li class={`spine tone-${(i + 1) % 3}`}>
+            <a href={seriesHref(s.name)}><span>{s.name}</span><b>{s.count}</b></a>
+          </li>
+        ))}
+      </ul>
+      <div class="plank" aria-hidden="true"></div>
+    </section>
+  )}
+
+  <section class="rail-box" aria-labelledby="rail-tags">
+    <div class="rail-head"><h2 id="rail-tags">标签</h2><a href="/tags/">全部</a></div>
+    <ul class="tag-row">
+      {tags.map(([tag, count]) => (
+        <li><a href={tagHref(tag)}>#{tag} <span>{count}</span></a></li>
+      ))}
+    </ul>
+  </section>
+
+  <section class="rail-box" aria-labelledby="rail-recent">
+    <div class="rail-head"><h2 id="rail-recent">最近手记</h2><a href="/archive/">归档</a></div>
+    <ol class="rail-recent">
+      {recent.map((p) => (
+        <li>
+          <a href={`/posts/${p.id}/`}>
+            <img src={p.data.cover ?? '/img/cover-default.svg'} alt="" width="1200" height="675" loading="lazy" />
+            <span><strong>{p.data.title}</strong><time datetime={isoDate(p.data.date)}>{formatDate(p.data.date)}</time></span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </section>
+</aside>

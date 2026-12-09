@@ -1,25 +1,14 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import Breadcrumbs from '../../components/Breadcrumbs.astro';
-import CategoryCard from '../../components/CategoryCard.astro';
-import { categorySummaries, getSortedPosts } from '../../lib/posts';
-
-const posts = await getSortedPosts();
-const categories = categorySummaries(posts);
+import Crumbs from '../../components/Crumbs.astro';
+import ShelfCard from '../../components/ShelfCard.astro';
+import { categoryHref, categorySummaries, getSortedPosts } from '../../lib/posts';
+const cats = categorySummaries(await getSortedPosts());
 ---
-
 <BaseLayout title="分类" description="按分类浏览次元手记：追番手记、播客手记与生活记录。">
-  <Breadcrumbs items={[{ label: '首页', href: '/' }, { label: '分类' }]} />
-  <section class="page-intro">
-    <p class="eyebrow">CATEGORIES</p>
-    <h1 class="page-title">分类</h1>
-    <p>像书架上的分区一样，按手记类型慢慢逛。</p>
-  </section>
-  <div class="category-grid category-grid-all">
-    {
-      categories.map((category, index) => (
-        <CategoryCard category={category} index={index} headingLevel={2} />
-      ))
-    }
-  </div>
+  <Crumbs items={[{ label: '首页', href: '/' }, { label: '分类' }]} />
+  <section class="page-head"><p class="kicker">CATEGORIES</p><h1>分类</h1><p>像书架上的分区一样，按手记类型慢慢逛。</p></section>
+  <div class="shelf-grid">{cats.map((c, i) => (
+    <ShelfCard href={categoryHref(c.name)} name={c.name} count={c.count} latest={c.latest} kind="分类" index={i} level={2} />
+  ))}</div>
 </BaseLayout>

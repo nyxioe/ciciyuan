@@ -1,145 +1,233 @@
-# 次元手记 · Astro 博客
+# 次元手记
 
-动漫风格个人博客，基于 Astro 静态生成。记录番剧与生活：追番手记、播客手记和生活碎片。
+记录番剧与生活。作者 C Ji，正式域名 https://nyxora.me。
 
-当前主题为 2026-12-09 从零重构的原创「霜架 Frostshelf」：只参考 Shoka 的书架式侧边栏/笔记阅读体验与 astro-koharu 的浮动胶囊导航、圆形深浅切换、丝线目录等设计语言，全部代码与素材原创，未复制两者的代码、文案、图标、图片、字体或配置。结构上是装订笔记本式首页封面、书脊式分类/系列书架、便利贴公告、日期块文章条目与横线纸面正文；保留雪花冰晶配色（冰雪蓝 `#38BDF8`、深海军蓝、霜白）。无重依赖，仅 Astro 本身。
+本博客基于 [astro-koharu](https://github.com/cosZone/astro-koharu)（v7.8.1）主题框架搭建，遵循其 AGPL-3.0 许可证（见 LICENSE，保留原作者署名）。
+在此基础上的修改：站名/副标题/作者与文章内容替换为本站自有内容；主题色由樱花粉改为冰雪霜（冰蓝/霜白/深海军蓝）；启用飘雪与雪夜深色；关闭示例友链、Bangumi、背景音乐与统计；构建脚本简化为 `astro build`，输出 `dist` 供 Cloudflare 静态资产部署。
 
-## 本地开发
+构建：`npm run build`（或 pnpm）。文章在 `src/content/blog/`，站点配置在 `config/site.yaml`。
 
-环境：Node.js 24（仓库根目录的 `.nvmrc` 已指定）。
-
-```bash
-npm install
-npm run dev
-```
-
-打开终端输出的本地地址即可预览（Astro 默认通常是 <http://localhost:4321/>）。
-
-## 主题功能
-
-- **雪花主题与深色模式**：冰雪蓝、霜白与深海军蓝搭配；默认跟随系统 `prefers-color-scheme`，右上角按钮以圆形扩散过渡切换雪夜深色，设置会保存在浏览器 `localStorage`。
-- **全站搜索**：点击搜索按钮或按 `Ctrl/Command + K` 打开，支持方向键选择、Enter 打开、Esc 关闭；索引由静态 `/search.json` 提供，包含已发布文章、关于页、分类、标签和系列入口，结果会标明类型，草稿不会进入索引。按 `?` 可打开键盘快捷键帮助。
-- **书架侧栏与移动抽屉**：桌面端左侧是作者牌、便利贴公告（随机抽一篇）、竖排书脊式分类/系列书架、标签与最近手记；移动端通过左上角菜单打开抽屉，可用遮罩、关闭按钮或 Esc 关闭，关闭后焦点回到菜单按钮。
-- **阅读设置**：右上角设置按钮可调整主题（跟随系统/浅色/深色）、动效（完整/减少/关闭）、正文字号（标准/大字号）、行高（舒适/宽松）和正文宽度（标准/宽），选择会保存在当前浏览器。浏览器开启省流量模式时，默认减少雪花等非必要动效。
-- **首页与系列**：装订笔记本式封面（雪花飘落、站点索引）、置顶手记、精选分类卡和带日期块的最新文章条目；最新文章每页 6 篇，超过一页时生成 `/page/2/` 等分页，置顶只在第一页展示。系列有 `/series/` 索引和详情页，文章页会显示同系列顺序导航。
-- **文章页**：封面、作者与阅读时长、丝线目录、阅读进度、标题锚点复制、代码复制、图片 lightbox、复制/分享链接、下载 Markdown、打印、较旧/较新导航和相关文章。Markdown 下载地址为 `/posts/文章文件名.md`，草稿不会生成。
-- **归档**：时间线之外还有最近 26 周写作活动热力图，并可按年份、分类、标签筛选；无 JavaScript 时默认显示全部。
-- **动效**：浮动胶囊页眉、导航指示条与雪花迸发、雪花飘落和卡片上浮均为轻量原生实现；尊重 `prefers-reduced-motion`，也可在设置中减少或关闭。
-
-- **PWA 与部署硬化**：包含 `manifest.webmanifest`、192/512/maskable/apple-touch PNG 图标、`robots.txt` 和 Cloudflare `_headers`（安全响应头与缓存策略）。正式域名为 <https://nyxora.me>，canonical、绝对 Open Graph URL、`/sitemap.xml`、`/rss.xml` 与 JSON-LD 均已按该域名生成；未来接入评论或统计时需要按服务域名调整 CSP。
-
-改主题色时，修改 `src/styles/frostshelf.css` 顶部的 CSS 变量（`--ice` / `--sky` / `--deep` 与深色模式同名变量），可点击颜色需同时检查浅色和深色对比度。主题层文件：`src/layouts/BaseLayout.astro`（胶囊页眉/页脚/弹窗）、`src/components/`（ShelfRail 书架侧栏、HomeShelf 首页、EntryCard 文章条目、ShelfCard 分类/系列卡、Icon/BrandMark/Crumbs/Pager）、`src/styles/frostshelf.css`、`src/scripts/frostshelf.ts`（原生交互）。内容与数据层（`src/content/`、`src/lib/posts.ts`、search.json/RSS/sitemap/Markdown 端点）与主题解耦。
-
-## 写新文章
-
-推荐用脚本生成草稿：
-
-```bash
-npm run new -- --title "我的新文章" --slug my-new-post --category 追番手记 --tag 追番 --description "一句话摘要" --series "2026 秋季新番" --series-order 2
-```
-
-`--title` 必填；`--slug`、`--category`、`--tag`、`--description`、`--series`、`--series-order`、`--cover`、`--cover-alt` 可选。分类和标签可重复传入，也可用逗号分隔。脚本会自动写入 Asia/Shanghai 的 `+08:00` 日期，默认 `draft: true`，并拒绝覆盖已有文件。运行 `npm run new -- --help` 查看完整说明。
-
-也可以在 `src/content/posts/` 手动新建一个 Markdown 文件，文件名会成为文章 URL。例如新建 `src/content/posts/my-new-post.md`，文章地址就是 `/posts/my-new-post/`。
-
-frontmatter 示例：
-
-```md
----
-title: 文章标题
-date: 2026-12-08T12:00:00+08:00
-updated: 2026-12-09T12:00:00+08:00
-description: 一句话摘要（可选，建议填写）
-cover: /img/covers/my-cover.svg
-coverAlt: 封面图片的替代文字
-series: 2026 秋季新番
-seriesOrder: 2
-draft: false
-sticky: false
-tags:
-  - 追番
-categories:
-  - 追番手记
 ---
 
-正文从这里开始。
-```
+# astro-koharu
 
-- `date` / `updated`：请写带时区的 ISO 时间，例如 `2026-12-08T12:00:00+08:00`；`updated` 可选，与 `date` 不同时会在文章页显示更新日期。
-- `description`：可选的一句话摘要，会用作文章卡片摘要；不填时自动截取正文。
-- `cover` / `coverAlt`：可选封面图片路径与替代文字，建议把本地封面放在 `public/img/covers/`，例如 `/img/covers/my-cover.svg`；不填时使用默认雪花封面。文章页会使用 `coverAlt`，卡片封面保持装饰性，避免读屏重复。
-- `series` / `seriesOrder`：可选系列名称与系列内顺序；设置后会进入系列索引、详情、侧栏和文章页系列导航。
-- `draft`：默认 `false`；设为 `true` 时不会生成文章页，也不会出现在首页、分页、侧边栏、归档、标签、分类、系列、搜索索引和 Markdown 下载端点中。
-- `sticky`：默认 `false`；设为 `true` 时文章会进入首页「置顶手记」区，并从最新文章列表中移出，避免重复展示。
-- 未来日期不会被自动隐藏：只要在下一次构建时文章不是草稿，就会直接发布。未写完的文章请用 `draft: true`，不要只靠改未来日期。
-- `tags` / `categories` 中重复的值会自动去重。
+**Language:** **中文** | [English](./docs/README.en.md) | [日本語](./docs/README.ja.md)
 
-Markdown 支持 GitHub 风格 callout：
+![astro-koharu 粉蓝配色博客预览](https://r2.cosine.ren/i/2026/01/94383107ba4586f773938ed4dae34ff1.webp)
 
-```md
-> [!NOTE] 自定义标题
-> 这是一条注记。
+一个萌系 / 二次元 / 粉蓝配色的博客主题，适合 ACG、前端、手账向个人站，性能优异。
 
-> [!WARNING]
-> 这是一条注意提示。
-```
+> 命名灵感来源于 “小春日和”（こはるびより）指的是晚秋到初冬这段时期，持续的一段似春天般温暖的晴天。也就是中文中的"小阳春"。
 
-支持 `NOTE`、`TIP`、`IMPORTANT`、`WARNING`、`CAUTION`。外部 HTTP(S) 链接会自动在新窗口打开并带 `rel="noopener noreferrer"` 与读屏提示；代码块使用 Shiki 浅色/深色双主题。
+博客整体设计灵感来自 Hexo 的 [Shoka](https://shoka.lostyu.me/computer-science/note/theme-shoka-doc/) 主题，用更现代的技术栈打造属于你的个人博客。
 
-关于页内容在 `src/content/pages/about.md`。横幅与默认封面是无字本地 SVG，位于 `public/img/banner.svg` 和 `public/img/cover-default.svg`；文章封面位于 `public/img/covers/`。
+本仓库已清理为示例仓库，主题开发者的博客可查看 https://blog.cosine.ren/ 喜欢的话欢迎 star ～
 
-## 构建与预览
+[快速开始](./GETTING-STARTED.md) · [完整使用指南](./src/content/blog/tools/astro-koharu-guide.md) · [反馈与建议](https://github.com/cosZone/astro-koharu/issues)
+
+> **许可证：AGPL-3.0。** 使用、修改和部署前请阅读 [LICENSE](./LICENSE)。
+
+持续迭代中
+
+- 基于 **Astro**，静态输出，加载轻快
+- 萌系 / 二次元 / 粉蓝配色，适合 ACG、前端、手账向个人站
+- 支持多分类、多标签，但不会强迫你用复杂信息架构
+- 尽可能的减少性能开销
+- 使用 pagefind 实现无后端的全站搜索
+- LQIP（低质量图片占位符），图片加载前显示渐变色占位
+
+## 页面与动效
+
+以下动图录自本仓库的示例站点。
+
+<table>
+  <tr>
+    <td width="50%"><img src="./docs/assets/showcase/home.webp" alt="封面樱花飘落，下滑后头部收成浮动胶囊" /><br /><sub>封面樱花飘落，下滑后头部收成浮动胶囊</sub></td>
+    <td width="50%"><img src="./docs/assets/showcase/theme.webp" alt="圆形扩散，切换到夜樱深色主题" /><br /><sub>圆形扩散，切换到夜樱深色主题</sub></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="./docs/assets/showcase/pages.webp" alt="点击导航时花瓣迸发、指示条滑动，归档、分类、友链与周刊之间平滑过渡" /><br /><sub>点击导航时花瓣迸发、指示条滑动，归档、分类、友链与周刊之间平滑过渡</sub></td>
+    <td width="50%"><img src="./docs/assets/showcase/toc.webp" alt="丝线目录跟随阅读进度" /><br /><sub>丝线目录跟随阅读进度</sub></td>
+  </tr>
+</table>
+<table>
+  <tr>
+    <td width="76%"><img src="./docs/assets/showcase/editor.webp" alt="写作室：边写边预览" /><br /><sub>写作室：边写边预览</sub></td>
+    <td width="24%"><img src="./docs/assets/showcase/mobile.webp" alt="移动端抽屉，可拖拽关闭" /><br /><sub>移动端抽屉，可拖拽关闭</sub></td>
+  </tr>
+</table>
+
+## 能用它做什么
+
+| 场景 | 功能与入口 |
+| --- | --- |
+| 写文章 | [写作室](./docs/features/editor.md)：Markdown 源码与博客效果实时预览、可搜索的语法手册、文章属性、浏览器草稿、导入与导出；本地 CMS 复用同一编辑器保存到文件 |
+| 写丰富的正文 | GFM、代码高亮、数学公式、Mermaid、Infographic、链接卡片；Shoka 提醒块、折叠、标签卡、文字特效、隐藏文字、注音、练习题和音视频，可按需开关；见[语法指南](./src/content/blog/tools/astro-koharu-guide.md#markdown-增强) |
+| 标注与分享文章 | [文章落款](./src/content/blog/tools/astro-koharu-guide.md#文章落款)标注创作方式、剧透或过时提醒，支持归档筛选；[文章操作](./src/content/blog/tools/astro-koharu-guide.md#文章操作复制-markdown-与在写作室打开)可复制、下载完整 Markdown 或导入写作室 |
+| 组织内容 | 多级分类、标签、归档、草稿、置顶；[特色系列](./src/content/blog/tools/astro-koharu-guide.md#系列文章系统)有独立页面与首页高亮，自定义页面可直接放在 `src/pages/` |
+| 舒适阅读 | 深浅主题、移动端章节标题与目录、阅读进度和时长；Pagefind 搜索、LQIP 图片占位；`motion` 提供三档动效、樱花效果，并尊重系统减少动态效果设置 |
+| 多语言发布 | 内置中文、英文、日文、韩文 UI 字典；内容翻译、语言切换、hreflang、按语言订阅 RSS；见 [i18n 配置](./src/content/blog/tools/astro-koharu-guide.md#多语言支持i18n) |
+| 和读者互动 | Waline / Giscus / Remark42 / Twikoo 评论、[友链分组](./docs/features/friend-link-groups.md)、公告、Umami 统计；可配置 BGM、Bangumi 收藏与圣诞效果 |
+| 生成内容资产 | [Koharu CLI](./docs/guides/koharu-cli.md)管理新建、备份、还原、更新和迁移；可生成 LQIP、语义相似度推荐与 AI 摘要 |
+| 扩展博客 | 整篇或局部 AES-256-GCM 加密；可选[碎碎念](./docs/features/moments.md)接入 koharu-suite 公开频道，提供详情、搜索、分页与 RSS |
+
+![功能概览：写作室边写边预览，文章页带目录与落款，文章操作可复制、下载 Markdown 并切换语言](./docs/assets/readme-feature-overview.zh.webp)
+
+![写丰富的正文：提醒块、标签卡、信息图、Mermaid、折叠、练习题与公式](./docs/assets/readme-feature-markdown.zh.webp)
+
+![整理与个性化：写作日历、归档、系列周刊、全站搜索、友链分组、夜樱深色与设置面板](./docs/assets/readme-feature-organize.zh.webp)
+
+![追番与歌单：Bangumi 收藏海报墙与网易云歌单播放器](./docs/assets/readme-feature-media.zh.webp)
+
+## 写作与管理
+
+安装后，在仓库根目录创建第一篇文章：
 
 ```bash
-npm run check
-npm run build
-npm run test:dist
-npm run preview
+pnpm koharu new post
 ```
 
-`npm run test:dist` 会检查构建产物中的站内链接、重复 title/description、重复 id、图片 alt、manifest/图标/_headers/robots、搜索索引草稿隔离和 Markdown 端点；CI 也会在构建后运行它。
+按提示输入标题、分类和标签，文章会写入 `src/content/blog/`。也可以直接新建 Markdown 文件：
 
-`npm run build` 会执行 `astro build`，静态文件生成到 `dist/`。
+```markdown
+---
+title: 我的第一篇文章
+date: 2026-10-09
+link: hello-koharu
+tags: [生活]
+---
 
-## GitHub + Cloudflare Pages
-
-仓库推送到 GitHub 后，在 Cloudflare Pages 连接该仓库即可自动部署。连接设置：
-
-- 框架预设：Astro 或 None
-- 构建命令：`npm run build`
-- 输出目录：`dist`
-- Node 版本：24（仓库已有 `.nvmrc`；如需在 Pages 环境变量中指定，设置 `NODE_VERSION=24`）
-- 根目录：仓库根目录
-
-> ⚠️ 如果 Cloudflare Pages 已经按旧 Hexo 设置链接，请把输出目录从 `public` 改为 `dist`；构建命令仍为 `npm run build`。框架预设可选 Astro 或 None。
-
-## 项目结构
-
-```text
-src/
-  content/
-    posts/          # 文章 Markdown
-    pages/about.md  # 关于页内容
-  layouts/          # BaseLayout：浮动胶囊页眉、页脚、搜索/设置/快捷键/图片弹窗
-  components/       # ShelfRail 书架侧栏、HomeShelf 首页、EntryCard、ShelfCard、Icon、BrandMark、Crumbs、Pager
-  pages/            # 首页/分页、文章、归档、分类、标签、系列、关于、404、search.json、Markdown 端点
-  scripts/          # frostshelf.ts 原生交互：主题、搜索、抽屉、设置、丝线目录与文章操作
-  styles/           # frostshelf.css「霜架」主题样式与深浅色变量
-scripts/
-  new-post.mjs      # 生成新文章草稿
-  check-dist.mjs    # 构建产物质量检查
-public/
-  icons/            # PWA 与 apple-touch PNG 图标
-  manifest.webmanifest
-  robots.txt
-  _headers          # Cloudflare Pages 安全与缓存响应头
-  img/
-    covers/         # 文章封面 SVG
-    banner.svg      # 无字横幅 SVG
-    cover-default.svg
-  favicon.svg
+今天开始记录一点有意思的事。
 ```
 
-## 仍待资料确认的事项
+运行 `pnpm dev` 后打开 `http://localhost:4321/post/hello-koharu`。
 
-正式域名已定为 <https://nyxora.me>，canonical、绝对 Open Graph URL、sitemap、RSS 与 JSON-LD 已补齐。统计、评论、社交账号、真实头像、友链、Bangumi、音乐和 Newsletter 需要账号或个人资料后再接入，不编造这些入口。
+想在浏览器里写作，在 `config/site.yaml` 中确认 `editor.enabled: true`，重启开发服务器后打开 `http://localhost:4321/editor/`。公开写作室将草稿存在当前浏览器；需要保存到博客文件时，在另一个终端运行：
+
+```bash
+pnpm cms
+```
+
+打开 `http://localhost:4322`，在 CMS 中选择文章，进入同一个写作室编辑并保存。公开写作室与本地 CMS 的使用边界见[写作室指南](./docs/features/editor.md)。
+
+## 本地启动
+
+需要 **Node.js ≥ 22.20.0** 和 **pnpm 10.28.2**（以 [package.json](./package.json) 为准）。
+
+```bash
+git clone https://github.com/cosZone/astro-koharu.git
+cd astro-koharu
+pnpm install
+pnpm dev
+```
+
+访问 `http://localhost:4321`。根目录 workspace 同时安装主站和 CMS 的依赖，共用一份 lockfile；仅安装主站可用 `pnpm --filter astro-koharu install`，仅安装 CMS 可用 `pnpm cms:install`。
+
+接着修改 [config/site.yaml](./config/site.yaml) 中的站点名称、作者、域名、头像与导航，用自己的内容替换示例文章。配置修改后需重启开发服务器或重新构建；步骤见[快速开始](./GETTING-STARTED.md)。
+
+## 部署
+
+```bash
+pnpm build
+pnpm preview
+```
+
+| 模式 | 部署方式 | 要求 |
+| --- | --- | --- |
+| 静态博客（默认） | 将 `dist/` 部署到 Vercel、Netlify 或静态文件服务器；Docker 使用 nginx | 无需博客后端 |
+| 碎碎念（可选） | Astro Node standalone；Docker 使用 `pnpm docker:up:dynamic` | `moments.enabled: true`、公开 `KOHARU_SUITE_URL` 与可用的 koharu-suite 服务 |
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https://github.com/cosZone/astro-koharu&project-name=astro-koharu&repository-name=astro-koharu)
+[![Deploy to Netlify](https://www.netlify.com/img/deploy/button.svg)](https://app.netlify.com/start/deploy?repository=https://github.com/cosZone/astro-koharu)
+
+默认 Docker 部署：
+
+```bash
+cp .env.example .env
+pnpm docker:up
+```
+
+静态与动态部署、端口、环境变量和重建方式见[部署指南](./docs/overview/11-deployment-adapters.md)。写作室可以静态托管；Vercel 自动提供链接预览抓取函数，其他静态平台需配置独立[链接预览服务](./docs/features/editor-link-service.md)才能抓取新链接卡片。
+
+## 配置与文档
+
+| 想调整什么 | 去哪里看 |
+| --- | --- |
+| 站点信息、导航、评论、音乐、动效与可选功能 | [站点配置](./config/site.yaml)与[完整使用指南](./src/content/blog/tools/astro-koharu-guide.md) |
+| 分类、系列和落款的多语言文案 | [内容翻译配置](./config/i18n-content.yaml)；翻译文章放在 `src/content/blog/<locale>/` |
+| 写作室、文章属性、CMS 原文保存 | [写作室指南](./docs/features/editor.md) |
+| 备份、还原、更新、历史链接迁移与内容生成 | [Koharu CLI 指南](./docs/guides/koharu-cli.md) |
+| 碎碎念频道与动态部署 | [碎碎念指南](./docs/features/moments.md)与[部署指南](./docs/overview/11-deployment-adapters.md) |
+| 参与主题开发 | [贡献指南](./CONTRIBUTING.md) |
+
+## 使用前了解
+
+- **升级旧版本**：旧文章的 `slug` 需要迁移为 `link`。更新进程退出后、启动或构建前，运行 `pnpm koharu migrate --dry-run` 和 `pnpm koharu migrate`；详见 [CLI 迁移说明](./docs/guides/koharu-cli.md#历史内容迁移)。
+- **写作室与 CMS**：公开写作室不会发布到仓库，浏览器草稿应下载备份；本地 CMS 用于本机文件管理。写作室当前界面与语法说明为中文，图片通过 URL 插入。
+- **原文与加密**：启用文章操作时，公开 Markdown 包含 frontmatter；整篇加密或含加密块的文章不提供原文。AES-256-GCM 密码只在构建时用于加密，不传给客户端；读者需自行输入密码。
+- **外部服务**：评论、音乐 API、Bangumi、Umami 和链接抓取依赖各自服务；AI 摘要、语义向量是可选生成步骤。
+- **性能**：下方截图是历史示例，效果会受内容、配置与部署影响。请对自己的站点重新测量。
+
+## 界面预览
+
+以下保留原有演示图，部分截图早于当前版本。
+
+![博客交互演示](https://r2.cosine.ren/i/2025/12/417b098dffce2ced9c0ff6009e5213df.gif)
+
+[性能优异](https://pagespeed.web.dev/analysis/https-blog-cosine-ren/w6qzrwbp9b?hl=zh-cn&form_factor=desktop)：目标是 PC 的全绿，但是随着功能迭代不可避免的需要反复检查！
+
+![历史性能报告（2025 年 12 月）](https://r2.cosine.ren/i/2025/12/e93f40c340a626c4ab72212a84cf6d5d.webp)
+
+欢迎在 [issue 区域](https://github.com/cosZone/astro-koharu/issues)提 issue，不过这毕竟是个人项目，喜欢的也欢迎 fork 出去改。
+
+![博客页面预览一](https://r2.cosine.ren/i/2026/01/f1c239b4adf7771f10b954c389d87a74.webp)
+![博客页面预览二](https://r2.cosine.ren/i/2026/01/c962f82503abf68eb1f21b835873f241.webp)
+
+## 特色功能演示图片
+
+- 图片加载前显示渐变色占位，提升视觉体验 - [介绍文章](https://blog.cosine.ren/post/astro-lqip-implementation)
+  ![LQIP](https://r2.cosine.ren/i/2025/12/40e44c8ac166183d5f823d7aa81fa792.webp)
+- 使用 view-transition 实现的流畅的深色模式切换主题过渡动画。
+  ![主题过渡动画](https://r2.cosine.ren/i/2025/12/418c7602ce115660bed9db66739370d5.gif)
+- Markdown 增强 - 链接嵌入功能 - [示例](https://blog.cosine.ren/post/my-claude-code-record-2)
+  ![链接嵌入功能](https://r2.cosine.ren/i/2026/01/6804aa167fd4cf7022a9b511d52017ce.webp)
+- Markdown 增强 - 使用 [@antv/infographic](https://github.com/antvis/Infographic) 创建各种精美的信息图表。
+  [Infographic 信息图指南](https://koharu.cosine.ren/post/infographic-guide)
+  ![信息图语法](https://r2.cosine.ren/i/2026/01/581893e18557bcb837177cb2d6fb7af7.webp)
+- 有样式的 RSS 订阅源链接 - [示例](https://blog.cosine.ren/rss.xml)
+  ![RSS 订阅源链接](https://r2.cosine.ren/i/2026/01/4476f67d1acea2e0991cc70d1d3cf6a1.webp)
+- 公告系统
+- Shoka 兼容 Markdown 语法 - 提醒块、折叠块、标签卡、文字特效、隐藏文字、注音标注、练习题等
+- 音视频播放器 - 支持音乐歌单和视频播放，通过 [Meting](https://github.com/metowolf/meting) API 解析，推荐自部署
+
+## 使用本主题的博客
+
+> 学习[纸鹿的博客](https://github.com/L33Z22L11/blog-v3)，我也弄一个放谁在用我的主题的区域。\
+> 欢迎加入 Q 群 598022684 进行讨论，或者在我的[前端频道](https://t.me/cosine_front_end)的评论区群聊讨论。
+
+| 博客名称                                  | 作者       | 仓库                                                            | 特色功能 or 备注             |
+| ----------------------------------------- | ---------- | --------------------------------------------------------------- | ---------------------------- |
+| **[余弦の博客](http://blog.cosine.ren/)** | **cosine** | [cosZone/astro-koharu](https://github.com/cosZone/astro-koharu) | 本主题                       |
+| [雪花的博客](https://xhblog.top/)         | XueHua-s   | [XueHua-s/astro-snow](https://github.com/XueHua-s/astro-snow)   | 精简了很多功能，增加了起始页 |
+| [Ksable's 小屋](https://blog.ksable.top/) | Ksable    | [God-2077/astro-blog](https://github.com/God-2077/astro-blog) | 修改 / 新增了部分功能 |
+
+## 🙏 鸣谢
+
+使用字体[寒蝉全圆体](https://chinese-font.netlify.app/zh-cn/fonts/hcqyt/ChillRoundFRegular)
+
+感谢以下项目对 astro-koharu 的开发提供的灵感及参考：
+
+- [mx-space](https://github.com/mx-space)
+- [Hexo 主题 Shoka](https://shoka.lostyu.me/computer-science/note/theme-shoka-doc/)
+- [waterwater.moe](https://github.com/lawvs/lawvs.github.io)
+- [yfi.moe](https://github.com/yy4382/yfi.moe)
+- [4ark.me](https://github.com/gd4Ark/gd4Ark.github.io)
+- [纸鹿摸鱼处](https://blog.zhilu.site/)
+
+## Star History
+
+[![Star History Chart](https://api.star-history.com/svg?repos=cosZone/astro-koharu&type=date&legend=top-left)](https://www.star-history.com/#cosZone/astro-koharu&type=date&legend=top-left)
+
+## License
+
+[GNU Affero General Public License version 3 (AGPL-3.0)](./LICENSE)

@@ -1,5 +1,0 @@
----
-interface Props { items: {label:string; href?:string}[]; }
-const { items } = Astro.props;
----
-<nav class="crumbs" aria-label="面包屑导航"><ol>{items.map((it,i)=><li>{it.href&&i<items.length-1?<a href={it.href}>{it.label}</a>:<span aria-current="page">{it.label}</span>}</li>)}</ol></nav>

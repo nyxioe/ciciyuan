@@ -296,9 +296,10 @@ announcements:
 # 默认封面列表 - 文章没有指定封面时将随机从列表中选择一张作为封面
 # 不设置则使用内置的 21 张默认封面 (/img/cover/1~21.webp)
 # =============================================================================
-# defaultCoverList:
-#   - /img/cover/1.webp
-#   - https://example.com/custom-cover.webp
+defaultCoverList:
+  - /img/covers-anime/hello-anime-snow.webp
+  - /img/covers-anime/autumn-anime-snow.webp
+  - /img/covers-anime/podcast-anime-snow.webp
 
 
 # =============================================================================

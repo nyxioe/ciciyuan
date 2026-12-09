@@ -1,0 +1,72 @@
+/* shadCN theme - https://ui.shadcn.com/themes */
+@layer base {
+  :root {
+    /* Neutrals lean toward the ice hue so greys and the frost accent read as one palette. */
+    --background: 0 12% 99%;
+    --foreground: 210 10% 18%;
+
+    --card: 0 12% 99%;
+    --card-foreground: 210 12% 12%;
+
+    --popover: 0 12% 99%;
+    --popover-foreground: 210 12% 12%;
+
+    --primary: 202 78% 46%;
+    --primary-foreground: 205 100% 97%;
+
+    --secondary: 210 22% 95.5%;
+    --secondary-foreground: 210 12% 12%;
+
+    --muted: 210 22% 95.5%;
+    --muted-foreground: 210 6% 36%;
+
+    --accent: 210 30% 94.5%;
+    --accent-foreground: 210 12% 12%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 210 16% 90%;
+    --input: 210 16% 90%;
+    --ring: 202 78% 46%;
+
+    --badge-primary: 202 60% 42%;
+
+    --radius: 0.75rem;
+  }
+
+  .dark {
+    /* Snow night: deep-navy neutrals under an ice-blue accent; text is kept below pure white to cut glare. */
+    --background: 218 18% 13%;
+    --foreground: 210 14% 93%;
+
+    --card: 218 18% 15%;
+    --card-foreground: 210 14% 93%;
+
+    --popover: 218 20% 16%;
+    --popover-foreground: 210 14% 93%;
+
+    --primary: 202 82% 68%;
+    --primary-foreground: 205 100% 97%;
+
+    --secondary: 218 16% 21%;
+    --secondary-foreground: 210 14% 96%;
+
+    --muted: 218 16% 21%;
+    --muted-foreground: 212 10% 68%;
+
+    --accent: 218 18% 23%;
+    --accent-foreground: 210 14% 96%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 85.7% 97.3%;
+
+    --border: 218 14% 25%;
+    --input: 218 14% 25%;
+    --ring: 202 78% 46%;
+
+    --badge-primary: 202 82% 68%;
+
+    --radius: 0.75rem;
+  }
+}

@@ -16,11 +16,11 @@ site:
   subtitle: 记录番剧与生活 # 网站副标题
   name: C Ji # 作者名称 - 请修改为你的名字
   description: 记录番剧与生活——追番手记、播客手记与生活碎片 # 网站描述
-  avatar: /img/covers/hello-snow-notebook.svg # 网站头像
+  avatar: /img/covers-anime/hello-anime-snow.webp # 网站头像
   showLogo: false # 是否显示图形 Logo；默认显示站点名称，启用后可替换 src/assets/svg/logo.svg
   author: C Ji # 作者名称 - 请修改为你的名字
   url: https://nyxora.me # 站点 URL 用于 RSS 和 SEO
-  defaultOgImage: /img/covers/hello-snow-notebook.svg # 默认 Open Graph 图片
+  defaultOgImage: /img/covers-anime/hello-anime-snow.webp # 默认 Open Graph 图片
   startYear: 2026 # 建站年份
   timezone: Asia/Shanghai # 时区配置 (IANA 格式)，用于日期显示和处理
   keywords: # SEO 关键词 (全局)
@@ -97,15 +97,15 @@ categoryMap:
 featuredCategories:
   - link: anime-notes
     label: 追番手记
-    image: /img/covers/autumn-anime-moonlight.svg
+    image: /img/covers-anime/autumn-anime-snow.webp
     description: 当季新番的追更记录
   - link: podcast-notes
     label: 播客手记
-    image: /img/covers/anime-podcast-wave.svg
+    image: /img/covers-anime/podcast-anime-snow.webp
     description: 每周一更的动漫播客手记
   - link: notes
     label: 手记
-    image: /img/covers/hello-snow-notebook.svg
+    image: /img/covers-anime/hello-anime-snow.webp
     description: 和番剧有关的生活碎片
 
 # =============================================================================
@@ -746,7 +746,7 @@ seo:
 # Christmas/Seasonal Features
 # =============================================================================
 bgm:
-  enabled: false  # (有 audio 时自动启用，显式 false 可禁用)
+  enabled: true  # (有 audio 时自动启用，显式 false 可禁用)
   # metingApi: https://163.hyc.moe/  # Meting API 地址，默认为 https://163.hyc.moe/，推荐自部署
   audio:
     - title: 最爱山山

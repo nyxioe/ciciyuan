@@ -1,4 +1,4 @@
-import type { BangumiCollectionResponse, BangumiSubjectType } from '@/types/bangumi';
+import type { BangumiCalendarDay, BangumiCollectionResponse, BangumiSubjectType } from '@/types/bangumi';
 import { API_PAGE_SIZE, BANGUMI_API_BASE, MAX_API_PAGES } from './constants';
 
 export async function fetchUserCollections(
@@ -35,4 +35,11 @@ export async function fetchAllCollections(
   );
 
   return [...first.data, ...rest.flat()];
+}
+
+/** Public weekly broadcast calendar — no account or token required. */
+export async function fetchCalendar(): Promise<BangumiCalendarDay[]> {
+  const res = await fetch('https://api.bgm.tv/calendar');
+  if (!res.ok) throw new Error(`Bangumi API error: ${res.status} ${res.statusText}`);
+  return res.json();
 }

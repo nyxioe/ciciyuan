@@ -437,7 +437,7 @@ export const uiStrings = {
 
   // ── Bangumi ───────────────────────────────────────────────
   'bangumi.title': '追番',
-  'bangumi.description': '我的追番记录',
+  'bangumi.description': '本周放送 · 数据来自 Bangumi 公开 API',
   'bangumi.anime': '动画',
   'bangumi.book': '书籍',
   'bangumi.music': '音乐',

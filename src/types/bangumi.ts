@@ -49,3 +49,17 @@ export interface BangumiCollectionResponse {
   limit: number;
   offset: number;
 }
+
+export interface BangumiCalendarItem {
+  id: number;
+  name: string;
+  name_cn: string;
+  air_date?: string;
+  rating?: { score?: number; total?: number };
+  images?: BangumiSubjectImages | null;
+  collection?: { doing?: number };
+}
+export interface BangumiCalendarDay {
+  weekday: { en: string; cn: string; ja: string; id: number };
+  items: BangumiCalendarItem[];
+}

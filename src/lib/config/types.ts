@@ -648,8 +648,8 @@ export interface BgmConfig {
 // =============================================================================
 
 export interface BangumiConfig {
-  /** Bangumi username or numeric ID */
-  userId: string;
+  /** Bangumi username or numeric ID. Omit to use the public calendar API. */
+  userId?: string;
   /** Navigation display name, defaults to i18n key 'nav.bangumi' */
   label?: string;
   /** Navigation icon (Iconify format), defaults to 'ri:bilibili-fill' */

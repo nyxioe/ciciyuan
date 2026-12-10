@@ -1,5 +1,5 @@
 ---
-import { BangumiCollection } from '@components/bangumi';
+import { BangumiCalendar, BangumiCollection } from '@components/bangumi';
 import HomeSider from '@components/layout/HomeSider.astro';
 import Cover from '@components/ui/cover/Cover.astro';
 import { bangumiConfig, siteConfig } from '@constants/site-config';
@@ -25,7 +25,7 @@ const description = t(locale, 'bangumi.description');
     <Cover compact slot="cover" title={t(locale, 'bangumi.title')} />
     <HomeSider slot="sider" />
     <div class="index-surface shadow-box flex flex-col gap-8">
-      <BangumiCollection client:load userId={bangumiConfig.userId} />
+      {bangumiConfig.userId ? <BangumiCollection client:load userId={bangumiConfig.userId} /> : <BangumiCalendar client:load />}
       <Comment />
     </div>
   </TwoColumnLayout>

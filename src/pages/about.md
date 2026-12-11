@@ -20,9 +20,9 @@ description: "关于次元手记与 C Ji"
 ## 这个博客写什么
 
 - **追番手记**：当季新番的追更记录。
-- **播客手记**：每周一更的动漫播客同步手记，主持人是 F.R.I.D.A.Y. 与 Alex。
+- **播客手记**：每周一更的动漫播客同步手记，主持人是 Cat Cat 与 Alex。
 - **生活碎片**：和番剧有关的一切。
 
 ## 联系方式
 
-博客代码与文章源文件公开在 [GitHub 仓库](https://github.com/nyxioe/ciciyuan)。站内目前没有评论系统；想找旧文章，可以使用右上角搜索，或按 `Ctrl/Command + K` 打开搜索。
+博客代码与文章源文件公开在 [GitHub 仓库](https://github.com/nyxioe/ciciyuan)。每篇文章底部都可以通过评论区（giscus，需 GitHub 账号）留言；想找旧文章，可以使用右上角搜索，或按 `Ctrl/Command + K` 打开搜索。

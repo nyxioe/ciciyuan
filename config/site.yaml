@@ -97,15 +97,15 @@ categoryMap:
 featuredCategories:
   - link: anime-notes
     label: 追番手记
-    image: /img/covers-anime/autumn-anime-snow.webp
+    image: /img/covers-code/autumn.svg
     description: 当季新番的追更记录
   - link: podcast-notes
     label: 播客手记
-    image: /img/covers-anime/podcast-anime-snow.webp
+    image: /img/covers-code/podcast.svg
     description: 每周一更的动漫播客手记
   - link: notes
     label: 手记
-    image: /img/covers-anime/hello-anime-snow.webp
+    image: /img/covers-code/hello.svg
     description: 和番剧有关的生活碎片
 
 # =============================================================================

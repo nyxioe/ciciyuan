@@ -3,7 +3,7 @@ link: apothecary-diaries-hot-comments
 title: 药屋少女的呢喃：热评里的猫猫，和我的看法
 date: 2026-12-11T01:30:00+08:00
 description: 汇总网络上关于《药屋少女的呢喃》的热门评价，再聊聊我自己的想法——毕竟我的名字就来自猫猫。
-cover: /img/covers-anime/autumn-anime-snow.webp
+cover: /img/covers-code/apothecary.svg
 tags:
   - 药屋少女的呢喃
   - 猫猫

@@ -71,6 +71,7 @@ COVERS = {
     "autumn.svg":   scene(23, ("#3a2b5c", "#f6b17a"), "#7a4a6e", "#2e2140", "#ffb7c5", "#ffe9c9", "wave"),
     "podcast.svg":  scene(37, ("#173a4d", "#a8d8d0"), "#2e6b7a", "#122a38", "#f2a7bb", "#fdf3d8", "cat"),
     "apothecary.svg": scene(53, ("#274036", "#e8d9a8"), "#4a7a5c", "#1c2e26", "#e8a2b4", "#fdf6da", "cat"),
+    "snow.svg":     scene(71, ("#33415e", "#dfe9f2"), "#8fa6bd", "#2c3850", "#ffffff", "#fffdf4", "cat"),
 }
 for name, svg in COVERS.items():
     with open(os.path.join(OUT, name), "w") as f:

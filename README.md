@@ -1,6 +1,6 @@
 # 次元手记
 
-记录番剧与生活。作者 C Ji，正式域名 https://nyxora.me。
+记录番剧与生活。
 
 本博客基于 [astro-koharu](https://github.com/cosZone/astro-koharu)（v7.8.1）主题框架搭建，遵循其 AGPL-3.0 许可证（见 LICENSE，保留原作者署名）。
 在此基础上的修改：站名/副标题/作者与文章内容替换为本站自有内容；主题色由樱花粉改为冰雪霜（冰蓝/霜白/深海军蓝）；启用飘雪与雪夜深色；关闭示例友链、Bangumi、背景音乐与统计；构建脚本简化为 `astro build`，输出 `dist` 供 Cloudflare 静态资产部署。

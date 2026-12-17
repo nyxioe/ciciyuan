@@ -26,6 +26,6 @@ description: "关于次元手记与 C Ji"
 ## 联系方式
 
 - 邮箱：[xxx@xxx.com](mailto:xxx@xxx.com)
-- GitHub：[@nyxioe](https://github.com/nyxioe)（博客代码与文章源文件公开在 [GitHub 仓库](https://github.com/nyxioe/ciciyuan)）
+- GitHub：[@nyxioe](https://github.com/nyxioe)
 
-每篇文章底部都可以通过评论区（giscus，需 GitHub 账号）留言；想找旧文章，可以使用右上角搜索，或按 `Ctrl/Command + K` 打开搜索。
+每篇文章底部都可以通过评论区留言；想找旧文章，可以使用右上角搜索，或按 `Ctrl/Command + K` 打开搜索。

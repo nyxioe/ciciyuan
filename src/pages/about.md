@@ -2,7 +2,7 @@
 layout: ../layouts/PageLayout.astro
 title: "About"
 coverTitle: "关于"
-date: 2026-12-08 09:00:00
+date: 2026-12-08 01:53:00
 description: "关于次元手记与 C Ji"
 ---
 
@@ -20,12 +20,12 @@ description: "关于次元手记与 C Ji"
 ## 这个博客写什么
 
 - **追番手记**：当季新番的追更记录。
-- **播客手记**：每周一更的动漫播客同步手记，主持人是 Cat Cat 与 Alex。
+- **播客手记**：每周一更的动漫播客同步手记，主持人是 C Ji 与 Alex。
 - **生活碎片**：和番剧有关的一切。
 
 ## 联系方式
 
-- 邮箱：[xxx@xxx.com](mailto:xxx@xxx.com)
+- 邮箱：[cc@nyxel.me](mailto:cc@nyxel.me)
 - GitHub：[@nyxioe](https://github.com/nyxioe)
 
 每篇文章底部都可以通过评论区留言；想找旧文章，可以使用右上角搜索，或按 `Ctrl/Command + K` 打开搜索。

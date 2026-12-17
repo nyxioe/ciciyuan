@@ -2,7 +2,7 @@
 layout: ../layouts/PageLayout.astro
 title: "About"
 coverTitle: "关于"
-date: 2026-12-08 01:53:00
+date: 2026-12-18 01:55:00
 description: "关于次元手记与 C Ji"
 ---
 

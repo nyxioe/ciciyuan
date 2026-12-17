@@ -718,10 +718,10 @@ analytics:
     enabled: true
     id: b3da467d-44e3-469e-ac70-6a61f7b70934
     endpoint: https://cloud.umami.is
-    # statistics_display:
-    #   token: your-umami-share-token
-    #   article_page_views: true
-    #   footer_site_stats: true
+    statistics_display:
+      token: DZCIQT2ZKBCgK84t
+      article_page_views: true
+      footer_site_stats: true
 
 # =============================================================================
 # SEO Configuration

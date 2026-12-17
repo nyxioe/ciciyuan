@@ -7,5 +7,5 @@ description: "我喜欢的音乐"
 {% media audio %}
 - title: 次元手记歌单
   list:
-    - https://music.163.com/#/playlist?id=8660950200
+    - https://music.163.com/#/playlist?id=7368370067
 {% endmedia %}

@@ -2,7 +2,7 @@
 layout: ../layouts/PageLayout.astro
 title: "About"
 coverTitle: "关于"
-date: 2026-12-18 01:55:00
+date: 2026-12-18 02:00:00
 description: "关于次元手记与 C Ji"
 ---
 
@@ -25,7 +25,7 @@ description: "关于次元手记与 C Ji"
 
 ## 联系方式
 
-- 邮箱：[cc@nyxel.me](mailto:cc@nyxel.me)
+- 邮箱：[c@nyxel.me](mailto:c@nyxel.me)
 - GitHub：[@nyxioe](https://github.com/nyxioe)
 
 每篇文章底部都可以通过评论区留言；想找旧文章，可以使用右上角搜索，或按 `Ctrl/Command + K` 打开搜索。

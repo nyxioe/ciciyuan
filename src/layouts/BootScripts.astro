@@ -176,6 +176,28 @@ import {
   })();
 </script>
 
+<script is:inline>
+  // 图片加载死循环熔断：同一 <img> 失败超过 1 次（降级图也失败）就切断 onerror，
+  // 换 1x1 透明占位并隐藏，防止递归请求刷 Cloudflare 额度。
+  window.addEventListener(
+    'error',
+    function (event) {
+      var target = event && event.target;
+      if (target && target.tagName === 'IMG') {
+        var count = Number(target.getAttribute('data-err-count') || 0) + 1;
+        target.setAttribute('data-err-count', String(count));
+        if (count > 1) {
+          target.onerror = null;
+          target.removeAttribute('onerror');
+          target.src = 'data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="1" height="1"></svg>';
+          target.style.display = 'none';
+        }
+      }
+    },
+    true,
+  );
+</script>
+
 <noscript>
   <style is:inline>
     /* Long code blocks ship pre-collapsed; without JS the toolbar never hydrates, so force them open. */

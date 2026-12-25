@@ -3,7 +3,7 @@ link: apothecary-diaries-hot-comments
 title: 药屋少女的呢喃：热评里的猫猫，和我的看法
 date: 2026-12-11T01:30:00+08:00
 description: 汇总网络上关于《药屋少女的呢喃》的热门评价，再聊聊我自己的想法——毕竟我的名字就来自猫猫。
-cover: /img/covers-code/apothecary.svg
+cover: /img/covers-bangumi/apothecary-diaries-s3.webp
 tags:
   - 药屋少女的呢喃
   - 猫猫
@@ -37,3 +37,7 @@ categories:
 至于感情线慢——我站慢的一边。壬氏越是步步紧逼，猫猫越是装傻，这场拉锯本身就是两个人性格的对照：一个什么都想要，一个什么都不敢要。等她哪天真的动心了，那才叫大事。
 
 第三季收官在即，剧场版刚上映。热评会继续吵下去，但有一件事没争议：猫猫已经是这几年最让人记住的女主角之一。对我来说，她还是我的名字来源。这一票，我投给她。
+
+---
+
+*封面图来源：[Bangumi 条目《药屋少女的呢喃 第三季》](https://bgm.tv/subject/568244)，版权归原权利方所有。*

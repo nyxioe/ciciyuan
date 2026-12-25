@@ -3,7 +3,7 @@ link: 2026-autumn-anime-notes
 title: 2026 秋季新番追番手记
 date: 2026-12-08T11:00:00+08:00
 description: 记录 2026 年秋季档进入 12 月后的几个节点：JOJO、药屋少女的呢喃、PSYREN 与灵环。
-cover: /img/covers-code/autumn.svg
+cover: /img/covers-bangumi/jojo-steel-ball-run.webp
 tags:
   - 追番
   - 2026秋季新番
@@ -40,3 +40,7 @@ categories:
 - 明年值得盼：JOJO 下一批（2027 年 6 月 25 日）。
 
 追番这件事，一半是看剧情，一半是等更新。等到了，就是赚到。
+
+---
+
+*封面图来源：[Bangumi 条目《飙马野郎 JOJO的奇妙冒险 第二&第三赛段》](https://bgm.tv/subject/639938)，版权归原权利方所有。*

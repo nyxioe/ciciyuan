@@ -3,7 +3,7 @@ link: podcast-ep5-cross-year-schedule
 title: 动漫播客第5集：跨年排播战
 date: 2026-12-14T17:30:00+08:00
 description: 灵环七集连播，冬季档一月九日大撞车。未来四周秋季档收官与冬季档开播挤在一起，追番表怎么排才不爆。
-cover: /img/covers-code/podcast.svg
+cover: /img/covers-bangumi/sakamoto-days-s2.webp
 tags:
   - 播客
   - 新番
@@ -24,3 +24,7 @@ categories:
 - 冬季档 1 月 9 日多部新番同日开播，撞车严重，需要提前取舍。
 
 排不好，追番表会直接爆掉。这一期把未来四周的节点逐个过一遍，帮你把表排顺。
+
+---
+
+*封面图来源：[Bangumi 条目《坂本日常 第二季》](https://bgm.tv/subject/616760)，版权归原权利方所有。*

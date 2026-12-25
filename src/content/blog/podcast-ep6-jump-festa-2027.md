@@ -3,7 +3,7 @@ link: podcast-ep6-jump-festa-2027
 title: 动漫播客第6集：Jump Festa 把 2027 排满了
 date: 2026-12-21T09:00:00+08:00
 description: 海贼王神之谷定档八月六日，咒术回战第四季十月播出，十月四部撞档。Jump Festa 2027 两日情报复盘，附 2027 全年排期地图。
-cover: /img/covers-code/podcast.svg
+cover: /img/covers-bangumi/one-piece-god-valley.webp
 tags:
   - 播客
   - 新番
@@ -27,3 +27,7 @@ Jump Festa 2027 在 12 月 19 日至 20 日举行，两天时间把 2027 年的�
 排期清楚了，取舍也得提前做。这一期照着这张地图逐站过一遍。
 
 情报来源：Jump Festa 2027 素材单（Anime News Network、Anime Corner 两日汇总，2026-12-19 至 12-20）。
+
+---
+
+*封面图来源：[Bangumi 条目《航海王：神之谷》](https://bgm.tv/subject/697173)，版权归原权利方所有。*

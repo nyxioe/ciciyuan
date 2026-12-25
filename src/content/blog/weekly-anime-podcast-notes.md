@@ -3,7 +3,7 @@ link: weekly-anime-podcast-notes
 title: 每周一更的动漫播客手记
 date: 2026-12-08T12:00:00+08:00
 description: 介绍每周一更新的动漫播客，以及它与博客手记如何互相配合。
-cover: /img/covers-code/podcast.svg
+cover: /img/covers-bangumi/jujutsu-kaisen-culling-game.webp
 tags:
   - 播客
   - 手记
@@ -36,3 +36,7 @@ categories:
 每期播客上线后，我会在这里同步一篇手记：写清这期聊了什么、提到了哪些作品，方便没时间听的朋友直接看文字版。
 
 如果你对某一期有想法，或者想点播一个话题，欢迎留言。
+
+---
+
+*封面图来源：[Bangumi 条目《咒术回战 死灭回游 前篇》](https://bgm.tv/subject/472741)，版权归原权利方所有。*

@@ -3,7 +3,7 @@ link: hello-ciciyuan
 title: 欢迎来到次元手记
 date: 2026-12-08T10:00:00+08:00
 description: 次元手记开站：记录追番、播客与和动漫有关的生活碎片。
-cover: /img/covers-code/hello.svg
+cover: /img/covers-bangumi/haruhi-suzumiya.webp
 sticky: true
 tags:
   - 开站
@@ -29,3 +29,7 @@ categories:
 如果你也喜欢动漫，欢迎常来坐坐。
 
 > 愿每一部番都不被辜负。
+
+---
+
+*封面图来源：[Bangumi 条目《凉宫春日的忧郁》](https://bgm.tv/subject/485)，版权归原权利方所有。*

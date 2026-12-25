@@ -56,7 +56,7 @@ const page: Page<BlogPost> = {
 
 <Layout locale={locale} title={seoConfig.title}>
   <TwoColumnLayout>
-    <Cover slot="cover" />
+    <Cover slot="cover" randomHeroApi="https://api.catcat.li/api/random?tags=random" />
     <HomeSider slot="sider" />
     <div
       class={`bg-gradient-start shadow-box tablet:shadow-none flex flex-col gap-4 overflow-clip ${CONTENT_PADDING.standard}`}

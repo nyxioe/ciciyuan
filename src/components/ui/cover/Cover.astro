@@ -25,9 +25,11 @@ export interface CoverProps {
   title?: string;
   /** Utility pages can opt into a shorter cover with a neutral loading surface. */
   compact?: boolean;
+  /** Homepage only: swap the local hero for a random image from this API when it loads. */
+  randomHeroApi?: string;
 }
 
-const { data, title, compact = false } = Astro.props as CoverProps;
+const { data, title, compact = false, randomHeroApi } = Astro.props as CoverProps;
 
 const { date, updated, title: dataTitle, draft } = data?.data ?? {};
 
@@ -54,6 +56,7 @@ const copyFailedLabel = t(locale, 'common.copyFailed');
     'cover-hero relative z-0 flex overflow-hidden',
     compact ? 'h-[42svh] min-h-72 max-h-120 tablet:h-[36svh] tablet:min-h-64' : 'h-[60svh] max-h-200',
   ]}
+  data-random-hero-api={randomHeroApi}
 >
   <div class="cover-scrim absolute inset-0 h-full"></div>
   {motionConfig.heroPetals && <SakuraPetals />}
@@ -213,7 +216,35 @@ const copyFailedLabel = t(locale, 'common.copyFailed');
     });
   }
 
+  /**
+   * Homepage random hero: preload one image from the random-image API and swap
+   * it in only after it loads. On any failure the local daily-rotating hero
+   * stays, so the banner never shows a broken or blank image. The cache-bust
+   * parameter keeps each visit/rotation on a fresh random pick.
+   */
+  function installRandomHero() {
+    const api = document.querySelector<HTMLElement>('.cover-hero[data-random-hero-api]')?.dataset.randomHeroApi;
+    const banner = document.querySelector<HTMLElement>('#banner-box');
+    const image = banner?.querySelector<HTMLImageElement>('img');
+    if (!api || !banner || !image) return;
+    const url = `${api}${api.includes('?') ? '&' : '?'}_=${Date.now()}`;
+    const preload = new Image();
+    preload.onload = () => {
+      banner.querySelectorAll('source').forEach((source) => {
+        source.srcset = url;
+      });
+      image.removeAttribute('srcset');
+      image.src = url;
+    };
+    preload.onerror = () => {
+      // Keep the local hero image as the fallback.
+    };
+    preload.src = url;
+  }
+
   settleBanner();
   installCoverCopyButtons();
+  installRandomHero();
   document.addEventListener('astro:page-load', installCoverCopyButtons);
+  document.addEventListener('astro:page-load', installRandomHero);
 </script>

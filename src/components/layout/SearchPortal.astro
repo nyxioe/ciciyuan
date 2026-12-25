@@ -27,7 +27,7 @@ const bundlePath = `${import.meta.env.BASE_URL}pagefind/`;
 </div>
 
 <script>
-  import { $isSearchOpen } from '@store/modal';
+  import { $isSearchOpen, toggleModal } from '@store/modal';
   let searchUI: Promise<unknown> | undefined;
 
   function loadSearchStyles() {
@@ -139,6 +139,14 @@ const bundlePath = `${import.meta.env.BASE_URL}pagefind/`;
     moveSearchBack();
   }
 
+  // Ctrl/Cmd+K toggles search from anywhere (Fuwari-style keyboard entry).
+  function handleSearchShortcut(event: KeyboardEvent) {
+    if ((event.ctrlKey || event.metaKey) && !event.altKey && event.key.toLowerCase() === 'k') {
+      event.preventDefault();
+      toggleModal('search');
+    }
+  }
+
   let initialized = false;
 
   function initSearchPortal() {
@@ -147,6 +155,7 @@ const bundlePath = `${import.meta.env.BASE_URL}pagefind/`;
 
     window.addEventListener('search-dialog-open', handleDialogOpen);
     window.addEventListener('search-dialog-close', handleDialogClose);
+    window.addEventListener('keydown', handleSearchShortcut);
   }
 
   function cleanupSearchPortal() {
@@ -154,6 +163,7 @@ const bundlePath = `${import.meta.env.BASE_URL}pagefind/`;
 
     window.removeEventListener('search-dialog-open', handleDialogOpen);
     window.removeEventListener('search-dialog-close', handleDialogClose);
+    window.removeEventListener('keydown', handleSearchShortcut);
     initialized = false;
   }
 

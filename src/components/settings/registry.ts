@@ -81,6 +81,19 @@ export const SETTINGS_REGISTRY: SettingItem[] = [
 
   // General preferences
   {
+    key: 'themeColor',
+    section: 'general',
+    type: 'segmented',
+    i18nKey: 'settings.themeColor',
+    options: [
+      { value: 'sakura', i18nKey: 'settings.themeColor.sakura' },
+      { value: 'sky', i18nKey: 'settings.themeColor.sky' },
+      { value: 'mint', i18nKey: 'settings.themeColor.mint' },
+      { value: 'violet', i18nKey: 'settings.themeColor.violet' },
+      { value: 'amber', i18nKey: 'settings.themeColor.amber' },
+    ],
+  },
+  {
     key: 'scrollProgress',
     section: 'general',
     type: 'switch',

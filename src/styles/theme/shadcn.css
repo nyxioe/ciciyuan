@@ -70,3 +70,65 @@
     --radius: 0.75rem;
   }
 }
+
+/* Visitor-selectable theme colors (Fuwari-style hue presets, settings panel).
+   Sakura is the built-in palette above; the rest only shift the accent family,
+   neutrals stay so text contrast is unchanged in both modes. */
+@layer base {
+  :root[data-theme-color="sky"] {
+    --primary: 205 82% 48%;
+    --ring: 205 82% 42%;
+    --badge-primary: 205 60% 42%;
+    --accent: 205 55% 93%;
+    --accent-foreground: 205 40% 16%;
+  }
+  .dark[data-theme-color="sky"] {
+    --primary: 205 85% 66%;
+    --ring: 205 85% 60%;
+    --badge-primary: 205 85% 66%;
+    --accent: 205 30% 22%;
+    --accent-foreground: 205 40% 92%;
+  }
+  :root[data-theme-color="mint"] {
+    --primary: 160 62% 36%;
+    --ring: 160 62% 32%;
+    --badge-primary: 160 50% 32%;
+    --accent: 160 40% 92%;
+    --accent-foreground: 160 35% 14%;
+  }
+  .dark[data-theme-color="mint"] {
+    --primary: 160 60% 55%;
+    --ring: 160 60% 50%;
+    --badge-primary: 160 60% 55%;
+    --accent: 160 25% 20%;
+    --accent-foreground: 160 35% 90%;
+  }
+  :root[data-theme-color="violet"] {
+    --primary: 262 62% 58%;
+    --ring: 262 62% 52%;
+    --badge-primary: 262 45% 50%;
+    --accent: 262 45% 94%;
+    --accent-foreground: 262 35% 18%;
+  }
+  .dark[data-theme-color="violet"] {
+    --primary: 262 75% 74%;
+    --ring: 262 75% 68%;
+    --badge-primary: 262 75% 74%;
+    --accent: 262 28% 24%;
+    --accent-foreground: 262 40% 93%;
+  }
+  :root[data-theme-color="amber"] {
+    --primary: 36 88% 44%;
+    --ring: 36 88% 40%;
+    --badge-primary: 36 70% 38%;
+    --accent: 40 65% 92%;
+    --accent-foreground: 36 45% 16%;
+  }
+  .dark[data-theme-color="amber"] {
+    --primary: 40 92% 60%;
+    --ring: 40 92% 55%;
+    --badge-primary: 40 92% 60%;
+    --accent: 36 30% 21%;
+    --accent-foreground: 40 55% 90%;
+  }
+}

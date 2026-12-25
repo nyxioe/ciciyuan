@@ -41,7 +41,10 @@ import {
   setMeasure,
   setMotionLevel,
   setScrollProgressEnabled,
+  setThemeColor,
   setWaveEnabled,
+  type ThemeColor,
+  themeColor,
   waveEnabled,
 } from '@store/settings';
 import { READER_CUSTOM_MEASURE } from '@store/settings-constants';
@@ -88,6 +91,7 @@ export default function SettingsPanelContent() {
   const bgmWidget = useStore(bgmWidgetEnabled);
   const level = useStore(motionLevel);
   const wave = useStore(waveEnabled);
+  const color = useStore(themeColor);
   const isChristmasEnabled = useStore(christmasEnabled);
   const [fontPickerLoaded, setFontPickerLoaded] = useState(false);
   const [fontPickerOpen, setFontPickerOpen] = useState(false);
@@ -119,6 +123,10 @@ export default function SettingsPanelContent() {
     motionLevel: {
       isActive: (value) => value === level,
       onSelect: (value) => setMotionLevel(value as MotionLevel),
+    },
+    themeColor: {
+      isActive: (value) => value === color,
+      onSelect: (value) => setThemeColor(value as ThemeColor),
     },
   };
 

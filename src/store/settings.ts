@@ -19,11 +19,13 @@ import {
   READER_FONT_FAMILY_MAX_LENGTH,
   REDUCED_MOTION_QUERY,
   STORAGE_KEYS,
+  THEME_COLORS,
+  type ThemeColor,
   WENKAI_STYLESHEET_HREF,
   WENKAI_STYLESHEET_ID,
 } from './settings-constants';
 
-export type { FontPreset };
+export type { FontPreset, ThemeColor };
 
 // Reader preferences
 export const readerFontPreset = atom<FontPreset>(READER_DEFAULTS.fontPreset);
@@ -39,6 +41,7 @@ export const bgmWidgetEnabled = atom<boolean>(GENERAL_DEFAULTS.bgmWidget);
 /** The visitor's chosen level; islands read the effective level (OS-capped) via useMotionLevel. */
 export const motionLevel = atom<MotionLevel>('lively');
 export const waveEnabled = atom<boolean>(GENERAL_DEFAULTS.wave);
+export const themeColor = atom<ThemeColor>(GENERAL_DEFAULTS.themeColor);
 
 /**
  * Insert the WenKai stylesheet once when that preset is first selected.
@@ -91,6 +94,7 @@ function applyGeneralPreferences(): void {
   root.dataset.motion = level;
   root.classList.toggle('motion-off', level === 'reduced' || window.matchMedia(REDUCED_MOTION_QUERY).matches);
   root.classList.toggle('wave-off', !waveEnabled.get());
+  root.dataset.themeColor = themeColor.get();
 }
 
 function persist(key: string, value: string): void {
@@ -188,6 +192,13 @@ export function setMotionLevel(level: MotionLevel): void {
   applyGeneralPreferences();
 }
 
+export function setThemeColor(color: ThemeColor): void {
+  if (!THEME_COLORS.includes(color)) return;
+  themeColor.set(color);
+  persist(STORAGE_KEYS.themeColor, color);
+  applyGeneralPreferences();
+}
+
 export function setWaveEnabled(enabled: boolean): void {
   waveEnabled.set(enabled);
   persist(STORAGE_KEYS.wave, String(enabled));
@@ -244,6 +255,10 @@ export function initSettings(): void {
   bgmWidgetEnabled.set(readBoolean(STORAGE_KEYS.bgmWidget, GENERAL_DEFAULTS.bgmWidget));
   motionLevel.set(readStoredMotionLevel());
   waveEnabled.set(readBoolean(STORAGE_KEYS.wave, GENERAL_DEFAULTS.wave));
+  const storedThemeColor = localStorage.getItem(STORAGE_KEYS.themeColor);
+  if (storedThemeColor && THEME_COLORS.includes(storedThemeColor as ThemeColor)) {
+    themeColor.set(storedThemeColor as ThemeColor);
+  }
 
   applyReaderPreferences();
   applyGeneralPreferences();

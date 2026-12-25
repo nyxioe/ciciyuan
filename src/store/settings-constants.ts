@@ -23,7 +23,11 @@ export const READER_CUSTOM_MEASURE = 65;
 /** Prevent malformed localStorage values from creating oversized inline styles. */
 export const READER_FONT_FAMILY_MAX_LENGTH = 128;
 
+export const THEME_COLORS = ['sakura', 'sky', 'mint', 'violet', 'amber'] as const;
+export type ThemeColor = (typeof THEME_COLORS)[number];
+
 export const GENERAL_DEFAULTS = {
+  themeColor: 'sakura' as ThemeColor,
   scrollProgress: true,
   bgmWidget: true,
   wave: true,
@@ -44,6 +48,7 @@ export const STORAGE_KEYS = {
   /** Boolean switch replaced by `motionLevel`; a stored `'true'` still maps to the reduced level. */
   legacyMasterMotion: 'site-master-motion',
   wave: 'site-wave',
+  themeColor: 'site-theme-color',
 } as const;
 
 /** WenKai WebFont loaded on demand from jsDelivr; see docs/adr/0003. */

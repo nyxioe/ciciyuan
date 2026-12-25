@@ -97,15 +97,15 @@ categoryMap:
 featuredCategories:
   - link: anime-notes
     label: 追番手记
-    image: /img/covers-code/autumn.svg
+    image: /img/covers-bangumi/category-anime-notes.webp # Bangumi 条目 515759《葬送的芙莉莲 第二季》封面，来源 https://bgm.tv/subject/515759
     description: 当季新番的追更记录
   - link: podcast-notes
     label: 播客手记
-    image: /img/covers-code/podcast.svg
+    image: /img/covers-bangumi/category-podcast-notes.webp # Bangumi 条目 328609《孤独摇滚！》封面，来源 https://bgm.tv/subject/328609
     description: 每周一更的动漫播客手记
   - link: notes
     label: 手记
-    image: /img/covers-code/hello.svg
+    image: /img/covers-bangumi/category-notes.webp # Bangumi 条目 207195《摇曳露营△》封面，来源 https://bgm.tv/subject/207195
     description: 和番剧有关的生活碎片
 
 # =============================================================================

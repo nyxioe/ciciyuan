@@ -1,15 +1,15 @@
 :root {
-  --gradient-bg-start: var(--fresh-bg, #f0faf6);
-  --gradient-bg-end: var(--fresh-light, #c8efe0);
+  --gradient-bg-start: var(--fresh-bg, #f3f9ff);
+  --gradient-bg-end: var(--fresh-light, #d4ebff);
   --gradient-bg: linear-gradient(180deg, var(--gradient-bg-start) 10%, var(--gradient-bg-end) 100%);
   --gradient-pink: linear-gradient(279deg, #4aa8dd 0%, #1d6fb8 100%);
-  --gradient-header: linear-gradient(-225deg, var(--fresh-bg, #f0faf6) 0, var(--fresh-light, #c8efe0) 100%);
+  --gradient-header: linear-gradient(-225deg, var(--fresh-bg, #f3f9ff) 0, var(--fresh-light, #d4ebff) 100%);
 
   /* shoka migrate */
   --box-bg-shadow: rgba(0, 0, 0, 0.1);
   --grey-1-a5: rgba(253, 253, 253, 0.5);
-  --gradient-shoka-button-start: var(--fresh-main, #7fd8be);
-  --gradient-shoka-button-end: var(--fresh-deep, #3fa98c);
+  --gradient-shoka-button-start: var(--fresh-main, #8fcbf5);
+  --gradient-shoka-button-end: var(--fresh-deep, #4c9bd6);
   --gradient-shoka-button: linear-gradient(
     to right,
     var(--gradient-shoka-button-start) 0,
@@ -17,8 +17,8 @@
   );
   --shoka-blue: 201 69% 54%;
   --grey-4: 0 0% 80%;
-  --color-pink: var(--fresh-deep, #3fa98c);
-  --color-pink-a3: color-mix(in srgb, var(--fresh-main, #7fd8be) 30%, transparent);
+  --color-pink: var(--fresh-deep, #4c9bd6);
+  --color-pink-a3: color-mix(in srgb, var(--fresh-main, #8fcbf5) 30%, transparent);
 
   /* Shoka container/effect colors (primary uses --primary from shadcn theme) */
   --shoka-default: 0 0% 40%;
@@ -29,7 +29,7 @@
 
   /* Named text colors — adapted for light/dark mode readability */
   --color-red: #e74c3c;
-  --color-pink-text: var(--fresh-deep, #3fa98c);
+  --color-pink-text: var(--fresh-deep, #4c9bd6);
   --color-orange: #f39c12;
   --color-yellow: #d4a017;
   --color-green: #27ae60;
@@ -50,8 +50,8 @@
   --box-bg-shadow: rgba(6, 2, 16, 0.55);
   --grey-1-a5: rgba(18, 36, 31, 0.5);
 
-  --gradient-shoka-button-start: var(--fresh-main, #7fd8be);
-  --gradient-shoka-button-end: var(--fresh-deep, #3fa98c);
+  --gradient-shoka-button-start: var(--fresh-main, #8fcbf5);
+  --gradient-shoka-button-end: var(--fresh-deep, #4c9bd6);
   --gradient-shoka-button: linear-gradient(
     to right,
     var(--gradient-shoka-button-start) 0,
@@ -59,8 +59,8 @@
   );
   --shoka-blue: 201 69% 77%;
   --grey-4: 262 8% 42%;
-  --color-pink: var(--fresh-main, #7fd8be);
-  --color-pink-a3: color-mix(in srgb, var(--fresh-main, #7fd8be) 30%, transparent);
+  --color-pink: var(--fresh-main, #8fcbf5);
+  --color-pink-a3: color-mix(in srgb, var(--fresh-main, #8fcbf5) 30%, transparent);
 
   /* Shoka container/effect colors (dark mode) */
   --shoka-default: 0 0% 60%;
@@ -71,7 +71,7 @@
 
   /* Named text colors — brighter for dark backgrounds */
   --color-red: #f87171;
-  --color-pink-text: var(--fresh-main, #7fd8be);
+  --color-pink-text: var(--fresh-main, #8fcbf5);
   --color-orange: #fbbf24;
   --color-yellow: #facc15;
   --color-green: #4ade80;

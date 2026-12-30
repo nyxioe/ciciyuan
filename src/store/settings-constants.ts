@@ -27,7 +27,7 @@ export const THEME_COLORS = ['mint-soda', 'sea-salt', 'green-grape', 'yuzu', 'la
 export type ThemeColor = (typeof THEME_COLORS)[number];
 
 export const GENERAL_DEFAULTS = {
-  themeColor: 'mint-soda' as ThemeColor,
+  themeColor: 'sea-salt' as ThemeColor,
   scrollProgress: true,
   bgmWidget: true,
   wave: true,

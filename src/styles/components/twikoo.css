@@ -16,7 +16,7 @@
 .twikoo .tk-button--text:hover,
 .twikoo .tk-input-group__append .tk-button:hover,
 .twikoo a:hover {
-  color: var(--fresh-deep, #3fa98c);
+  color: var(--fresh-deep, #4c9bd6);
 }
 
 .twikoo .tk-button--primary {
@@ -27,8 +27,8 @@
 
 .twikoo .tk-button--primary:not(.is-disabled):hover,
 .twikoo .tk-button--primary:not(.is-disabled):focus {
-  background-color: var(--fresh-deep, #3fa98c);
-  border-color: var(--fresh-deep, #3fa98c);
+  background-color: var(--fresh-deep, #4c9bd6);
+  border-color: var(--fresh-deep, #4c9bd6);
   color: #fff;
 }
 
@@ -72,7 +72,7 @@ html.dark .twikoo .tk-input .tk-input__inner {
 }
 
 html.dark .twikoo .tk-input .tk-input__inner:focus {
-  border-color: var(--fresh-deep, #3fa98c);
+  border-color: var(--fresh-deep, #4c9bd6);
 }
 
 html.dark .twikoo .tk-icon {
@@ -83,37 +83,37 @@ html.dark .twikoo .tk-action-link,
 html.dark .twikoo .tk-action-icon,
 html.dark .twikoo .tk-button--text,
 html.dark .twikoo a {
-  color: var(--fresh-deep, #3fa98c);
+  color: var(--fresh-deep, #4c9bd6);
 }
 
 html.dark .twikoo .tk-action-link:hover,
 html.dark .twikoo .tk-button--text:hover,
 html.dark .twikoo .tk-input-group__append .tk-button:hover,
 html.dark .twikoo a:hover {
-  color: var(--fresh-main, #7fd8be);
+  color: var(--fresh-main, #8fcbf5);
 }
 
 html.dark .twikoo .tk-button--primary {
-  background-color: var(--fresh-deep, #3fa98c);
-  border-color: var(--fresh-deep, #3fa98c);
+  background-color: var(--fresh-deep, #4c9bd6);
+  border-color: var(--fresh-deep, #4c9bd6);
 }
 
 html.dark .twikoo .tk-button--primary:not(.is-disabled):hover,
 html.dark .twikoo .tk-button--primary:not(.is-disabled):focus {
-  background-color: var(--fresh-main, #7fd8be);
-  border-color: var(--fresh-main, #7fd8be);
+  background-color: var(--fresh-main, #8fcbf5);
+  border-color: var(--fresh-main, #8fcbf5);
 }
 
 html.dark .twikoo .tk-button--primary.is-disabled,
 html.dark .twikoo .tk-button--primary.is-disabled:hover,
 html.dark .twikoo .tk-button--primary.is-disabled:focus,
 html.dark .twikoo .tk-button--primary.is-disabled:active {
-  background-color: var(--fresh-deep, #3fa98c) 80;
+  background-color: var(--fresh-deep, #4c9bd6) 80;
   border-color: transparent;
 }
 
 html.dark .twikoo .tk-loading-spinner .path {
-  stroke: var(--fresh-deep, #3fa98c);
+  stroke: var(--fresh-deep, #4c9bd6);
 }
 
 html.dark .twikoo .tk-admin-warn {

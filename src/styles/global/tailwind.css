@@ -126,7 +126,7 @@
     text-align: center;
     font-family: "Bear Days", sans-serif;
     font-weight: 700;
-    color: #e9546b;
+    color: var(--fresh-deep, #4c9bd6);
   }
 }
 

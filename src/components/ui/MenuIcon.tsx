@@ -73,7 +73,7 @@ const MenuIcon = ({ className, id, locale }: MenuIconProps) => {
     <LazyMotionProvider>
       <div className={cn('flex-center', className)} id={id} style={{ viewTransitionName: 'home-menu-icon' }}>
         <button
-          className="size-10 flex-center cursor-pointer select-none rounded-full bg-white/20 text-shoka"
+          className="size-10 flex-center cursor-pointer select-none rounded-full bg-white/35 text-shoka backdrop-blur-md"
           onClick={toggleDrawer}
           aria-label={label}
           aria-expanded={isOpen}

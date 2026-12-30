@@ -42,11 +42,11 @@ export const colors = {
     foreground: 'hsl(var(--warning-foreground))',
   },
 
-  // Shoka theme accent (replaces hardcoded #E95469)
+  // Accent follows the fresh theme preset (default sea salt)
   shoka: {
-    DEFAULT: '#E95469',
-    light: '#FF6B7A',
-    dark: '#D63F55',
+    DEFAULT: 'var(--fresh-deep, #4c9bd6)',
+    light: 'var(--fresh-main, #8fcbf5)',
+    dark: 'var(--fresh-deep, #4c9bd6)',
   },
 
   // Theme toggle colors
@@ -216,8 +216,8 @@ export const shadows = {
   'shoka-button': '0px 0px 16px 0px rgb(233, 84, 105, 0.8)',
 
   // Sakura-tinted elevation for floating controls
-  'sakura-sm': '0 6px 16px -8px rgb(233 84 107 / 0.45), 0 2px 6px -3px rgb(40 20 40 / 0.12)',
-  'sakura-md': '0 10px 24px -10px rgb(233 84 107 / 0.55), 0 3px 8px -4px rgb(40 20 40 / 0.14)',
+  'sakura-sm': '0 6px 16px -8px rgb(76 155 214 / 0.45), 0 2px 6px -3px rgb(40 20 40 / 0.12)',
+  'sakura-md': '0 10px 24px -10px rgb(76 155 214 / 0.55), 0 3px 8px -4px rgb(40 20 40 / 0.14)',
 } as const;
 
 /**

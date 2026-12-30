@@ -7,7 +7,7 @@
 :root body {
   /* === 主题色 (Theme Colors) === */
   /* 主要主题色，用于按钮、链接等交互元素 */
-  --waline-theme-color: #e9546b;
+  --waline-theme-color: var(--fresh-deep, #4c9bd6);
   /* 激活状态颜色，用于悬停、焦点状态 */
   --waline-active-color: var(--fresh-deep, #4c9bd6);
   --waline-light-grey: hsl(var(--muted-foreground));

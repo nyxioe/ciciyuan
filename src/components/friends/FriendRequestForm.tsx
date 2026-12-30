@@ -30,7 +30,7 @@ export default function FriendRequestForm({ locale }: Props) {
     url: '',
     desc: '',
     image: '',
-    color: '#ffc0cb',
+    color: '#8fcbf5',
   });
 
   const { copied, copy } = useClipboard({ timeout: 2000 });
@@ -41,7 +41,7 @@ url: ${formData.url || 'https://example.com'}
 owner: ${formData.owner || t('friends.ownerPlaceholder')}
 desc: ${formData.desc || t('friends.descPlaceholder')}
 image: ${formData.image || 'https://example.com/avatar.jpg'}
-color: "${formData.color || '#ffc0cb'}"`;
+color: "${formData.color || '#8fcbf5'}"`;
   }, [formData, t]);
 
   const handleCopy = useCallback(() => {
@@ -72,7 +72,7 @@ color: "${formData.color || '#ffc0cb'}"`;
           <div className="relative z-10">
             <div className="mb-6">
               <h2 className="mb-2 flex items-center gap-2 font-black text-2xl text-foreground">
-                <SakuraSVG className="size-6 animate-spin text-[#FFC0CB] duration-10000" />
+                <SakuraSVG className="size-6 animate-spin text-primary duration-10000" />
                 {t('friends.applyTitle')}
               </h2>
               <p className="font-medium text-muted-foreground text-sm">{friendsIntro.applyDesc}</p>

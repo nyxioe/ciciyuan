@@ -25,8 +25,8 @@ export interface CoverProps {
   title?: string;
   /** Utility pages can opt into a shorter cover with a neutral loading surface. */
   compact?: boolean;
-  /** Homepage only: swap the local hero for a random image from this API when it loads. */
-  randomHeroApi?: string;
+  /** Homepage only: swap the local hero for a random image from one of these APIs when it loads. */
+  randomHeroApi?: string | string[];
 }
 
 const { data, title, compact = false, randomHeroApi } = Astro.props as CoverProps;
@@ -56,7 +56,7 @@ const copyFailedLabel = t(locale, 'common.copyFailed');
     'cover-hero relative z-0 flex overflow-hidden',
     compact ? 'h-[42svh] min-h-72 max-h-120 tablet:h-[36svh] tablet:min-h-64' : 'h-[60svh] max-h-200',
   ]}
-  data-random-hero-api={randomHeroApi}
+  data-random-hero-api={randomHeroApi ? JSON.stringify([randomHeroApi].flat()) : undefined}
 >
   <div class="cover-scrim absolute inset-0 h-full"></div>
   {motionConfig.heroPetals && <SakuraPetals />}
@@ -223,23 +223,37 @@ const copyFailedLabel = t(locale, 'common.copyFailed');
    * parameter keeps each visit/rotation on a fresh random pick.
    */
   function installRandomHero() {
-    const api = document.querySelector<HTMLElement>('.cover-hero[data-random-hero-api]')?.dataset.randomHeroApi;
+    const raw = document.querySelector<HTMLElement>('.cover-hero[data-random-hero-api]')?.dataset.randomHeroApi;
     const banner = document.querySelector<HTMLElement>('#banner-box');
     const image = banner?.querySelector<HTMLImageElement>('img');
-    if (!api || !banner || !image) return;
-    const url = `${api}${api.includes('?') ? '&' : '?'}_=${Date.now()}`;
-    const preload = new Image();
-    preload.onload = () => {
-      banner.querySelectorAll('source').forEach((source) => {
-        source.srcset = url;
-      });
-      image.removeAttribute('srcset');
-      image.src = url;
+    if (!raw || !banner || !image) return;
+    let apis: string[];
+    try {
+      const parsed: unknown = JSON.parse(raw);
+      apis = Array.isArray(parsed) ? parsed.filter((item): item is string => typeof item === 'string') : [raw];
+    } catch {
+      apis = [raw];
+    }
+    if (apis.length === 0) return;
+    // Random source order each visit; on failure fall through to the next
+    // source, and finally keep the local hero image.
+    const shuffled = [...apis].sort(() => Math.random() - 0.5);
+    const tryNext = (index: number) => {
+      const api = shuffled[index];
+      if (!api) return;
+      const url = `${api}${api.includes('?') ? '&' : '?'}_=${Date.now()}`;
+      const preload = new Image();
+      preload.onload = () => {
+        banner.querySelectorAll('source').forEach((source) => {
+          source.srcset = url;
+        });
+        image.removeAttribute('srcset');
+        image.src = url;
+      };
+      preload.onerror = () => tryNext(index + 1);
+      preload.src = url;
     };
-    preload.onerror = () => {
-      // Keep the local hero image as the fallback.
-    };
-    preload.src = url;
+    tryNext(0);
   }
 
   settleBanner();

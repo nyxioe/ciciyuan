@@ -201,7 +201,7 @@ color: "${formData.color || '#ffc0cb'}"`;
               <pre className="whitespace-pre-wrap font-mono text-foreground/80 text-xs leading-relaxed">{generateText()}</pre>
             </div>
 
-            <div className="mt-6 flex items-center gap-3 rounded-xl bg-primary/10 p-4 font-medium text-pink-600 text-xs dark:text-primary">
+            <div className="mt-6 flex items-center gap-3 rounded-xl bg-primary/10 p-4 font-medium text-primary text-xs dark:text-primary">
               {t('friends.hint')}
             </div>
           </div>

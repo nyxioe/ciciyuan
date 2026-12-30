@@ -86,11 +86,11 @@ export const SETTINGS_REGISTRY: SettingItem[] = [
     type: 'segmented',
     i18nKey: 'settings.themeColor',
     options: [
-      { value: 'sakura', i18nKey: 'settings.themeColor.sakura' },
-      { value: 'sky', i18nKey: 'settings.themeColor.sky' },
-      { value: 'mint', i18nKey: 'settings.themeColor.mint' },
-      { value: 'violet', i18nKey: 'settings.themeColor.violet' },
-      { value: 'amber', i18nKey: 'settings.themeColor.amber' },
+      { value: 'mint-soda', i18nKey: 'settings.themeColor.mintSoda' },
+      { value: 'sea-salt', i18nKey: 'settings.themeColor.seaSalt' },
+      { value: 'green-grape', i18nKey: 'settings.themeColor.greenGrape' },
+      { value: 'yuzu', i18nKey: 'settings.themeColor.yuzu' },
+      { value: 'lavender', i18nKey: 'settings.themeColor.lavender' },
     ],
   },
   {

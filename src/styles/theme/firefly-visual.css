@@ -1,0 +1,94 @@
+/* Firefly-style visual layer (self-written, no Firefly code): fresh card flow,
+   white 1rem cards, soft shadows, inset rounded covers, frosted capsule header.
+   Colors come from the --fresh-* palette variables in shadcn.css. */
+
+body {
+  background: linear-gradient(180deg, var(--fresh-bg) 0%, color-mix(in srgb, var(--fresh-light) 45%, var(--fresh-bg)) 100%);
+  background-attachment: fixed;
+}
+.dark body {
+  background: linear-gradient(180deg, hsl(var(--background)) 0%, hsl(var(--background) / 0.92) 100%);
+  background-attachment: fixed;
+}
+
+/* Cards: white, 1rem radius, soft tinted shadow, hover lift */
+.post-item-card {
+  border-radius: 1rem;
+  box-shadow:
+    0 1px 2px color-mix(in srgb, var(--fresh-deep) 6%, transparent),
+    0 8px 24px -8px color-mix(in srgb, var(--fresh-deep) 18%, transparent);
+  transition:
+    translate 0.35s ease,
+    box-shadow 0.35s ease;
+}
+.post-item-card:hover {
+  translate: 0 -4px;
+  box-shadow:
+    0 2px 4px color-mix(in srgb, var(--fresh-deep) 8%, transparent),
+    0 16px 36px -10px color-mix(in srgb, var(--fresh-deep) 28%, transparent);
+}
+
+/* Cover: drop the diagonal clip, inset rounded tile */
+.post-item-cover {
+  clip-path: none !important;
+  border-radius: 0.85rem !important;
+  margin: 0.5rem;
+}
+.post-item-cover img {
+  border-radius: 0.85rem;
+  transition: scale 0.5s ease;
+}
+.post-item-card:hover .post-item-cover img {
+  scale: 1.04;
+}
+
+/* Frosted capsule header once scrolled */
+#site-header.with-background .header-capsule {
+  background: color-mix(in srgb, white 72%, transparent);
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow: 0 8px 28px -10px color-mix(in srgb, var(--fresh-deep) 30%, transparent);
+}
+.dark #site-header.with-background .header-capsule {
+  background: color-mix(in srgb, hsl(var(--card)) 72%, transparent);
+}
+
+/* Capsule buttons and soft capsule tags */
+.post-item-more {
+  border-radius: 9999px !important;
+  box-shadow: 0 4px 14px -4px color-mix(in srgb, var(--fresh-deep) 55%, transparent);
+}
+a[href^="/tags/"],
+a[href^="/categories/"] {
+  border-radius: 9999px;
+}
+
+/* Article typography */
+.prose {
+  line-height: 1.8;
+}
+.prose :is(blockquote, img, pre) {
+  border-radius: 1rem;
+}
+.prose blockquote {
+  background: color-mix(in srgb, var(--fresh-light) 45%, transparent);
+  border-inline-start-color: var(--fresh-deep);
+}
+.prose a {
+  color: var(--fresh-deep);
+}
+.prose a:hover {
+  color: var(--fresh-main);
+}
+.dark .prose a {
+  color: var(--fresh-main);
+}
+.dark .prose blockquote {
+  background: hsl(var(--accent) / 0.5);
+  border-inline-start-color: var(--fresh-main);
+}
+
+::selection {
+  background: var(--fresh-light);
+  color: var(--fresh-text);
+}

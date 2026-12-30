@@ -16,7 +16,7 @@
 .twikoo .tk-button--text:hover,
 .twikoo .tk-input-group__append .tk-button:hover,
 .twikoo a:hover {
-  color: #ed788c;
+  color: var(--fresh-deep, #3fa98c);
 }
 
 .twikoo .tk-button--primary {
@@ -27,8 +27,8 @@
 
 .twikoo .tk-button--primary:not(.is-disabled):hover,
 .twikoo .tk-button--primary:not(.is-disabled):focus {
-  background-color: #ed788c;
-  border-color: #ed788c;
+  background-color: var(--fresh-deep, #3fa98c);
+  border-color: var(--fresh-deep, #3fa98c);
   color: #fff;
 }
 
@@ -72,7 +72,7 @@ html.dark .twikoo .tk-input .tk-input__inner {
 }
 
 html.dark .twikoo .tk-input .tk-input__inner:focus {
-  border-color: #ed788c;
+  border-color: var(--fresh-deep, #3fa98c);
 }
 
 html.dark .twikoo .tk-icon {
@@ -83,37 +83,37 @@ html.dark .twikoo .tk-action-link,
 html.dark .twikoo .tk-action-icon,
 html.dark .twikoo .tk-button--text,
 html.dark .twikoo a {
-  color: #ed788c;
+  color: var(--fresh-deep, #3fa98c);
 }
 
 html.dark .twikoo .tk-action-link:hover,
 html.dark .twikoo .tk-button--text:hover,
 html.dark .twikoo .tk-input-group__append .tk-button:hover,
 html.dark .twikoo a:hover {
-  color: #f09aab;
+  color: var(--fresh-main, #7fd8be);
 }
 
 html.dark .twikoo .tk-button--primary {
-  background-color: #ed788c;
-  border-color: #ed788c;
+  background-color: var(--fresh-deep, #3fa98c);
+  border-color: var(--fresh-deep, #3fa98c);
 }
 
 html.dark .twikoo .tk-button--primary:not(.is-disabled):hover,
 html.dark .twikoo .tk-button--primary:not(.is-disabled):focus {
-  background-color: #f09aab;
-  border-color: #f09aab;
+  background-color: var(--fresh-main, #7fd8be);
+  border-color: var(--fresh-main, #7fd8be);
 }
 
 html.dark .twikoo .tk-button--primary.is-disabled,
 html.dark .twikoo .tk-button--primary.is-disabled:hover,
 html.dark .twikoo .tk-button--primary.is-disabled:focus,
 html.dark .twikoo .tk-button--primary.is-disabled:active {
-  background-color: #ed788c80;
+  background-color: var(--fresh-deep, #3fa98c) 80;
   border-color: transparent;
 }
 
 html.dark .twikoo .tk-loading-spinner .path {
-  stroke: #ed788c;
+  stroke: var(--fresh-deep, #3fa98c);
 }
 
 html.dark .twikoo .tk-admin-warn {

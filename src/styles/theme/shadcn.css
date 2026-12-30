@@ -1,134 +1,310 @@
-/* shadCN theme - https://ui.shadcn.com/themes */
+/* Fresh palette presets (Firefly-style): page bg = palette background, cards white,
+   buttons/links = main/deep, body text = palette text color. Default: mint soda. */
 @layer base {
   :root {
-    /* Neutrals lean toward the sakura hue so greys and the pink accent read as one palette. */
-    --background: 0 12% 99%;
-    --foreground: 340 10% 18%;
-
-    --card: 0 12% 99%;
-    --card-foreground: 340 12% 12%;
-
-    --popover: 0 12% 99%;
-    --popover-foreground: 340 12% 12%;
-
-    --primary: 351 77% 62%;
-    --primary-foreground: 355.7 100% 97.3%;
-
-    --secondary: 340 22% 95.5%;
-    --secondary-foreground: 340 12% 12%;
-
-    --muted: 340 22% 95.5%;
-    --muted-foreground: 340 6% 36%;
-
-    --accent: 340 30% 94.5%;
-    --accent-foreground: 340 12% 12%;
-
+    --background: 156 50% 96%;
+    --foreground: 169 44% 21%;
+    --card: 0 0% 100%;
+    --card-foreground: 169 44% 21%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 169 44% 21%;
+    --primary: 164 46% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 157 55% 86%;
+    --secondary-foreground: 169 44% 21%;
+    --muted: 157 55% 86%;
+    --muted-foreground: 162 18% 38%;
+    --accent: 157 55% 86%;
+    --accent-foreground: 169 44% 21%;
+    --border: 162 45% 86%;
+    --input: 162 45% 86%;
+    --ring: 164 46% 45%;
+    --badge-primary: 164 46% 45%;
+    --fresh-bg: #f0faf6;
+    --fresh-light: #c8efe0;
+    --fresh-main: #7fd8be;
+    --fresh-deep: #3fa98c;
+    --fresh-text: #1e4d44;
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
-
-    --border: 340 16% 90%;
-    --input: 340 16% 90%;
-    --ring: 346.8 77.2% 49.8%;
-
-    --badge-primary: 351 49% 50%;
-
-    --radius: 0.75rem;
+    --radius: 1rem;
   }
-
   .dark {
-    /* Night sakura: plum-indigo neutrals under an unchanged pink accent; text is kept below pure white to cut glare. */
-    --background: 256 18% 13%;
-    --foreground: 300 14% 93%;
-
-    --card: 256 18% 15%;
-    --card-foreground: 300 14% 93%;
-
-    --popover: 257 20% 16%;
-    --popover-foreground: 300 14% 93%;
-
-    --primary: 350 77% 70%;
-    --primary-foreground: 355.7 100% 97.3%;
-
-    --secondary: 258 16% 21%;
-    --secondary-foreground: 300 14% 96%;
-
-    --muted: 258 16% 21%;
-    --muted-foreground: 262 10% 68%;
-
-    --accent: 258 18% 23%;
-    --accent-foreground: 300 14% 96%;
-
+    --background: 162 32% 10%;
+    --foreground: 162 45% 92%;
+    --card: 162 28% 13%;
+    --card-foreground: 162 45% 92%;
+    --popover: 162 28% 14%;
+    --popover-foreground: 162 45% 92%;
+    --primary: 162 53% 67%;
+    --primary-foreground: 169 44% 21%;
+    --secondary: 162 24% 19%;
+    --secondary-foreground: 162 45% 94%;
+    --muted: 162 24% 19%;
+    --muted-foreground: 162 22% 70%;
+    --accent: 162 26% 21%;
+    --accent-foreground: 162 45% 94%;
+    --border: 162 20% 24%;
+    --input: 162 20% 24%;
+    --ring: 162 53% 67%;
+    --badge-primary: 162 53% 67%;
+    --fresh-bg: #f0faf6;
+    --fresh-light: #c8efe0;
+    --fresh-main: #7fd8be;
+    --fresh-deep: #3fa98c;
+    --fresh-text: #1e4d44;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 0 85.7% 97.3%;
-
-    --border: 258 14% 25%;
-    --input: 258 14% 25%;
-    --ring: 346.8 77.2% 49.8%;
-
-    --badge-primary: 350 77% 70%;
-
-    --radius: 0.75rem;
+    --radius: 1rem;
   }
-}
-
-/* Visitor-selectable theme colors (Fuwari-style hue presets, settings panel).
-   Sakura is the built-in palette above; the rest only shift the accent family,
-   neutrals stay so text contrast is unchanged in both modes. */
-@layer base {
-  :root[data-theme-color="sky"] {
-    --primary: 205 82% 48%;
-    --ring: 205 82% 42%;
-    --badge-primary: 205 60% 42%;
-    --accent: 205 55% 93%;
-    --accent-foreground: 205 40% 16%;
+  :root[data-theme-color="mint-soda"] {
+    --background: 156 50% 96%;
+    --foreground: 169 44% 21%;
+    --card: 0 0% 100%;
+    --card-foreground: 169 44% 21%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 169 44% 21%;
+    --primary: 164 46% 45%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 157 55% 86%;
+    --secondary-foreground: 169 44% 21%;
+    --muted: 157 55% 86%;
+    --muted-foreground: 162 18% 38%;
+    --accent: 157 55% 86%;
+    --accent-foreground: 169 44% 21%;
+    --border: 162 45% 86%;
+    --input: 162 45% 86%;
+    --ring: 164 46% 45%;
+    --badge-primary: 164 46% 45%;
+    --fresh-bg: #f0faf6;
+    --fresh-light: #c8efe0;
+    --fresh-main: #7fd8be;
+    --fresh-deep: #3fa98c;
+    --fresh-text: #1e4d44;
   }
-  .dark[data-theme-color="sky"] {
-    --primary: 205 85% 66%;
-    --ring: 205 85% 60%;
-    --badge-primary: 205 85% 66%;
-    --accent: 205 30% 22%;
-    --accent-foreground: 205 40% 92%;
+  .dark[data-theme-color="mint-soda"] {
+    --background: 162 32% 10%;
+    --foreground: 162 45% 92%;
+    --card: 162 28% 13%;
+    --card-foreground: 162 45% 92%;
+    --popover: 162 28% 14%;
+    --popover-foreground: 162 45% 92%;
+    --primary: 162 53% 67%;
+    --primary-foreground: 169 44% 21%;
+    --secondary: 162 24% 19%;
+    --secondary-foreground: 162 45% 94%;
+    --muted: 162 24% 19%;
+    --muted-foreground: 162 22% 70%;
+    --accent: 162 26% 21%;
+    --accent-foreground: 162 45% 94%;
+    --border: 162 20% 24%;
+    --input: 162 20% 24%;
+    --ring: 162 53% 67%;
+    --badge-primary: 162 53% 67%;
+    --fresh-bg: #f0faf6;
+    --fresh-light: #c8efe0;
+    --fresh-main: #7fd8be;
+    --fresh-deep: #3fa98c;
+    --fresh-text: #1e4d44;
   }
-  :root[data-theme-color="mint"] {
-    --primary: 160 62% 36%;
-    --ring: 160 62% 32%;
-    --badge-primary: 160 50% 32%;
-    --accent: 160 40% 92%;
-    --accent-foreground: 160 35% 14%;
+  :root[data-theme-color="sea-salt"] {
+    --background: 210 100% 98%;
+    --foreground: 206 58% 29%;
+    --card: 0 0% 100%;
+    --card-foreground: 206 58% 29%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 206 58% 29%;
+    --primary: 206 63% 57%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 208 100% 92%;
+    --secondary-foreground: 206 58% 29%;
+    --muted: 208 100% 92%;
+    --muted-foreground: 205 18% 38%;
+    --accent: 208 100% 92%;
+    --accent-foreground: 206 58% 29%;
+    --border: 205 45% 86%;
+    --input: 205 45% 86%;
+    --ring: 206 63% 57%;
+    --badge-primary: 206 63% 57%;
+    --fresh-bg: #f3f9ff;
+    --fresh-light: #d4ebff;
+    --fresh-main: #8fcbf5;
+    --fresh-deep: #4c9bd6;
+    --fresh-text: #1f4e73;
   }
-  .dark[data-theme-color="mint"] {
-    --primary: 160 60% 55%;
-    --ring: 160 60% 50%;
-    --badge-primary: 160 60% 55%;
-    --accent: 160 25% 20%;
-    --accent-foreground: 160 35% 90%;
+  .dark[data-theme-color="sea-salt"] {
+    --background: 205 32% 10%;
+    --foreground: 205 45% 92%;
+    --card: 205 28% 13%;
+    --card-foreground: 205 45% 92%;
+    --popover: 205 28% 14%;
+    --popover-foreground: 205 45% 92%;
+    --primary: 205 84% 76%;
+    --primary-foreground: 206 58% 29%;
+    --secondary: 205 24% 19%;
+    --secondary-foreground: 205 45% 94%;
+    --muted: 205 24% 19%;
+    --muted-foreground: 205 22% 70%;
+    --accent: 205 26% 21%;
+    --accent-foreground: 205 45% 94%;
+    --border: 205 20% 24%;
+    --input: 205 20% 24%;
+    --ring: 205 84% 76%;
+    --badge-primary: 205 84% 76%;
+    --fresh-bg: #f3f9ff;
+    --fresh-light: #d4ebff;
+    --fresh-main: #8fcbf5;
+    --fresh-deep: #4c9bd6;
+    --fresh-text: #1f4e73;
   }
-  :root[data-theme-color="violet"] {
-    --primary: 262 62% 58%;
-    --ring: 262 62% 52%;
-    --badge-primary: 262 45% 50%;
-    --accent: 262 45% 94%;
-    --accent-foreground: 262 35% 18%;
+  :root[data-theme-color="green-grape"] {
+    --background: 80 60% 96%;
+    --foreground: 108 37% 24%;
+    --card: 0 0% 100%;
+    --card-foreground: 108 37% 24%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 108 37% 24%;
+    --primary: 94 37% 50%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 82 64% 87%;
+    --secondary-foreground: 108 37% 24%;
+    --muted: 82 64% 87%;
+    --muted-foreground: 84 18% 38%;
+    --accent: 82 64% 87%;
+    --accent-foreground: 108 37% 24%;
+    --border: 84 45% 86%;
+    --input: 84 45% 86%;
+    --ring: 94 37% 50%;
+    --badge-primary: 94 37% 50%;
+    --fresh-bg: #f7fbef;
+    --fresh-light: #e3f3c8;
+    --fresh-main: #b9de83;
+    --fresh-deep: #79ae50;
+    --fresh-text: #2f5326;
   }
-  .dark[data-theme-color="violet"] {
-    --primary: 262 75% 74%;
-    --ring: 262 75% 68%;
-    --badge-primary: 262 75% 74%;
-    --accent: 262 28% 24%;
-    --accent-foreground: 262 40% 93%;
+  .dark[data-theme-color="green-grape"] {
+    --background: 84 32% 10%;
+    --foreground: 84 45% 92%;
+    --card: 84 28% 13%;
+    --card-foreground: 84 45% 92%;
+    --popover: 84 28% 14%;
+    --popover-foreground: 84 45% 92%;
+    --primary: 84 58% 69%;
+    --primary-foreground: 108 37% 24%;
+    --secondary: 84 24% 19%;
+    --secondary-foreground: 84 45% 94%;
+    --muted: 84 24% 19%;
+    --muted-foreground: 84 22% 70%;
+    --accent: 84 26% 21%;
+    --accent-foreground: 84 45% 94%;
+    --border: 84 20% 24%;
+    --input: 84 20% 24%;
+    --ring: 84 58% 69%;
+    --badge-primary: 84 58% 69%;
+    --fresh-bg: #f7fbef;
+    --fresh-light: #e3f3c8;
+    --fresh-main: #b9de83;
+    --fresh-deep: #79ae50;
+    --fresh-text: #2f5326;
   }
-  :root[data-theme-color="amber"] {
-    --primary: 36 88% 44%;
-    --ring: 36 88% 40%;
-    --badge-primary: 36 70% 38%;
-    --accent: 40 65% 92%;
-    --accent-foreground: 36 45% 16%;
+  :root[data-theme-color="yuzu"] {
+    --background: 49 100% 96%;
+    --foreground: 33 54% 23%;
+    --card: 0 0% 100%;
+    --card-foreground: 33 54% 23%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 33 54% 23%;
+    --primary: 31 100% 65%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 50 100% 83%;
+    --secondary-foreground: 33 54% 23%;
+    --muted: 50 100% 83%;
+    --muted-foreground: 45 18% 38%;
+    --accent: 50 100% 83%;
+    --accent-foreground: 33 54% 23%;
+    --border: 45 45% 86%;
+    --input: 45 45% 86%;
+    --ring: 31 100% 65%;
+    --badge-primary: 31 100% 65%;
+    --fresh-bg: #fffbea;
+    --fresh-light: #fff0a8;
+    --fresh-main: #ffd65c;
+    --fresh-deep: #ffa84c;
+    --fresh-text: #5a3e1b;
   }
-  .dark[data-theme-color="amber"] {
-    --primary: 40 92% 60%;
-    --ring: 40 92% 55%;
-    --badge-primary: 40 92% 60%;
-    --accent: 36 30% 21%;
-    --accent-foreground: 40 55% 90%;
+  .dark[data-theme-color="yuzu"] {
+    --background: 45 32% 10%;
+    --foreground: 45 45% 92%;
+    --card: 45 28% 13%;
+    --card-foreground: 45 45% 92%;
+    --popover: 45 28% 14%;
+    --popover-foreground: 45 45% 92%;
+    --primary: 45 100% 68%;
+    --primary-foreground: 33 54% 23%;
+    --secondary: 45 24% 19%;
+    --secondary-foreground: 45 45% 94%;
+    --muted: 45 24% 19%;
+    --muted-foreground: 45 22% 70%;
+    --accent: 45 26% 21%;
+    --accent-foreground: 45 45% 94%;
+    --border: 45 20% 24%;
+    --input: 45 20% 24%;
+    --ring: 45 100% 68%;
+    --badge-primary: 45 100% 68%;
+    --fresh-bg: #fffbea;
+    --fresh-light: #fff0a8;
+    --fresh-main: #ffd65c;
+    --fresh-deep: #ffa84c;
+    --fresh-text: #5a3e1b;
+  }
+  :root[data-theme-color="lavender"] {
+    --background: 253 100% 98%;
+    --foreground: 248 33% 36%;
+    --card: 0 0% 100%;
+    --card-foreground: 248 33% 36%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 248 33% 36%;
+    --primary: 249 70% 70%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 252 100% 94%;
+    --secondary-foreground: 248 33% 36%;
+    --muted: 252 100% 94%;
+    --muted-foreground: 250 18% 38%;
+    --accent: 252 100% 94%;
+    --accent-foreground: 248 33% 36%;
+    --border: 250 45% 86%;
+    --input: 250 45% 86%;
+    --ring: 249 70% 70%;
+    --badge-primary: 249 70% 70%;
+    --fresh-bg: #f8f6ff;
+    --fresh-light: #e7e1ff;
+    --fresh-main: #c4b8ff;
+    --fresh-deep: #8e7ee8;
+    --fresh-text: #453d7a;
+  }
+  .dark[data-theme-color="lavender"] {
+    --background: 250 32% 10%;
+    --foreground: 250 45% 92%;
+    --card: 250 28% 13%;
+    --card-foreground: 250 45% 92%;
+    --popover: 250 28% 14%;
+    --popover-foreground: 250 45% 92%;
+    --primary: 250 100% 86%;
+    --primary-foreground: 248 33% 36%;
+    --secondary: 250 24% 19%;
+    --secondary-foreground: 250 45% 94%;
+    --muted: 250 24% 19%;
+    --muted-foreground: 250 22% 70%;
+    --accent: 250 26% 21%;
+    --accent-foreground: 250 45% 94%;
+    --border: 250 20% 24%;
+    --input: 250 20% 24%;
+    --ring: 250 100% 86%;
+    --badge-primary: 250 100% 86%;
+    --fresh-bg: #f8f6ff;
+    --fresh-light: #e7e1ff;
+    --fresh-main: #c4b8ff;
+    --fresh-deep: #8e7ee8;
+    --fresh-text: #453d7a;
   }
 }

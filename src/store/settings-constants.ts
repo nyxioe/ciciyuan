@@ -23,11 +23,11 @@ export const READER_CUSTOM_MEASURE = 65;
 /** Prevent malformed localStorage values from creating oversized inline styles. */
 export const READER_FONT_FAMILY_MAX_LENGTH = 128;
 
-export const THEME_COLORS = ['sakura', 'sky', 'mint', 'violet', 'amber'] as const;
+export const THEME_COLORS = ['mint-soda', 'sea-salt', 'green-grape', 'yuzu', 'lavender'] as const;
 export type ThemeColor = (typeof THEME_COLORS)[number];
 
 export const GENERAL_DEFAULTS = {
-  themeColor: 'sakura' as ThemeColor,
+  themeColor: 'mint-soda' as ThemeColor,
   scrollProgress: true,
   bgmWidget: true,
   wave: true,
